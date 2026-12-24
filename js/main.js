@@ -30,13 +30,18 @@
     size: 1,
     now: calm ? 100 : 55,
     goal: 100,
+    up: 0,
+    rise: 0,
     wait: i * 0.045,
   }));
   let pointer = null;
   let nameSeen = true;
 
   const paintName = () => {
-    for (const l of letters) l.el.style.fontVariationSettings = `"wdth" ${l.now.toFixed(2)}`;
+    for (const l of letters) {
+      l.el.style.fontVariationSettings = `"wdth" ${l.now.toFixed(2)}`;
+      l.el.style.transform = l.up > 0.0005 ? `translate3d(0,${(-l.up).toFixed(4)}em,0)` : "";
+    }
   };
   const fitName = () => {
     const keep = letters.map((l) => l.now);
@@ -63,13 +68,23 @@
     letters.forEach((l, i) => (l.now = keep[i]));
     paintName();
   };
+  // Cuanto más cerca está el ratón, más se ensancha y sube la letra. Al tocar el nombre, el efecto es completo.
+  let force = 0;
   const aimName = () => {
-    if (pointer === null || small.matches) return letters.forEach((l) => (l.goal = 100));
-    const want = letters.map((l) => 1 + 0.75 * Math.exp(-(((l.mid - pointer) / (innerWidth * 0.14)) ** 2)));
+    if (pointer === null || small.matches)
+      return letters.forEach((l) => {
+        l.goal = 100;
+        l.rise = 0;
+      });
+    const near = letters.map((l) => Math.exp(-(((l.mid - pointer) / (innerWidth * 0.11)) ** 2)) * force);
+    const want = near.map((n) => 1 + 1.5 * n);
     // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
     const total = letters.reduce((a, l) => a + l.size, 0);
     const k = total / letters.reduce((a, l, i) => a + l.size * want[i], 0);
-    letters.forEach((l, i) => (l.goal = clamp(100 * k * want[i], 52, 150)));
+    letters.forEach((l, i) => {
+      l.goal = clamp(100 * k * want[i], 50, 150);
+      l.rise = near[i] * 0.16;
+    });
   };
   const moveName = (dt) => {
     if (!nameSeen) return;
@@ -79,23 +94,26 @@
         l.wait -= dt;
         continue;
       }
-      if (Math.abs(l.goal - l.now) < 0.05) continue;
-      l.now = ease(l.now, l.goal, 6.5, dt);
+      if (Math.abs(l.goal - l.now) < 0.05 && Math.abs(l.rise - l.up) < 0.0005) continue;
+      l.now = ease(l.now, l.goal, 8, dt);
+      l.up = ease(l.up, l.rise, 8, dt);
       changed = true;
     }
     if (changed) paintName();
   };
-  if (mouse && !calm) {
-    const hero = h1.parentElement;
-    hero.addEventListener("pointermove", (e) => {
-      pointer = e.clientX;
-      aimName();
-    });
-    hero.addEventListener("pointerleave", () => {
-      pointer = null;
-      aimName();
-    });
-  }
+  const hero = h1.parentElement;
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const box = h1.getBoundingClientRect();
+    const away = Math.max(box.top - e.clientY, e.clientY - box.bottom, 0);
+    pointer = e.clientX;
+    force = clamp(1 - away / (innerHeight * 0.45));
+    aimName();
+  });
+  hero.addEventListener("pointerleave", () => {
+    pointer = null;
+    aimName();
+  });
 
   /* ---------- Índice: el fondo toma el color del proyecto señalado ---------- */
   const idx = $("#web");
@@ -105,7 +123,7 @@
   let wait;
   let shown = null;
   const look = (a) => {
-    if (!mouse || innerWidth <= 900 || a === shown) return;
+    if (innerWidth <= 900 || a === shown) return;
     shown = a;
     clearTimeout(wait);
     const view = a.dataset.view;
@@ -380,7 +398,12 @@
     moveName(dt);
     pull(dt);
     // cuando no se mueve nada, el bucle se para y el equipo descansa
-    const opening = nameSeen && letters.some((l) => l.wait > 0 || Math.abs(l.goal - l.now) >= 0.05);
+    const opening =
+      nameSeen &&
+      letters.some(
+        (l) =>
+          l.wait > 0 || Math.abs(l.goal - l.now) >= 0.05 || (l.up !== 0 && Math.abs(l.rise - l.up) >= 0.0005),
+      );
     if (lenis?.isScrolling || opening) until = Math.max(until, now + 300);
     if (now < until) requestAnimationFrame(frame);
     else awake = false;
