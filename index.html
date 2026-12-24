@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jaime Amaya, portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Jaime Amaya, diseñador web en Madrid. Proyectos web, diseño gráfico, fotografía y vídeo."
+    />
+    <meta property="og:title" content="Jaime Amaya, portfolio" />
+    <meta property="og:description" content="Proyectos web, diseño gráfico, fotografía y vídeo." />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="inicio">
+      <div class="top">
+        <a href="#inicio">Inicio</a>
+        <nav aria-label="Principal">
+          <a href="#web">Web</a><a href="#grafico">Gráfico</a><a href="#foto">Foto y vídeo</a
+          ><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <img class="me-pic" src="img/retrato.webp" width="1200" height="896" alt="Retrato de Jaime Amaya" />
+      <h1 id="name" aria-label="Jaime Amaya">
+        <b aria-hidden="true">Jaime</b> <b aria-hidden="true">Amaya</b>
+      </h1>
+      <div class="say">
+        <p>
+          Diseño webs y las programo. Vengo de la fotografía, estudio Diseño Multimedia y Gráfico en UDIT y
+          trabajo como Brand Specialist en Tessera, en Madrid.
+        </p>
+        <div class="links"><a href="#web">Ver proyectos web</a><a href="#contacto">Escríbeme</a></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="band idx" id="web" aria-label="Índice de proyectos web">
+        <ul>
+          <li>
+            <a href="#maximo" data-bg="#ffe0e0" data-fg="#8f0008"
+              ><b>Máximo Parra</b><span>Tienda de bisutería</span
+              ><img src="img/mp-productos.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#thub" data-bg="#202031" data-fg="#fff"
+              ><b>T-HUB</b><span>CRM de Tessera</span><img src="img/thub-embudo.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#lt" data-bg="#2359d8" data-fg="#fff"
+              ><b>LT Impulsa</b><span>Asesoría digital</span
+              ><img src="img/lt-home.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#plana" data-bg="#ffd65c" data-fg="#12263a"
+              ><b>Plana</b><span>Selección a precio fijo</span
+              ><img src="img/plana-home.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#nextrun" data-bg="#015c6f" data-fg="#fff"
+              ><b>NextRun</b><span>Webapp de running</span><img src="img/nextrun.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#mas" data-bg="#4a1a9e" data-fg="#fff"
+              ><b>Buenos Aires Trap</b><span>Festival de música</span
+              ><img src="img/bat-home.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#mas" data-bg="#0a55b0" data-fg="#fff"
+              ><b>Albacete Turismo</b><span>Web de una ciudad</span
+              ><img src="img/alb-home.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#mas" data-bg="#000405" data-fg="#7dffab"
+              ><b>404s to Mars</b><span>Hackathon</span><img src="img/mars.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+          <li>
+            <a href="#mas" data-bg="#e00b14" data-fg="#fff"
+              ><b>Madrid Urban</b><span>Exposición de ropa urbana</span
+              ><img src="img/madrid-urban.webp" loading="lazy" alt=""
+            /></a>
+          </li>
+        </ul>
+      </section>
+
+      <div class="deck">
+        <span class="at" id="maximo"></span>
+        <section class="band mp case">
+          <div class="txt">
+            <h2>Máximo Parra</h2>
+            <p>
+              Web para una bisutería de Madrid abierta desde 1941. La portada funciona como un escaparate: el
+              pendiente gira con el scroll mientras aparecen los materiales y los cierres.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Diseño en Figma y maquetación, en pareja con Martina</dd>
+              <dt>Páginas</dt>
+              <dd>Inicio, productos con filtros y novedades, en modo claro y oscuro</dd>
+              <dt>Hecho con</dt>
+              <dd>Tailwind, GSAP ScrollTrigger y 144 fotogramas en canvas</dd>
+              <dt>Año</dt>
+              <dd>2026, práctica de UDIT</dd>
+            </dl>
+            <div class="links">
+              <a href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/">Ver la web</a
+              ><a href="https://github.com/Jaimemamalla/Ejercicio-web-de-barrio">Código en GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+            <img
+              src="img/mp-productos.webp"
+              width="1400"
+              height="875"
+              alt="Página de productos de Máximo Parra, con filtros y piezas de bisutería"
+            /><img
+              class="phone"
+              src="img/mp-movil.webp"
+              width="600"
+              height="1298"
+              alt="Portada de Máximo Parra en el móvil"
+            />
+          </div>
+        </section>
+
+        <span class="at" id="thub"></span>
+        <section class="band th">
+          <div class="txt">
+            <div>
+              <h2>T-HUB</h2>
+              <p style="margin-top: 18px; max-width: 34em">
+                CRM interno de Tessera. Junta en un solo sitio lo que pasa entre el primer contacto con un
+                cliente y la factura: ventas, vacantes, candidatos y agenda del equipo.
+              </p>
+            </div>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Interfaz, identidad visual y desarrollo, en equipo</dd>
+              <dt>Incluye</dt>
+              <dd>Embudo de ventas con arrastre, tablero de vacantes, facturación y permisos según el rol</dd>
+              <dt>Hecho con</dt>
+              <dd>HTML, CSS y JavaScript, con Supabase</dd>
+              <dt>Año</dt>
+              <dd>2026, proyecto profesional</dd>
+            </dl>
+          </div>
+          <div class="two">
+            <img
+              src="img/thub-dash.webp"
+              width="1400"
+              height="875"
+              loading="lazy"
+              alt="Dashboard de T-HUB con indicadores de vacantes y facturación de ejemplo"
+            /><img
+              src="img/thub-embudo.webp"
+              width="1400"
+              height="875"
+              loading="lazy"
+              alt="Embudo de ventas de T-HUB en columnas, con empresas de ejemplo"
+            />
+          </div>
+          <small>Herramienta privada. Las empresas, personas y cifras de las capturas son inventadas.</small>
+        </section>
+
+        <span class="at" id="lt"></span>
+        <section class="band lt case">
+          <div class="txt">
+            <h2>LT Impulsa</h2>
+            <p>
+              Rediseño de la web de una asesoría digital. Los precios están a la vista y cada visitante marca
+              lo que necesita para ver su presupuesto al momento.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Auditoría, sistema de marca, diseño en Figma y web</dd>
+              <dt>Páginas</dt>
+              <dd>Inicio, empresas, autónomos, servicios y contacto</dd>
+              <dt>Hecho con</dt>
+              <dd>Figma y WordPress con Bricks</dd>
+              <dt>Año</dt>
+              <dd>2026, proyecto profesional en Tessera</dd>
+            </dl>
+            <div class="links"><a href="https://ltimpulsa.com">Ver la web</a></div>
+          </div>
+          <div class="shots">
+            <img
+              src="img/lt-home.webp"
+              width="1374"
+              height="859"
+              loading="lazy"
+              alt="Portada de LT Impulsa con el titular Somos uno más en tu empresa"
+            /><img
+              src="img/lt-precios.webp"
+              width="1374"
+              height="443"
+              loading="lazy"
+              alt="Lista de servicios de LT Impulsa con su precio"
+            />
+          </div>
+        </section>
+
+        <span class="at" id="plana"></span>
+        <section class="band pl case">
+          <div class="shots">
+            <img
+              src="img/plana-home.webp"
+              width="1400"
+              height="875"
+              alt="Portada de Plana con el titular El fee ha muerto"
+            /><img
+              src="img/plana-panel.webp"
+              width="1400"
+              height="875"
+              loading="lazy"
+              alt="Sección de Plana con un panel de seguimiento de candidatos"
+            />
+          </div>
+          <div class="txt">
+            <h2>Plana</h2>
+            <p>
+              Web de un servicio de selección de personal a precio fijo. El precio es el mensaje, así que se
+              ve desde la primera pantalla y una calculadora compara el coste con el de una agencia.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Desarrollo de la web para empresas y de la Comunidad para candidatos</dd>
+              <dt>Incluye</dt>
+              <dd>Calculadora de ahorro, español e inglés, y acceso a un área de clientes</dd>
+              <dt>Hecho con</dt>
+              <dd>HTML, CSS, JavaScript y anime.js, con Supabase</dd>
+              <dt>Año</dt>
+              <dd>2026, proyecto profesional</dd>
+            </dl>
+            <div class="links"><a href="https://beplana.com">Ver la web</a></div>
+          </div>
+        </section>
+
+        <span class="at" id="nextrun"></span>
+        <section class="band nr">
+          <div class="txt">
+            <div>
+              <h2>NextRun</h2>
+              <p style="margin-top: 18px; max-width: 34em">
+                Webapp para corredores. Reúne carreras, perfiles de otros corredores y tus propias marcas en
+                un panel con ritmo, pasos y descanso.
+              </p>
+              <div class="links">
+                <a href="https://github.com/Jaimemamalla/DWA_PROYECTO_FINAL_WEBAPP_API">Código en GitHub</a>
+              </div>
+            </div>
+            <dl class="pair">
+              <dt>Equipo</dt>
+              <dd>Proyecto final con Alejandro, Micaela y Aitor</dd>
+              <dt>Páginas</dt>
+              <dd>Inicio, eventos, corredores, marcas y perfil</dd>
+              <dt>Hecho con</dt>
+              <dd>JavaScript, jQuery, Chart.js y datos de APIs externas</dd>
+              <dt>Año</dt>
+              <dd>2026, Diseño Web Avanzado en UDIT</dd>
+            </dl>
+          </div>
+          <img
+            src="img/nextrun.webp"
+            width="1394"
+            height="740"
+            loading="lazy"
+            alt="Pantallas de NextRun en portátil y móvil"
+          />
+        </section>
+
+        <span class="at" id="mas"></span>
+        <section class="four" aria-label="Más proyectos web">
+          <article class="bat">
+            <img
+              src="img/bat-home.webp"
+              width="1400"
+              height="875"
+              loading="lazy"
+              alt="Portada del festival Buenos Aires Trap"
+            />
+            <div>
+              <h3>Buenos Aires Trap</h3>
+              <p>
+                Web de un festival ficticio de dos días, con vídeo en portada, cartel, programa y un proceso
+                de compra de entradas que suma el pedido. Práctica, 2025.
+              </p>
+              <div class="links">
+                <a href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA"
+                  >Código en GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="alb">
+            <img
+              src="img/alb-home.webp"
+              width="1400"
+              height="875"
+              loading="lazy"
+              alt="Portada de la web de turismo de Albacete"
+            />
+            <div>
+              <h3>Albacete Turismo</h3>
+              <p>
+                Cuatro páginas para descubrir la ciudad y la provincia, con cuenta atrás para la Feria, mapa y
+                formulario de contacto. Práctica, 2025.
+              </p>
+              <div class="links">
+                <a href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-"
+                  >Código en GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="mars">
+            <img
+              src="img/mars.webp"
+              width="1394"
+              height="780"
+              loading="lazy"
+              alt="Página 404 con estética de terminal en portátil y móvil"
+            />
+            <div>
+              <h3>404s to Mars</h3>
+              <p>
+                Una página de error contada como una transmisión perdida camino de Marte. Hackathon de la
+                Semana de la Ciencia con Alejandro, Martina y Alena, 2025.
+              </p>
+              <div class="links">
+                <a href="https://github.com/Jaimemamalla/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME"
+                  >Código en GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="mad">
+            <img
+              src="img/madrid-urban.webp"
+              width="754"
+              height="400"
+              loading="lazy"
+              alt="Web de Madrid Urban en ordenador, tablet y móvil"
+            />
+            <div>
+              <h3>Madrid Urban</h3>
+              <p>
+                Web de una exposición de ropa urbana, adaptada a ordenador, tablet y móvil. La compra de
+                entradas queda siempre a la vista en el menú. Práctica, 2025.
+              </p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section class="band gr" id="grafico">
+        <div class="hold">
+          <div class="head">
+            <h2>Diseño gráfico</h2>
+            <div class="nav">
+              <button id="prev" type="button">Anterior</button
+              ><button id="next" type="button">Siguiente</button>
+            </div>
+          </div>
+          <div class="strip" id="strip" tabindex="0" aria-label="Piezas de diseño gráfico">
+            <figure>
+              <img
+                src="img/cartel-animacion.webp"
+                width="693"
+                height="967"
+                loading="lazy"
+                alt="Cartel ilustrado Donde la imaginación cobra vida"
+              />
+              <figcaption>Cartel, festival de cine de animación</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/calendario.webp"
+                width="1200"
+                height="798"
+                loading="lazy"
+                alt="Calendario de mesa inspirado en Takashi Murakami"
+              />
+              <figcaption>Calendario de mesa sobre Takashi Murakami</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/cartel-santjordi.webp"
+                width="600"
+                height="849"
+                loading="lazy"
+                alt="Cartel de Sant Jordi con una rosa que crece de letras"
+              />
+              <figcaption>Cartel, Sant Jordi 2026</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/kas.webp"
+                width="556"
+                height="992"
+                loading="lazy"
+                alt="Lata de KAS en 3D rodeada de naranjas y hielo"
+              />
+              <figcaption>Lata de KAS en 3D, pieza no oficial</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/persigue.webp"
+                width="701"
+                height="992"
+                loading="lazy"
+                alt="Ilustración de un bombo y un platillo con cara"
+              />
+              <figcaption>Ilustración, Persigue tu pasión</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/vasos.webp"
+                width="1200"
+                height="952"
+                loading="lazy"
+                alt="Tres vasos navideños de Starbucks"
+              />
+              <figcaption>Vasos de Navidad para Starbucks, pieza no oficial</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band ph" id="foto">
+        <figure class="open">
+          <img
+            src="img/foto-arco.webp"
+            width="1200"
+            height="973"
+            loading="lazy"
+            alt="Fotomontaje del Arco de la Victoria entre coches abandonados, visto a través de una valla"
+          />
+          <h2>Fotografía</h2>
+        </figure>
+        <div class="wall">
+          <img
+            class="big"
+            src="img/foto-mesa.webp"
+            loading="lazy"
+            alt="Dos chicas frente a frente en una mesa, de noche"
+          />
+          <img
+            class="t"
+            src="img/foto-rosa.webp"
+            loading="lazy"
+            alt="Retrato con fondo magenta y luz verde"
+          />
+          <img class="t" src="img/foto-fruta.webp" loading="lazy" alt="Bodegón de fruta con luz lateral" />
+          <img
+            class="t"
+            src="img/foto-rojo.webp"
+            loading="lazy"
+            alt="Retrato con luz roja sobre fondo negro"
+          />
+        </div>
+        <div class="vid">
+          <h3>Vídeo</h3>
+          <div>
+            <dl class="pair">
+              <dt>Al Niño Dios, de Carlos Baute</dt>
+              <dd>Videoclip, técnico de iluminación</dd>
+              <dt>Tal vez merezca La Pena</dt>
+              <dd>Proyecto personal basado en una historia real</dd>
+            </dl>
+            <div class="links">
+              <a href="https://jaimeamaya78cc.myportfolio.com/video">Ver los vídeos</a
+              ><a href="https://jaimeamaya78cc.myportfolio.com/fotografia">Ver más fotos</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band me" id="sobre">
+        <div>
+          <h2>Sobre mí</h2>
+          <p>
+            Mi primera formación fue en fotografía e iluminación. Después llegaron el diseño gráfico y el
+            código, y hoy junto las tres cosas en cada proyecto.
+          </p>
+          <p>
+            Ahora me centro en UX/UI y desarrollo web. Estoy en 4º de carrera y preparo mi TFG, una app de
+            entrenamiento y nutrición.
+          </p>
+        </div>
+        <div>
+          <h3>Experiencia</h3>
+          <dl class="pair">
+            <dt>Tessera</dt>
+            <dd>Brand Specialist: marca, web y diseño</dd>
+            <dt>UDIT Media-Lab</dt>
+            <dd>Prácticas en el estudio de fotografía, 2024 a 2026</dd>
+            <dt>Cutfilms</dt>
+            <dd>Editor de vídeo, 2023</dd>
+            <dt>TopChess</dt>
+            <dd>Editor de podcast, 2022</dd>
+          </dl>
+          <h3>Formación</h3>
+          <dl class="pair">
+            <dt>UDIT</dt>
+            <dd>Grado en Diseño Multimedia y Gráfico, en curso</dd>
+            <dt>UFV</dt>
+            <dd>Técnico Superior en Iluminación, Captación y Tratamiento de Imagen</dd>
+          </dl>
+          <h3>Herramientas</h3>
+          <dl class="pair">
+            <dt>Diseño</dt>
+            <dd>Figma, Illustrator, Photoshop, Cinema 4D</dd>
+            <dt>Web</dt>
+            <dd>HTML, CSS, JavaScript, React, Tailwind, GSAP, WordPress</dd>
+            <dt>Vídeo</dt>
+            <dd>Premiere, After Effects</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band end" id="contacto">
+      <h2>¿Hablamos?</h2>
+      <a class="mail" href="mailto:jaimeamayasanchez02@gmail.com">jaimeamayasanchez02@gmail.com</a>
+      <div class="links">
+        <button id="copy" type="button" aria-live="polite">Copiar correo</button
+        ><a href="https://github.com/Jaimemamalla">GitHub</a><a href="#inicio">Volver arriba</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
