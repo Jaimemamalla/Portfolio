@@ -283,52 +283,280 @@
   };
   if (!calm) setInterval(playSeen, 200);
 
-  /* ---------- Visor de fotos y vídeos ---------- */
+  /* ---------- Visor de fotos y vídeos ----------
+     El fondo toma el color de cada pieza (data-tone y data-ink en el HTML). */
   const viewer = $("#visor");
-  const box = $(".caja", viewer);
-  const link = $("p a", viewer);
-  const photos = $$("[data-photo]");
-  const films = $$("[data-video]");
-  let group = photos;
-  let at = 0;
-  const show = (i) => {
-    at = (i + group.length) % group.length;
-    const el = group[at];
-    if (el.dataset.video) {
-      const f = document.createElement("iframe");
-      f.allow = "autoplay; fullscreen; picture-in-picture";
-      f.allowFullscreen = true;
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      f.title = el.getAttribute("aria-label");
-      f.src = link.href = el.dataset.video;
-      box.replaceChildren(f);
-    } else {
+  {
+    const box = $(".caja", viewer);
+    const title = $(".tit", viewer);
+    const minis = $(".tira", viewer);
+    const hand = $(".mano", viewer);
+    const out = $(".fuera", viewer);
+    const photos = $$("[data-photo]");
+    const films = $$("[data-video]");
+    const curve = "cubic-bezier(.16,1,.3,1)";
+    let group = photos;
+    let at = 0;
+    let frame = null;
+    let shutting = false;
+    const thumb = (el) => $("img", el) || $("img", el.parentElement);
+    const fit = (f) => {
+      const w = Math.min(box.clientWidth, box.clientHeight * f.ratio);
+      const hgt = w / f.ratio;
+      f.el.style.cssText = `width:${w}px;height:${hgt}px;margin:${-hgt / 2}px 0 0 ${-w / 2}px`;
+    };
+    const build = (item) => {
+      const pic = thumb(item);
+      const f = {
+        el: document.createElement("div"),
+        ratio: pic.getAttribute("width") / pic.getAttribute("height"),
+      };
+      if (item.dataset.video && f.ratio > 1) f.ratio = 16 / 9;
+      f.el.className = "marco";
       const m = new Image();
-      m.src = $("img", el).src;
-      m.alt = $("img", el).alt;
-      box.replaceChildren(m);
-    }
-    link.hidden = !el.dataset.video;
-  };
-  for (const el of [...photos, ...films])
-    el.addEventListener("click", () => {
-      group = el.dataset.video ? films : photos;
-      show(group.indexOf(el));
+      m.src = pic.src;
+      m.alt = pic.alt || item.dataset.title || "";
+      m.draggable = false;
+      f.el.append(m);
+      fit(f);
+      box.append(f.el);
+      return f;
+    };
+    const playIn = (f, item) => {
+      if (!item.dataset.video || f !== frame) return;
+      const v = document.createElement("iframe");
+      v.allow = "autoplay; fullscreen; picture-in-picture";
+      v.allowFullscreen = true;
+      v.referrerPolicy = "strict-origin-when-cross-origin";
+      v.title = item.dataset.title;
+      v.addEventListener("load", () => v.classList.add("ready"));
+      v.src = item.dataset.video;
+      f.el.append(v);
+    };
+    // si el sitio donde se ve la página no deja abrir el reproductor, se queda la imagen y el botón de abrir aparte
+    document.addEventListener("securitypolicyviolation", (e) => {
+      if (/frame|child/.test(e.effectiveDirective)) $("iframe", box)?.remove();
+    });
+    const tell = (item) => {
+      viewer.style.setProperty("--vb", item.dataset.tone);
+      viewer.style.setProperty("--vf", item.dataset.ink);
+      $(".cuenta", viewer).textContent =
+        `${item.dataset.video ? "Vídeo" : "Foto"} ${at + 1} de ${group.length}`;
+      // las fotos van solas, sin título ni texto
+      const name = item.dataset.title || "";
+      let n = 0;
+      title.hidden = !name;
+      title.setAttribute("aria-label", name);
+      title.innerHTML = name
+        .split(" ")
+        .map(
+          (w) => `<b aria-hidden="true">${[...w].map((c) => `<i style="--i:${n++}">${c}</i>`).join("")}</b>`,
+        )
+        .join(" ");
+      const pie = $(".pie", viewer);
+      pie.hidden = !name;
+      pie.textContent = name && ($("small", item)?.textContent || "Reel vertical para redes");
+      out.hidden = !item.dataset.video;
+      out.style.display = item.dataset.video ? "" : "none";
+      if (item.dataset.video) out.href = item.dataset.video;
+      box.classList.toggle("foto-on", !item.dataset.video);
+      hand.classList.remove("on");
+      [...minis.children].forEach((b, i) => {
+        b.setAttribute("aria-current", i === at);
+        if (i === at)
+          minis.scrollTo({
+            left: b.offsetLeft - minis.clientWidth / 2 + 40,
+            behavior: calm ? "auto" : "smooth",
+          });
+      });
+    };
+    const show = (i) => {
+      const next = (i + group.length) % group.length;
+      if (next === at || shutting) return;
+      const dir = i > at ? 1 : -1;
+      const old = frame;
+      at = next;
+      const item = group[at];
+      const f = (frame = build(item));
+      tell(item);
+      $("iframe", old.el)?.remove();
+      // si se pasa muy rápido no se acumulan piezas
+      for (const el of [...box.children]) if (el !== f.el && el !== old.el) el.remove();
+      if (calm) {
+        old.el.remove();
+        return playIn(f, item);
+      }
+      const time = { duration: 850, easing: curve };
+      old.el.animate(
+        [
+          { transform: "none", opacity: 1 },
+          { transform: `translateX(${-dir * 16}%) scale(.9)`, opacity: 0 },
+        ],
+        { ...time, duration: 520, fill: "forwards" },
+      ).onfinish = () => old.el.remove();
+      f.el.animate(
+        [
+          {
+            transform: `translateX(${dir * 34}%)`,
+            clipPath: dir > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
+          },
+          { transform: "none", clipPath: "inset(0 0 0 0)" },
+        ],
+        time,
+      ).onfinish = () => playIn(f, item);
+      $("img", f.el).animate([{ transform: "scale(1.25)" }, { transform: "none" }], time);
+    };
+    // vuela desde la miniatura hasta su sitio, y al cerrar vuelve
+    const fly = (from, f) => {
+      const a = from.getBoundingClientRect();
+      const b = f.el.getBoundingClientRect();
+      const s = Math.max(a.width / b.width, a.height / b.height);
+      const ix = Math.max(0, (b.width * s - a.width) / 2 / s);
+      const iy = Math.max(0, (b.height * s - a.height) / 2 / s);
+      return {
+        transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})`,
+        clipPath: `inset(${iy}px ${ix}px)`,
+      };
+    };
+    const rest = { transform: "none", clipPath: "inset(0px 0px)" };
+    const parts = () => [$(".cab", viewer), $(".datos", viewer), minis];
+    const openViewer = (item) => {
+      group = item.dataset.video ? films : photos;
+      at = group.indexOf(item);
+      shutting = false;
+      viewer.classList.toggle("solo", group === photos);
+      minis.replaceChildren(
+        ...group.map((g, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", g.dataset.title ? "Ver " + g.dataset.title : `Ver foto ${i + 1}`);
+          const m = new Image();
+          m.src = thumb(g).src;
+          m.alt = "";
+          b.append(m);
+          b.addEventListener("click", () => show(i));
+          return b;
+        }),
+      );
+      box.replaceChildren();
+      const start = thumb(item);
       viewer.showModal();
       lenis?.stop();
+      const f = (frame = build(item));
+      tell(item);
+      if (calm) return playIn(f, item);
+      viewer.animate([{ backgroundColor: "transparent" }, { backgroundColor: item.dataset.tone }], {
+        duration: 450,
+        easing: "ease-out",
+      });
+      f.el.animate([fly(start, f), rest], { duration: 900, easing: curve }).onfinish = () => playIn(f, item);
+      parts().forEach((p, i) =>
+        p.animate(
+          [
+            { opacity: 0, transform: `translateY(${i ? 40 : -30}px)` },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: 800,
+            delay: 120 + i * 60,
+            easing: curve,
+            fill: "backwards",
+          },
+        ),
+      );
+    };
+    const closeViewer = () => {
+      if (shutting || !viewer.open) return;
+      shutting = true;
+      hand.classList.remove("on");
+      $("iframe", box)?.remove();
+      const back = thumb(group[at]);
+      const r = back.getBoundingClientRect();
+      if (calm) return viewer.close();
+      const time = { duration: 520, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards" };
+      const here = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      const moves = [
+        frame.el.animate([rest, here ? fly(back, frame) : { transform: "scale(.8)", opacity: 0 }], time),
+        viewer.animate(
+          [{ backgroundColor: group[at].dataset.tone }, { backgroundColor: "transparent" }],
+          time,
+        ),
+        ...parts().map((p) => p.animate([{ opacity: 1 }, { opacity: 0 }], { ...time, duration: 220 })),
+      ];
+      moves[0].onfinish = () => {
+        viewer.close();
+        moves.forEach((m) => m.cancel());
+      };
+    };
+    for (const el of [...photos, ...films]) el.addEventListener("click", () => openViewer(el));
+    $(".ant", viewer).addEventListener("click", () => show(at - 1));
+    $(".sig", viewer).addEventListener("click", () => show(at + 1));
+    $(".x", viewer).addEventListener("click", closeViewer);
+    viewer.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeViewer();
     });
-  $(".ant", viewer).addEventListener("click", () => show(at - 1));
-  $(".sig", viewer).addEventListener("click", () => show(at + 1));
-  $(".x", viewer).addEventListener("click", () => viewer.close());
-  box.addEventListener("click", (e) => e.target === box && viewer.close());
-  viewer.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") show(at - 1);
-    if (e.key === "ArrowRight") show(at + 1);
-  });
-  viewer.addEventListener("close", () => {
-    box.replaceChildren();
-    lenis?.start();
-  });
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    viewer.addEventListener("close", () => {
+      // si ya se ha abierto otra pieza, no se toca
+      if (viewer.open) return;
+      box.replaceChildren();
+      lenis?.start();
+    });
+    addEventListener("resize", () => viewer.open && frame && fit(frame));
+    // la mano: media pantalla de la foto pasa a la anterior y la otra media a la siguiente
+    let hx = 0;
+    let hy = 0;
+    let hgx = 0;
+    let hgy = 0;
+    let handLoop = 0;
+    const moveHand = () => {
+      hx += (hgx - hx) * 0.2;
+      hy += (hgy - hy) * 0.2;
+      hand.style.transform = `translate3d(${hx.toFixed(1)}px,${hy.toFixed(1)}px,0)`;
+      handLoop =
+        Math.abs(hgx - hx) + Math.abs(hgy - hy) > 0.2 && viewer.open ? requestAnimationFrame(moveHand) : 0;
+    };
+    const side = (e) => {
+      const q = box.getBoundingClientRect();
+      return e.clientX < q.left + q.width / 2 ? -1 : 1;
+    };
+    box.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || group[at].dataset.video || shutting) return;
+      hgx = e.clientX;
+      hgy = e.clientY;
+      if (!hand.classList.contains("on")) [hx, hy] = [hgx, hgy];
+      hand.textContent = side(e) < 0 ? "Anterior" : "Siguiente";
+      hand.classList.add("on");
+      if (!handLoop) handLoop = requestAnimationFrame(moveHand);
+    });
+    box.addEventListener("pointerleave", () => hand.classList.remove("on"));
+    let press = null;
+    box.addEventListener("pointerdown", (e) => (press = { x: e.clientX, y: e.clientY }));
+    box.addEventListener("pointerup", (e) => {
+      if (!press) return;
+      const dx = e.clientX - press.x;
+      const dy = e.clientY - press.y;
+      press = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+      else if (e.pointerType !== "touch" && !group[at].dataset.video) show(at + side(e));
+    });
+    // el título se ensancha bajo el ratón, como el nombre de la portada
+    title.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      for (const l of $$("i", title)) {
+        const q = l.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - q.left - q.width / 2, (e.clientY - q.top - q.height / 2) * 0.8);
+        l.style.setProperty("--w", (72 + 58 * Math.exp(-((d / (q.height * 0.75)) ** 2))).toFixed(1));
+      }
+    });
+    title.addEventListener("pointerleave", () =>
+      $$("i", title).forEach((l) => l.style.setProperty("--w", 72)),
+    );
+  }
 
   /* ---------- Menú móvil ---------- */
   const burger = $("#burger");
