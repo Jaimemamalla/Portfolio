@@ -100,13 +100,46 @@
   /* ---------- Índice: el fondo toma el color del proyecto señalado ---------- */
   const idx = $("#web");
   const items = $$("a", idx);
+  // Al señalar un proyecto se abre su web en directo. Solo hay una viva a la vez, para no cargar el equipo.
+  const peek = $("#peek");
+  let wait;
+  let shown = null;
+  const look = (a) => {
+    if (!mouse || innerWidth <= 900 || a === shown) return;
+    shown = a;
+    clearTimeout(wait);
+    const view = a.dataset.view;
+    peek.classList.toggle("none", !view || !idx.matches(":hover, :focus-within"));
+    const offset = a.offsetTop + a.offsetHeight / 2 - idx.offsetHeight / 2;
+    peek.style.setProperty("--py", offset * 0.45 + "px");
+    for (const old of peek.children) old.classList.remove("ready");
+    wait = setTimeout(() => {
+      if (!view || peek.classList.contains("none")) return peek.replaceChildren();
+      const image = view.endsWith(".webp");
+      const el = document.createElement(image ? "img" : "iframe");
+      if (!image) el.tabIndex = -1;
+      el.addEventListener("load", () => requestAnimationFrame(() => el.classList.add("ready")));
+      el.src = view;
+      peek.style.setProperty("--s", peek.clientWidth / 1440);
+      peek.replaceChildren(el);
+    }, 160);
+  };
+  idx.addEventListener("pointerleave", () => {
+    shown = null;
+    clearTimeout(wait);
+    peek.classList.add("none");
+    wait = setTimeout(() => peek.replaceChildren(), 500);
+  });
   const pick = (a) => {
     for (const o of items) o.classList.toggle("on", o === a);
     idx.style.setProperty("--ibg", a.dataset.bg);
     idx.style.setProperty("--ifg", a.dataset.fg);
+    look(a);
   };
-  for (const a of items) for (const ev of ["pointerenter", "focus"]) a.addEventListener(ev, () => pick(a));
+  for (const a of items)
+    for (const ev of ["pointerenter", "pointermove", "focus"]) a.addEventListener(ev, () => pick(a));
   pick(items[0]);
+  shown = null;
 
   /* ---------- Franjas apiladas, galería lateral y fotos ---------- */
   const bands = $$(".deck > section").map((el) => ({ el, mark: el.previousElementSibling, top: 0, p: -1 }));
@@ -323,18 +356,46 @@
   }
 
   /* ---------- Un único bucle para todo el movimiento ---------- */
-  new IntersectionObserver(([e]) => (nameSeen = e.isIntersecting)).observe(h1);
+  new IntersectionObserver(([e]) => {
+    nameSeen = e.isIntersecting;
+    if (nameSeen) wake();
+  }).observe(h1);
   let before = performance.now();
+  let until = 0;
+  let awake = false;
+  const wake = (ms = 900) => {
+    until = Math.max(until, performance.now() + ms);
+    if (awake) return;
+    awake = true;
+    before = performance.now();
+    lenis?.raf(before); // pone en hora el scroll suave tras el descanso
+    requestAnimationFrame(frame);
+  };
   const frame = (now) => {
-    const dt = Math.min(0.05, (now - before) / 1000);
+    const dt = clamp((now - before) / 1000, 0, 0.05);
     before = now;
     lenis?.raf(now);
     y = scrollY;
     place();
     moveName(dt);
     pull(dt);
-    requestAnimationFrame(frame);
+    // cuando no se mueve nada, el bucle se para y el equipo descansa
+    const opening = nameSeen && letters.some((l) => l.wait > 0 || Math.abs(l.goal - l.now) >= 0.05);
+    if (lenis?.isScrolling || opening) until = Math.max(until, now + 300);
+    if (now < until) requestAnimationFrame(frame);
+    else awake = false;
   };
+  for (const ev of [
+    "wheel",
+    "scroll",
+    "touchmove",
+    "pointermove",
+    "pointerout",
+    "keydown",
+    "click",
+    "resize",
+  ])
+    addEventListener(ev, () => wake(), { passive: true, capture: true });
 
   const all = () => {
     fitName();
@@ -355,6 +416,6 @@
     later = setTimeout(measure, 80);
   });
   grew.observe($("main"));
-  requestAnimationFrame(frame);
+  wake(3000);
   setInterval(feed, 250);
 }

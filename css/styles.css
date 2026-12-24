@@ -11,7 +11,6 @@
   min-width: 0;
 }
 html {
-  scroll-padding-top: 16px;
 }
 body {
   margin: 0;
@@ -330,7 +329,7 @@ a:hover {
 }
 .idx b {
   font:
-    800 clamp(34px, min(6.1vw, 8vh), 92px)/1.04 "Anybody",
+    800 clamp(34px, min(5.6vw, 7.3vh), 92px)/1.04 "Anybody",
     "Arial Black",
     sans-serif;
   font-stretch: 70%;
@@ -879,5 +878,106 @@ a:hover {
     background: #000;
     opacity: calc(var(--p) * 0.55);
     pointer-events: none;
+  }
+}
+
+/* ===== Portada blanca ===== */
+.hero {
+  background: #fff;
+  color: var(--ink);
+}
+.hero .btn {
+  --fg: var(--ink);
+  --bg: #fff;
+}
+@media (min-width: 761px) {
+  .hero .me-pic {
+    right: max(0px, 2vw);
+    bottom: 0;
+    width: auto;
+    max-width: 56vw;
+    height: 95%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+@media (max-width: 760px) {
+  .hero .me-pic {
+    width: calc(100% + 2 * var(--gut));
+    height: min(118vw, 620px);
+    margin: 8px calc(-1 * var(--gut)) 0;
+    transform: none;
+    object-fit: cover;
+    object-position: 50% 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .hero h1 {
+    position: relative;
+    left: 0;
+    right: 0;
+    margin-top: -19vw;
+  }
+}
+
+/* ===== LEGO ===== */
+.lg {
+  background: #c4090f;
+  color: #fff;
+}
+.lg .btn {
+  --fg: #fff;
+  --bg: #c4090f;
+}
+
+/* ===== Vista en directo del índice ===== */
+.peek {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: calc(var(--gut) + 200px);
+  width: min(35vw, 660px);
+  aspect-ratio: 8/5;
+  margin-top: min(-11vw, -1px);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0000001f;
+  transform: translate3d(0, var(--py, 0px), 0);
+  transition:
+    transform 0.9s var(--out),
+    opacity 0.4s ease;
+  pointer-events: none;
+}
+.peek.none {
+  opacity: 0;
+}
+.peek iframe,
+.peek img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.peek iframe {
+  width: 1440px;
+  height: 900px;
+  max-width: none;
+  background: #fff;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 0.4));
+}
+.peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.peek .ready {
+  opacity: 1;
+}
+@media (max-width: 900px), (hover: none) {
+  .peek {
+    display: none;
   }
 }

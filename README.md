@@ -13,7 +13,7 @@ Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CS
 
 Los proyectos no usan capturas: cada hueco con `data-live` carga la web real.
 
-- Máximo Parra, LT Impulsa y Plana se cargan desde su dirección publicada.
+- Máximo Parra, LEGO, LT Impulsa y Plana se cargan desde su dirección publicada.
 - NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia ligera en `proyectos/`, así funcionan sin activar GitHub Pages en sus repositorios.
 
 El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`.
@@ -30,4 +30,4 @@ Abre `index.html` en el navegador, o usa Live Server en Visual Studio Code.
 
 ## Cambiar la foto de portada
 
-Sustituye `img/retrato.webp` por otra imagen con el mismo nombre. El fondo de la portada es negro, así que funciona mejor una foto con fondo oscuro.
+Sustituye `img/retrato.webp` por otra imagen con el mismo nombre. La portada es blanca, así que la foto necesita el fondo blanco puro.
