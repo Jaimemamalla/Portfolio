@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="media/logo-albacete-favicon.png">
+        <title>Albacete - Turismo y Provincia</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        
+        <header class="main-header">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="media/logo-albacete.jpg" alt="Logotipo Albacete Turismo - Navaja y Molino">
+                </a>
+            </div>
+            
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ciudad.html">La ciudad</a></li>
+                    <li><a href="provincia.html">La provincia</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero-section">
+                
+                <div class="slideshow-container">
+                    <div class="mySlides fade">
+                        <img src="media/slider1.webp" alt="Feria de Albacete">
+                    </div>
+                    <div class="mySlides fade">
+                        <img src="media/slider2.jpg" alt="Pasaje de Lodares">
+                    </div>
+                    <div class="mySlides fade">
+                        <img src="media/slider3.jpg" alt="Sierra del Segura">
+                    </div>
+                </div>
+
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+                    <h2>Descubre Albacete: Puerta de La Mancha</h2>
+                    <p>Visitas imprescindibles, gastronomía, actividades...</p>
+                    <a href="ciudad.html" class="cta-button">Ver Imprescindibles</a>
+                </div>
+
+                <div class="slider-dots">
+                    <span class="dot" onclick="currentDotSlide(0)"></span>
+                    <span class="dot" onclick="currentDotSlide(1)"></span>
+                    <span class="dot" onclick="currentDotSlide(2)"></span>
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+            </section>
+        </main>
+
+        <section class="seccion-destacados container">
+            <h3 class="titulo-seccion">Explora lo mejor de Albacete</h3>
+            
+            <div class="grid-tarjetas">
+                <article class="card">
+                    <img src="media/pasaje-lodares.jpg" alt="Pasaje de Lodares"> <div class="card-content">
+                        <h4>La ciudad</h4>
+                        <p>Modernismo, compras y el famoso Pasaje de Lodares.</p>
+                        <a href="ciudad.html">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="media/nacimiento-riomundo.jpg" alt="Río Mundo">
+                    <div class="card-content">
+                        <h4>Naturaleza</h4>
+                        <p>Descubre los chorros del Río Mundo y la Sierra.</p>
+                        <a href="provincia.html">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="media/miguelitos.jpg" alt="Gastronomía">
+                    <div class="card-content">
+                        <h4>Gastronomía</h4>
+                        <p>Gazpachos, atascaburras y los dulces de La Roda.</p>
+                        <a href="#">Saborear <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="banner-feria">
+            <div class="feria-overlay"></div>
+            <div class="feria-content">
+                <span class="badge-feria">Interés Turístico Internacional</span>
+                
+                <h3>Feria de Albacete</h3>
+                
+                <div class="feria-fecha">
+                    <span class="fecha-grande">07 - 17</span>
+                    <span class="fecha-mes">SEPTIEMBRE</span>
+                </div>
+
+                <p>Vive la mejor feria de España. Tradición, fiesta y cultura.</p>
+                
+                <div id="cuenta-atras" class="countdown">
+                    <div class="time-box">
+                        <span id="dias">00</span>
+                        <span class="label">Días</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="horas">00</span>
+                        <span class="label">Horas</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutos">00</span>
+                        <span class="label">Min</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="segundos">00</span>
+                        <span class="label">Seg</span>
+                    </div>
+                </div>
+                <a href="https://feria.albacete.es/es" target="_blank" class="cta-button btn-feria">Ver Programa</a>
+            </div>
+        </section>
+
+        <section class="info-practica-section">
+            <div class="container">
+                <h3 class="titulo-seccion">Información Práctica</h3>
+                
+                <div class="grid-info-practica">
+                    
+                    <div class="info-card">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-train-subway"></i>
+                        </div>
+                        <h4>Cómo llegar</h4>
+                        <p>Albacete cuenta con estación de AVE y excelentes conexiones.</p>
+                        <div class="info-links">
+                            <a href="https://www.renfe.com" target="_blank" class="link-pill">Renfe</a>
+                            <a href="https://www.alsa.es" target="_blank" class="link-pill">Autobús</a>
+                        </div>
+                    </div>
+
+                    <div class="info-card map-card">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Plaza+del+Altozano,+Albacete&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                        <div class="map-overlay">
+                            <span><i class="fa-solid fa-map-pin"></i> Plaza del Altozano</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card contact-card">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                        <h4>Oficina de turismo</h4>
+                        <p>Plaza del Altozano, s/n.</p>
+                        <ul class="contact-list">
+                            <li><i class="fa-solid fa-phone"></i> 967 630 000</li>
+                            <li><i class="fa-solid fa-envelope"></i> info@albacete.es</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="clima-container-integrado" style="margin-top: 50px;">
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05);">
+                        
+                        <h4 style="text-align: center; font-size: 1.5rem; color: var(--color-primary); margin-bottom: 5px;">Climatología anual</h4>
+                        <p style="text-align: center; color: #666; margin-bottom: 25px;">Temperatura media mensual en Albacete (°C)</p>
+                        
+                        <div style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="graficoClima"></canvas>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 20px;">
+                            <a href="http://www.aemet.es/es/eltiempo/prediccion/municipios/albacete-id02003" target="_blank" style="color: var(--color-secondary); font-weight: bold; text-decoration: none;">
+                                Ver previsión de hoy en AEMET <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="container footer-grid">
+                
+                <div class="footer-col">
+                    <h3>Albacete Turismo</h3>
+                    <p>Tu guía oficial para descubrir los encantos de la capital y la provincia. Desde la Feria hasta la Sierra del Segura.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explora</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="ciudad.html">La ciudad</a></li>
+                        <li><a href="provincia.html">La provincia</a></li>
+                        <li><a href="https://feria.albacete.es/es" target="_blank">Feria 2025</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Aviso legal</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Turismo Albacete. Proyecto DWA UDIT.</p>
+            </div>
+        </footer>
+
+        <!-- jQuery -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <!-- JS  -->
+        <script src="js/script.js"></script>
+    </body>
+</html>

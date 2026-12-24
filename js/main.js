@@ -1,67 +1,105 @@
 {
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Nombre: cada letra se ensancha al acercar el ratón y las demás le dejan sitio
-  const h1 = document.getElementById("name"),
-    words = [...h1.querySelectorAll("b")],
-    small = matchMedia("(max-width: 760px)");
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const wide = matchMedia("(min-width: 861px)");
+  const small = matchMedia("(max-width: 760px)");
+
+  // Acercamiento suave que dura lo mismo en pantallas de 60, 120 o 144 Hz
+  const ease = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
+
+  /* ---------- Scroll ---------- */
+  const lenis =
+    !calm && window.Lenis
+      ? new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { duration: 1.4 } })
+      : null;
+  let y = scrollY;
+  let lastMove = 0;
+  addEventListener("scroll", () => (lastMove = performance.now()), { passive: true });
+
+  /* ---------- Nombre: las letras se ensanchan cerca del ratón ---------- */
+  const h1 = $("#name");
+  const words = $$("b", h1);
   for (const w of words) w.innerHTML = [...w.textContent].map((c) => `<i>${c}</i>`).join("");
-  const letters = [...h1.querySelectorAll("i")];
-  let mid = [];
-  const widths = (x) => {
-    const want = letters.map((l, i) =>
-      x == null ? 100 : 62 + 88 * Math.exp(-(((mid[i] - x) / (innerWidth * 0.13)) ** 2)),
-    );
-    const k = 100 / (want.reduce((a, b) => a + b, 0) / want.length);
-    letters.forEach((l, i) => {
-      l.style.fontStretch = Math.max(50, Math.min(150, want[i] * k)).toFixed(1) + "%";
-    });
+  const letters = $$("i", h1).map((el, i) => ({
+    el,
+    mid: 0,
+    size: 1,
+    now: calm ? 100 : 55,
+    goal: 100,
+    wait: i * 0.045,
+  }));
+  let pointer = null;
+  let nameSeen = true;
+
+  const paintName = () => {
+    for (const l of letters) l.el.style.fontVariationSettings = `"wdth" ${l.now.toFixed(2)}`;
   };
-  const fit = () => {
-    widths(null);
+  const fitName = () => {
+    const keep = letters.map((l) => l.now);
+    for (const l of letters) l.now = 100;
+    paintName();
     h1.style.fontSize = "";
-    if (small.matches)
+    for (const w of words) w.style.fontSize = w.style.width = "";
+    if (small.matches) {
       for (const w of words) {
         w.style.width = "max-content";
         w.style.fontSize = "100px";
-        w.style.fontSize = ((100 * h1.clientWidth) / w.offsetWidth) * 0.99 + "px";
+        w.style.fontSize = (99 * h1.clientWidth) / w.offsetWidth + "px";
       }
-    else {
-      for (const w of words) {
-        w.style.fontSize = "";
-        w.style.width = "";
-      }
+    } else {
       h1.style.fontSize = "100px";
       const sum = words.reduce((a, w) => a + w.scrollWidth, 0);
-      h1.style.fontSize = Math.min(((100 * h1.clientWidth) / sum) * 0.955, innerHeight * 0.42) + "px";
+      h1.style.fontSize = Math.min((95 * h1.clientWidth) / sum, innerHeight * 0.42) + "px";
     }
-    mid = letters.map((l) => {
-      const r = l.getBoundingClientRect();
-      return r.left + r.width / 2;
-    });
+    for (const l of letters) {
+      const r = l.el.getBoundingClientRect();
+      l.mid = r.left + r.width / 2;
+      l.size = r.width;
+    }
+    letters.forEach((l, i) => (l.now = keep[i]));
+    paintName();
   };
-  let aim = null,
-    now = null,
-    busy = false;
-  const flow = () => {
-    now += (aim - now) * 0.14;
-    widths(now);
-    if (Math.abs(aim - now) > 0.5) requestAnimationFrame(flow);
-    else busy = false;
+  const aimName = () => {
+    if (pointer === null || small.matches) return letters.forEach((l) => (l.goal = 100));
+    const want = letters.map((l) => 1 + 0.75 * Math.exp(-(((l.mid - pointer) / (innerWidth * 0.14)) ** 2)));
+    // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
+    const total = letters.reduce((a, l) => a + l.size, 0);
+    const k = total / letters.reduce((a, l, i) => a + l.size * want[i], 0);
+    letters.forEach((l, i) => (l.goal = clamp(100 * k * want[i], 52, 150)));
   };
-  if (!calm && matchMedia("(hover: hover)").matches)
-    h1.parentElement.addEventListener("pointermove", (e) => {
-      if (small.matches) return;
-      aim = e.clientX;
-      now ??= aim;
-      if (!busy) {
-        busy = true;
-        requestAnimationFrame(flow);
+  const moveName = (dt) => {
+    if (!nameSeen) return;
+    let changed = false;
+    for (const l of letters) {
+      if (l.wait > 0) {
+        l.wait -= dt;
+        continue;
       }
+      if (Math.abs(l.goal - l.now) < 0.05) continue;
+      l.now = ease(l.now, l.goal, 6.5, dt);
+      changed = true;
+    }
+    if (changed) paintName();
+  };
+  if (mouse && !calm) {
+    const hero = h1.parentElement;
+    hero.addEventListener("pointermove", (e) => {
+      pointer = e.clientX;
+      aimName();
     });
+    hero.addEventListener("pointerleave", () => {
+      pointer = null;
+      aimName();
+    });
+  }
 
-  // Índice: el fondo y la imagen toman los del proyecto señalado
-  const idx = document.getElementById("web"),
-    items = [...idx.querySelectorAll("a")];
+  /* ---------- Índice: el fondo toma el color del proyecto señalado ---------- */
+  const idx = $("#web");
+  const items = $$("a", idx);
   const pick = (a) => {
     for (const o of items) o.classList.toggle("on", o === a);
     idx.style.setProperty("--ibg", a.dataset.bg);
@@ -70,18 +108,27 @@
   for (const a of items) for (const ev of ["pointerenter", "focus"]) a.addEventListener(ev, () => pick(a));
   pick(items[0]);
 
-  // Proyectos apilados: cada franja se queda fija cuando se ve entera y la siguiente la tapa
-  const bands = [...document.querySelectorAll(".deck > section")];
-  const gr = document.getElementById("grafico");
-  const strip = document.getElementById("strip");
-  const wide = matchMedia("(min-width: 861px)");
+  /* ---------- Franjas apiladas, galería lateral y fotos ---------- */
+  const bands = $$(".deck > section").map((el) => ({ el, mark: el.previousElementSibling, top: 0, p: -1 }));
+  for (const b of bands) while (!b.mark.classList.contains("at")) b.mark = b.mark.previousElementSibling;
+  const gr = $("#grafico");
+  const strip = $("#strip");
+  const drift = $$(".open img, .wall img").map((el) => ({
+    el,
+    box: el.parentElement,
+    top: 0,
+    h: 0,
+    last: null,
+  }));
+  let grTop = 0;
   let run = 0;
-  const slide = () => {
-    if (run)
-      strip.style.transform = `translateX(${-Math.min(run, Math.max(0, -gr.getBoundingClientRect().top))}px)`;
-  };
-  const layout = () => {
-    for (const b of bands) b.style.setProperty("--stick", Math.min(0, innerHeight - b.offsetHeight) + "px");
+  const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
+
+  const measure = () => {
+    for (const b of bands) {
+      b.el.style.setProperty("--stick", Math.min(0, innerHeight - b.el.offsetHeight) + "px");
+      b.p = -1;
+    }
     const pin = wide.matches && !calm;
     gr.classList.toggle("pin", pin);
     run = 0;
@@ -92,95 +139,108 @@
         strip.scrollWidth - gr.clientWidth + 2 * parseFloat(getComputedStyle(gr).paddingLeft),
       );
       gr.style.setProperty("--run", innerHeight + run + "px");
-      slide();
+    }
+    for (const b of bands) b.top = pageTop(b.mark);
+    grTop = pageTop(gr);
+    for (const d of drift) {
+      d.top = pageTop(d.box);
+      d.h = d.box.offsetHeight;
+      d.last = null;
+    }
+    lenis?.resize();
+  };
+
+  const place = () => {
+    const vh = innerHeight;
+    if (run) strip.style.transform = `translate3d(${-clamp(y - grTop, 0, run)}px,0,0)`;
+    if (calm) return;
+    if (wide.matches)
+      for (let i = 0; i < bands.length - 1; i++) {
+        const b = bands[i];
+        const p = clamp(1 - (bands[i + 1].top - y) / vh);
+        if (p === b.p) continue;
+        b.p = p;
+        b.el.style.setProperty("--p", p.toFixed(4));
+      }
+    for (const d of drift) {
+      const t = (d.top + d.h / 2 - y - vh / 2) / (vh + d.h);
+      if (Math.abs(t) > 0.62 || t === d.last) continue;
+      d.last = t;
+      d.el.style.transform = `translate3d(0,${(t * -10).toFixed(3)}%,0) scale(1.14)`;
     }
   };
-  addEventListener("scroll", slide, { passive: true });
-  const all = () => {
-    fit();
-    layout();
+
+  const move = (dir) => {
+    const step = dir * innerWidth * 0.5;
+    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run), { duration: 1.1 });
+    else
+      (run ? window : strip).scrollBy({ [run ? "top" : "left"]: step, behavior: calm ? "auto" : "smooth" });
   };
-  all();
-  addEventListener("resize", all);
-  addEventListener("load", all);
-  document.fonts.load("900 40px Anybody").then(all, () => {});
-  const grew = new ResizeObserver(layout);
-  grew.observe(strip);
-  for (const b of bands) grew.observe(b);
-  const move = (dir) =>
-    (run ? window : strip).scrollBy({
-      [run ? "top" : "left"]: dir * innerWidth * 0.5,
-      behavior: calm ? "auto" : "smooth",
-    });
-  document.getElementById("prev").addEventListener("click", () => move(-1));
-  document.getElementById("next").addEventListener("click", () => move(1));
+  $("#prev").addEventListener("click", () => move(-1));
+  $("#next").addEventListener("click", () => move(1));
   strip.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      move(e.key === "ArrowRight" ? 1 : -1);
-    }
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    move(e.key === "ArrowRight" ? 1 : -1);
   });
 
-  // Webs en directo: se cargan al acercarse y se quitan al alejarse, para que la página vaya ligera.
-  // Las de GitHub Pages se comprueban antes; si una no está publicada, su hueco no aparece.
-  const answers = new Map();
-  const online = (url) => {
-    if (!url.includes(".github.io/")) return Promise.resolve("si");
-    if (!answers.has(url))
-      answers.set(
-        url,
-        fetch(url).then(
-          (r) => (r.ok ? "si" : "no"),
-          () => "bloqueada",
-        ),
-      );
-    return answers.get(url);
-  };
-  const frames = [...document.querySelectorAll("[data-live]")];
-  const note = (el) => {
-    el.innerHTML = "<p>La web se ve aquí en directo en GitHub Pages</p>";
-    el.dataset.note = "1";
-  };
-  const show = async (el) => {
-    const url = el.dataset.live;
-    const state = await online(url);
-    if (state === "no") return el.classList.add("off");
-    if (state === "bloqueada") return note(el);
-    if (!el.near || el.dataset.note || el.firstElementChild) return;
+  /* ---------- Webs en directo ----------
+     Se cargan de una en una, con antelación y solo cuando el scroll está parado, para no dar tirones.
+     Una vez cargadas no se borran: las que quedan lejos se ocultan y dejan de gastar. */
+  const lives = $$("[data-live]").map((el) => ({ el, frame: null, done: false }));
+  const visible = new Set();
+  let loading = false;
+  const mount = (l) => {
+    loading = true;
     const f = document.createElement("iframe");
-    f.src = url;
+    const end = () => {
+      if (l.done) return;
+      l.done = true;
+      loading = false;
+      requestAnimationFrame(() => l.el.classList.add("ready"));
+    };
+    f.addEventListener("load", end);
+    setTimeout(end, 6000);
+    f.src = l.el.dataset.live;
     f.tabIndex = -1;
     f.setAttribute("aria-hidden", "true");
-    el.append(f);
+    l.frame = f;
+    l.el.append(f);
   };
-  document.addEventListener("securitypolicyviolation", (e) => {
-    if (e.effectiveDirective !== "frame-src") return;
-    for (const el of frames) if (el.dataset.live.startsWith(e.blockedURI)) note(el);
-  });
-  const nearby = new IntersectionObserver(
+  const feed = () => {
+    if (loading || document.hidden || performance.now() - lastMove < 180) return;
+    const waiting = lives.filter((l) => !l.frame && !l.blocked);
+    if (!waiting.length) return;
+    const dist = (l) => Math.abs(l.el.getBoundingClientRect().top - innerHeight / 2);
+    const next = waiting.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+    // en el móvil solo las cercanas, para no gastar datos ni memoria
+    if (!wide.matches && dist(next) > innerHeight * 2) return;
+    mount(next);
+  };
+  const near = new IntersectionObserver(
     (list) => {
-      for (const { target: el, isIntersecting } of list) {
-        el.near = isIntersecting;
-        if (isIntersecting) show(el);
-        else if (!el.dataset.note) el.replaceChildren();
-      }
+      for (const { target, isIntersecting } of list) target.classList.toggle("far", !isIntersecting);
     },
-    { rootMargin: "60% 0px" },
+    { rootMargin: "50% 0px" },
   );
   const scale = new ResizeObserver((list) => {
-    for (const { target: el } of list) {
-      const w = parseFloat(getComputedStyle(el).getPropertyValue("--w"));
-      if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / w);
-    }
+    for (const { target: el } of list) if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / 1440);
   });
-  for (const el of frames) {
-    nearby.observe(el);
-    scale.observe(el);
+  for (const l of lives) {
+    near.observe(l.el);
+    scale.observe(l.el);
   }
-  for (const a of document.querySelectorAll("[data-if]"))
-    online(a.dataset.if).then((s) => (a.hidden = s !== "si"));
+  document.addEventListener("securitypolicyviolation", (e) => {
+    if (e.effectiveDirective !== "frame-src") return;
+    for (const l of lives)
+      if (l.el.dataset.live.startsWith(e.blockedURI)) {
+        l.blocked = true;
+        l.frame?.remove();
+        l.el.classList.remove("ready");
+      }
+  });
 
-  // Botones
+  /* ---------- Botones ---------- */
   const label = (el, text) => {
     el.setAttribute("aria-label", text);
     el.innerHTML =
@@ -188,38 +248,49 @@
       [...text].map((c, i) => `<i style="--i:${i}">${c}</i>`).join("") +
       "</span>";
   };
-  const mouse = matchMedia("(hover: hover)").matches;
-  for (const el of document.querySelectorAll(".links a, .links button, .nav button")) {
+  const magnets = [];
+  for (const el of $$(".links a, .links button, .nav button")) {
     el.classList.add("btn");
     label(el, el.textContent.trim());
     if (!mouse) continue;
+    const m = { el, x: 0, y: 0, gx: 0, gy: 0 };
+    magnets.push(m);
+    const read = (e) => {
+      const q = el.getBoundingClientRect();
+      return { q, dx: e.clientX - (q.left - m.x), dy: e.clientY - (q.top - m.y) };
+    };
     const ink = (e) => {
-      const q = el.getBoundingClientRect(),
-        x = e.clientX - q.left,
-        y = e.clientY - q.top;
-      el.style.setProperty("--x", x + "px");
-      el.style.setProperty("--y", y + "px");
+      const { q, dx, dy } = read(e);
+      el.style.setProperty("--x", dx + "px");
+      el.style.setProperty("--y", dy + "px");
       el.style.setProperty("--d", 2.1 * Math.hypot(q.width, q.height) + "px");
     };
     el.addEventListener("pointerenter", ink);
     el.addEventListener("pointerleave", (e) => {
       ink(e);
-      el.style.setProperty("--mx", "0px");
-      el.style.setProperty("--my", "0px");
+      m.gx = m.gy = 0;
     });
     if (!calm)
       el.addEventListener("pointermove", (e) => {
-        const q = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (e.clientX - q.left - q.width / 2) * 0.12 + "px");
-        el.style.setProperty("--my", (e.clientY - q.top - q.height / 2) * 0.25 + "px");
+        const { q, dx, dy } = read(e);
+        m.gx = (dx - q.width / 2) * 0.16;
+        m.gy = (dy - q.height / 2) * 0.32;
       });
   }
-  for (const el of document.querySelectorAll(".top a")) {
+  const pull = (dt) => {
+    for (const m of magnets) {
+      if (Math.abs(m.gx - m.x) + Math.abs(m.gy - m.y) < 0.02) continue;
+      m.x = ease(m.x, m.gx, 9, dt);
+      m.y = ease(m.y, m.gy, 9, dt);
+      m.el.style.transform = `translate3d(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px,0)`;
+    }
+  };
+  for (const el of $$(".top a")) {
     el.classList.add("roll");
     label(el, el.textContent.trim());
   }
 
-  const copy = document.getElementById("copy");
+  const copy = $("#copy");
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("jaimeamayasanchez02@gmail.com");
@@ -227,8 +298,63 @@
     } catch {
       label(copy, "Selecciónalo arriba");
     }
-    setTimeout(() => {
-      label(copy, "Copiar correo");
-    }, 2200);
+    setTimeout(() => label(copy, "Copiar correo"), 2200);
   });
+
+  /* ---------- Entrada de textos e imágenes: solo se desplazan, nunca se ocultan ---------- */
+  if (!calm) {
+    const enter = new IntersectionObserver(
+      (list) => {
+        for (const e of list)
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            enter.unobserve(e.target);
+          }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    const groups =
+      ".case > *, .th .txt > *, .th .two > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
+    for (const el of $$(groups)) {
+      el.classList.add("rise");
+      el.style.setProperty("--n", [...el.parentElement.children].indexOf(el) % 3);
+      enter.observe(el);
+    }
+  }
+
+  /* ---------- Un único bucle para todo el movimiento ---------- */
+  new IntersectionObserver(([e]) => (nameSeen = e.isIntersecting)).observe(h1);
+  let before = performance.now();
+  const frame = (now) => {
+    const dt = Math.min(0.05, (now - before) / 1000);
+    before = now;
+    lenis?.raf(now);
+    y = scrollY;
+    place();
+    moveName(dt);
+    pull(dt);
+    requestAnimationFrame(frame);
+  };
+
+  const all = () => {
+    fitName();
+    measure();
+    aimName();
+  };
+  let later;
+  const soon = () => {
+    clearTimeout(later);
+    later = setTimeout(all, 80);
+  };
+  all();
+  addEventListener("resize", soon);
+  addEventListener("load", all);
+  document.fonts.load("900 40px Anybody").then(all, () => {});
+  const grew = new ResizeObserver(() => {
+    clearTimeout(later);
+    later = setTimeout(measure, 80);
+  });
+  grew.observe($("main"));
+  requestAnimationFrame(frame);
+  setInterval(feed, 250);
 }

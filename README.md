@@ -1,6 +1,6 @@
 # Portfolio de Jaime Amaya
 
-Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CSS y JavaScript, sin dependencias ni paso de compilación.
+Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CSS y JavaScript, sin paso de compilación.
 
 ## Estructura
 
@@ -11,7 +11,12 @@ Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CS
 
 ## Webs en directo
 
-Los proyectos web no usan capturas: cada hueco con `data-live` carga la web publicada. Si una web de GitHub Pages todavía no está publicada, su hueco y su botón "Ver la web" no aparecen. En cuanto se publica, salen solos, sin tocar el código.
+Los proyectos no usan capturas: cada hueco con `data-live` carga la web real.
+
+- Máximo Parra, LT Impulsa y Plana se cargan desde su dirección publicada.
+- NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia ligera en `proyectos/`, así funcionan sin activar GitHub Pages en sus repositorios.
+
+El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`.
 
 ## Verla en local
 

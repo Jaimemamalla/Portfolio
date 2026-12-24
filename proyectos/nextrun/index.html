@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextRun</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="media/favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="media/favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="media/favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="media/favicon/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://site-assets.fontawesome.com/releases/v7.1.0/css/all.css"
+    />
+  </head>
+  <body>
+    <!-- ANCLA Y HEADER -->
+
+    <header class="site-header" id="top">
+      <a href="index.html" class="brand" aria-label="Ir a inicio">
+        <img
+          src="media/img/NextRun_logo.webp"
+          alt="NextRun"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="menu" id="main-menu">
+          <li class="menulink"><a href="eventos.html">Eventos</a></li>
+          <li class="menulink"><a href="corredores.html">Corredores</a></li>
+          <li class="menulink"><a href="marcas.html">Mis marcas</a></li>
+          <li class="menulink menulink--profile-mobile">
+            <a href="perfil.html">Perfil</a>
+          </li>
+        </ul>
+
+        <a class="profile-icon" href="perfil.html" aria-label="Perfil">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </a>
+
+        <button
+          class="burger"
+          type="button"
+          aria-controls="main-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+      <section class="hero" aria-label="Hero con vídeo">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source
+            src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_Video.mp4"
+            type="video/mp4"
+          />
+          <p class="video-fallback">
+            Tu navegador no es compatible con vídeo HTML5.
+            <a href="https://ik.imagekit.io/TU_ID/ruta/hero.mp4" download
+              >Descargar vídeo</a
+            >
+          </p>
+        </video>
+
+        <div class="hero__overlay">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              SUPERA TUS <span class="accent-text">LÍMITES</span>
+            </h1>
+            <p class="hero__paragraph">
+              Únete a la comunidad de corredores más grande y alcanza tu mejor
+              versión hoy mismo.
+            </p>
+          </div>
+
+          <a
+            href="#welcome-section"
+            class="hero__scroll-down"
+            aria-label="Bajar"
+          >
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+
+        <div class="video-fallback-overlay" id="videoFallback" hidden>
+          <p>
+            No se ha podido cargar el vídeo en este dispositivo.
+            <a
+              href="https://ik.imagekit.io/TU_ID/ruta/hero.mp4"
+              target="_blank"
+              rel="noopener"
+              >Abrir vídeo</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN WELCOME -->
+
+      <section class="welcome" aria-label="Bienvenida">
+        <div class="welcome__wrap">
+          <div class="welcome__text">
+            <span class="welcome__tag">Tu próxima meta</span>
+            <h1 class="welcome__title">
+              BIENVENIDOS A <strong>NextRun</strong>
+            </h1>
+
+            <p class="welcome__description">
+              NextRun es la plataforma definitiva diseñada por y para
+              corredores, donde podrás descubrir los mejores eventos deportivos,
+              desde maratones urbanas hasta desafíos de montaña. Gestiona tu
+              perfil, analiza tus marcas personales con datos biométricos
+              precisos y conecta con una comunidad global que comparte tu pasión
+              por el running. Todo lo que necesitas para preparar tu próxima
+              carrera y superar tus límites está a un solo clic de distancia.
+            </p>
+          </div>
+
+          <figure class="welcome__media">
+            <img
+              src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_1.png"
+              alt="Corredor entrenando"
+              class="welcome__img"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECCIÓN PRÓXIMOS EVENTOS -->
+
+      <section
+        class="section-cards"
+        aria-label="Tarjetas desplegables de eventos"
+      >
+        <h2 id="cardsTitle" class="welcome__title">PRÓXIMOS EVENTOS</h2>
+
+        <div class="cards-grid event-grid">
+          <article class="event-card">
+            <button
+              class="event-toggle"
+              aria-expanded="false"
+              aria-controls="panel-card-1"
+            >
+              <img
+                class="event-image"
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_2.jpg?updatedAt=1767560866523"
+                alt="Maratón Ciudad 42K"
+                loading="lazy"
+              />
+              <h3 class="event-title">MARATÓN CIUDAD · 42K</h3>
+              <i class="fa-solid fa-plus event-icon" aria-hidden="true"></i>
+            </button>
+            <div
+              id="panel-card-1"
+              class="event-panel"
+              role="region"
+              aria-label="Detalles Maratón Ciudad"
+            >
+              <p>
+                Velocidad pura por todo el centro urbano de Barcelona. Series
+                clasificatorias y final intensa con atletas profesionales. ¿Te
+                atreves a probar tus límites en 42K metros?
+              </p>
+              <br />
+              <p class="event-meta">
+                <strong>Fecha:</strong> 12/01/2026 |
+                <strong>Localización:</strong> Barcelona |
+                <strong>Distancia:</strong> 42K | <strong>Salida:</strong> 8:30
+                | <strong>Desnivel:</strong> +350m |
+                <strong>Inscripción:</strong> Abierta
+              </p>
+              <br />
+              <p>
+                Recorrido urbano con avituallamientos cada 5K. Pacers: 3h / 3h30
+                / 4h.
+              </p>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <button
+              class="event-toggle"
+              aria-expanded="false"
+              aria-controls="panel-card-2"
+            >
+              <img
+                class="event-image"
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_3.jpg?updatedAt=1767560866084"
+                alt="Media Maratón Costa 21K"
+                loading="lazy"
+              />
+              <h3 class="event-title">MEDIA MARATÓN COSTA · 21K</h3>
+              <i class="fa-solid fa-plus event-icon" aria-hidden="true"></i>
+            </button>
+            <div
+              id="panel-card-2"
+              class="event-panel"
+              role="region"
+              aria-label="Detalles Media Maratón Costa"
+            >
+              <p>
+                La prueba reina de la arena regresa este enero. Recorrido
+                homologado, rápido y perfecto para marca personal. Incluye
+                avituallamientos premium y medalla finisher.
+              </p>
+              <br />
+              <p class="event-meta">
+                <strong>Fecha:</strong> 20/01/2026 |
+                <strong>Localización:</strong> Costa Brava |
+                <strong>Distancia:</strong> 21K | <strong>Salida:</strong> 9:00
+                | <strong>Perfil llano</strong> |
+                <strong>Ideal para MMP</strong>
+              </p>
+              <br />
+              <p>
+                Servicios: guardarropa, pacers 1:30 / 1:45 / 2:00, animación en
+                el paseo.
+              </p>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <button
+              class="event-toggle"
+              aria-expanded="false"
+              aria-controls="panel-card-3"
+            >
+              <img
+                class="event-image"
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_4.png?updatedAt=1767561042602"
+                alt="Popular 10K Centro"
+                loading="lazy"
+              />
+              <h3 class="event-title">POPULAR 10K · CENTRO</h3>
+              <i class="fa-solid fa-plus event-icon" aria-hidden="true"></i>
+            </button>
+            <div
+              id="panel-card-3"
+              class="event-panel"
+              role="region"
+              aria-label="Detalles Popular 10K"
+            >
+              <p>
+                Ideal para disfrutar con tu grupo de entrenamiento. Corre bajo
+                el amanecer de la ciudad de Madrid en una experiencia única. Se
+                incluye música en directo cada kilómetro, además de una comida y
+                fiesta post-carrera.
+              </p>
+              <br />
+              <p class="event-meta">
+                <strong>Fecha:</strong> 03/02/2026 |
+                <strong>Localización:</strong> Madrid |
+                <strong>Distancia:</strong> 10K | <strong>Salida:</strong> 6:30
+                | <strong>Circuito homologado</strong>
+              </p>
+              <br />
+              <p>
+                Camiseta técnica incluida. Tramos rápidos y buena animación.
+                Avituallamiento en el km 5.
+              </p>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <button
+              class="event-toggle"
+              aria-expanded="false"
+              aria-controls="panel-card-4"
+            >
+              <img
+                class="event-image"
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_5.png?updatedAt=1767560085723"
+                alt="Trail Montaña 25K"
+                loading="lazy"
+              />
+              <h3 class="event-title">TRAIL CUMBRE · 25K</h3>
+              <i class="fa-solid fa-plus event-icon" aria-hidden="true"></i>
+            </button>
+            <div
+              id="panel-card-4"
+              class="event-panel"
+              role="region"
+              aria-label="Detalles Trail Montaña"
+            >
+              <p>
+                Abandona el asfalto y conecta con la naturaleza. Un trail
+                técnico con 1200m de desnivel positivo que pondrá a prueba tu
+                resistencia y técnica en bajada. Paisajes espectaculares
+                garantizados.
+              </p>
+              <br />
+              <p class="event-meta">
+                <strong>Fecha:</strong> 15/02/2026 |
+                <strong>Localización:</strong> Zegama Aizkorri |
+                <strong>Distancia:</strong> 25K | <strong>Salida:</strong> 9:30
+                | <strong>Terreno mixto:</strong> +1200m
+              </p>
+              <br />
+              <p>
+                Recomendado calzado trail y frontal si hay niebla.
+                Avituallamiento en km 7 y meta.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN TOP RUNNERS -->
+
+      <section
+        id="toprunners"
+        class="section-toprunners"
+        aria-labelledby="topRunnersTitle"
+      >
+        <div class="toprunners__wrap">
+          <header class="section-header">
+            <span class="welcome__tag">Récords de la Comunidad</span>
+            <h2 id="topRunnersTitle" class="welcome__title">
+              TOP <strong>RUNNERS</strong>
+            </h2>
+          </header>
+
+          <div class="toprunners-slideshow">
+            <div class="slideshow-container">
+              <div class="viewport">
+                <figure class="runnerSlide fade">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_6.png"
+                    alt="Alejandro Hernández"
+                  />
+                  <figcaption class="caption">
+                    <div class="caption__info">
+                      <span class="runner-name">ALEJANDRO HERNÁNDEZ</span>
+                      <span class="runner-event">MARATÓN CIUDAD · 10K</span>
+                    </div>
+                    <div class="caption__metric">
+                      <i class="fa-solid fa-stopwatch"></i>
+                      <span class="time">33:12</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="runnerSlide fade">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_7.png"
+                    alt="Jaime Amaya"
+                  />
+                  <figcaption class="caption">
+                    <div class="caption__info">
+                      <span class="runner-name">JAIME AMAYA</span>
+                      <span class="runner-event">MEDIA MARATÓN COSTA</span>
+                    </div>
+                    <div class="caption__metric">
+                      <i class="fa-solid fa-stopwatch"></i>
+                      <span class="time">1:12:45</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="runnerSlide fade">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_8.png"
+                    alt="Aitor Ochoa"
+                  />
+                  <figcaption class="caption">
+                    <div class="caption__info">
+                      <span class="runner-name">AITOR OCHOA</span>
+                      <span class="runner-event">POPULAR MADRID · 5K</span>
+                    </div>
+                    <div class="caption__metric">
+                      <i class="fa-solid fa-stopwatch"></i>
+                      <span class="time">16:58</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="runnerSlide fade">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_9.png"
+                    alt="Micaela Noriega"
+                  />
+                  <figcaption class="caption">
+                    <div class="caption__info">
+                      <span class="runner-name">MICAELA NORIEGA</span>
+                      <span class="runner-event">MARATÓN VALENCIA</span>
+                    </div>
+                    <div class="caption__metric">
+                      <i class="fa-solid fa-stopwatch"></i>
+                      <span class="time">2:37:41</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="runnerSlide fade">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_10.png"
+                    alt="Jose Mª Cancho"
+                  />
+                  <figcaption class="caption">
+                    <div class="caption__info">
+                      <span class="runner-name">JOSE Mª CANCHO</span>
+                      <span class="runner-event">ULTRATRAIL MONT BLANC</span>
+                    </div>
+                    <div class="caption__metric">
+                      <i class="fa-solid fa-stopwatch"></i>
+                      <span class="time">42:15:31</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <button class="nav-btn prev" aria-label="Anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="nav-btn next" aria-label="Siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <div class="dots-container">
+              <span class="dot"></span><span class="dot"></span
+              ><span class="dot"></span><span class="dot"></span
+              ><span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULARIO -->
+
+      <section id="signup" class="signup" aria-labelledby="signupTitle">
+        <div class="signup__card">
+          <header class="signup__header">
+            <h2 id="signupTitle" class="welcome__title">
+              ÚNETE A <strong>NextRun</strong>
+            </h2>
+            <p class="signup__subtitle">
+              Crea tu cuenta y empieza a superar tus metas hoy mismo.
+            </p>
+          </header>
+
+          <div class="signup__social">
+            <button class="btn btn-google" type="button" id="signupGoogle">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/google-icon.svg"
+                alt=""
+                width="20"
+              />
+              Continuar con Google
+            </button>
+          </div>
+
+          <div class="signup__divider">
+            <span>o regístrate con tu email</span>
+          </div>
+
+          <form id="signupForm" class="signup__form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="ejemplo@correo.com"
+              />
+              <p class="field__error" id="emailErr"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Contraseña</label>
+              <div class="password-wrapper">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  placeholder="Mínimo 8 caracteres"
+                />
+              </div>
+              <p class="field__help">Debe incluir 1 mayúscula y 1 número.</p>
+              <p class="field__error" id="passwordErr"></p>
+            </div>
+
+            <div class="field">
+              <label for="fullname">Nombre completo</label>
+              <input
+                id="fullname"
+                name="fullname"
+                type="text"
+                required
+                placeholder="Tu nombre y apellidos"
+              />
+              <p class="field__error" id="fullnameErr"></p>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="signupSubmit"
+              disabled
+            >
+              CREAR CUENTA
+            </button>
+          </form>
+
+          <footer class="signup__footer">
+            ¿Ya eres parte de la comunidad? <br /><br />
+            <a href="perfil.html">Inicia sesión</a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DESCARGA APP -->
+
+      <section class="app-download" aria-labelledby="appDownloadTitle">
+        <div class="app-download__wrap grid-showcase">
+          <div class="app-media-container">
+            <figure class="app-mockup">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NextRun_Mockup.png"
+                alt="App NextRun"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="app-content">
+            <header class="app-header">
+              <span class="welcome__tag">Lleva NextRun contigo</span>
+              <h2 id="appDownloadTitle" class="welcome__title2">
+                TU ENTRENADOR <strong>DE BOLSILLO</strong>
+              </h2>
+            </header>
+
+            <div class="app-description">
+              <p>
+                Desbloquea todo el potencial de NextRun desde tu móvil.
+                Sincroniza tus dispositivos, accede a métricas avanzadas y
+                supera tus metas.
+              </p>
+
+              <ul class="app-features-list">
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Seguimiento GPS en
+                  vivo
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Análisis biométrico
+                  avanzado
+                </li>
+              </ul>
+            </div>
+
+            <div class="app-actions-block">
+              <div class="app-stores-column">
+                <a class="store-btn" href="#"
+                  ><img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/Google%20Play.png"
+                    alt="Google Play"
+                /></a>
+                <a class="store-btn" href="#"
+                  ><img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/Apple%20Store.png"
+                    alt="App Store"
+                /></a>
+              </div>
+              <div class="app-qr-column">
+                <div class="qr-frame">
+                  <img
+                    src="https://ik.imagekit.io/aitoroa/WEBAPP/QR.png"
+                    alt="QR"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer" id="site-footer" aria-labelledby="footerTitle">
+      <div class="footer__wrap">
+        <section class="footer__sponsors" aria-label="Patrocinadores">
+          <ul class="sponsor-grid">
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Polar.svg"
+                alt="Patrocinador 1 - Polar"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/BBVA.svg"
+                alt="Patrocinador 2 - BBVA"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Garmin.svg"
+                alt="Patrocinador 3 - Garmin"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Iberdrola.svg"
+                alt="Patrocinador 4 - Iberdrola"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NIKE.svg"
+                alt="Patrocinador 5 - Nike"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Asics.svg"
+                alt="Patrocinador 6 - Asics"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+        </section>
+
+        <div class="footer__brand" aria-label="Marca NextRun">
+          <img
+            src="media/img/NextRun_logo.webp"
+            alt="NextRun"
+            class="footer__logo"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <nav class="footer__social" aria-label="Redes sociales">
+          <a
+            class="social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de NextRun"
+            title="Instagram"
+          >
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a
+            class="social-link"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube de NextRun"
+            title="YouTube"
+          >
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          </a>
+          <a
+            class="social-link"
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de NextRun"
+            title="Facebook"
+          >
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          </a>
+        </nav>
+
+        <p class="footer__copy">© 2026 · NextRun</p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
