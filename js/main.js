@@ -69,22 +69,27 @@
     paintName();
   };
   // Cuanto más cerca está el ratón, más se ensancha y sube la letra. Al tocar el nombre, el efecto es completo.
-  let force = 0;
   const aimName = () => {
-    if (pointer === null || small.matches)
-      return letters.forEach((l) => {
-        l.goal = 100;
-        l.rise = 0;
+    // en pantalla estrecha el nombre va en dos líneas y cada palabra se reparte su propio ancho
+    const lines = small.matches ? words.map((w) => letters.filter((l) => w.contains(l.el))) : [letters];
+    for (const line of lines) {
+      let force = 0;
+      if (pointer) {
+        const box = (small.matches ? line[0].el.parentElement : h1).getBoundingClientRect();
+        const away = Math.max(box.top - pointer.y, pointer.y - box.bottom, 0);
+        force = clamp(1 - away / (small.matches ? box.height * 0.8 : innerHeight * 0.45));
+      }
+      const reach = innerWidth * (small.matches ? 0.2 : 0.11);
+      const near = line.map((l) => (force ? Math.exp(-(((l.mid - pointer.x) / reach) ** 2)) * force : 0));
+      const want = near.map((n) => 1 + 1.5 * n);
+      // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
+      const total = line.reduce((a, l) => a + l.size, 0);
+      const k = total / line.reduce((a, l, i) => a + l.size * want[i], 0);
+      line.forEach((l, i) => {
+        l.goal = clamp(100 * k * want[i], 50, 150);
+        l.rise = near[i] * 0.16;
       });
-    const near = letters.map((l) => Math.exp(-(((l.mid - pointer) / (innerWidth * 0.11)) ** 2)) * force);
-    const want = near.map((n) => 1 + 1.5 * n);
-    // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
-    const total = letters.reduce((a, l) => a + l.size, 0);
-    const k = total / letters.reduce((a, l, i) => a + l.size * want[i], 0);
-    letters.forEach((l, i) => {
-      l.goal = clamp(100 * k * want[i], 50, 150);
-      l.rise = near[i] * 0.16;
-    });
+    }
   };
   const moveName = (dt) => {
     if (!nameSeen) return;
@@ -104,10 +109,7 @@
   const hero = h1.parentElement;
   hero.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
-    const box = h1.getBoundingClientRect();
-    const away = Math.max(box.top - e.clientY, e.clientY - box.bottom, 0);
-    pointer = e.clientX;
-    force = clamp(1 - away / (innerHeight * 0.45));
+    pointer = { x: e.clientX, y: e.clientY };
     aimName();
   });
   hero.addEventListener("pointerleave", () => {

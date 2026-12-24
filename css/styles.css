@@ -1,3 +1,17 @@
+/* Letras guardadas en la propia web: se ve igual en todas partes */
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 /* ===== Base y botones ===== */
 :root {
   color-scheme: light;
@@ -187,10 +201,6 @@ a:hover {
 .mars .btn {
   --fg: #7dffab;
   --bg: #000405;
-}
-.mad .btn {
-  --fg: #fff;
-  --bg: #e00b14;
 }
 .ph .btn {
   --fg: #fff;
@@ -538,14 +548,6 @@ a:hover {
 .mars {
   background: #000405;
   color: #7dffab;
-}
-.mad {
-  background: #e00b14;
-  color: #fff;
-}
-.mars img,
-.mad img {
-  border-radius: 0;
 }
 .mars img {
   object-fit: contain;
@@ -1072,4 +1074,18 @@ a:hover {
 }
 .social a:hover svg {
   transform: scale(1.14);
+}
+
+/* El último proyecto ocupa todo el ancho */
+@media (min-width: 861px) {
+  .four article:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 4.4vw, 72px);
+  }
+  .four article:last-child h3 {
+    font-size: clamp(34px, 3.6vw, 60px);
+  }
 }
