@@ -11,7 +11,7 @@
     <meta property="og:title" content="Jaime Amaya, portfolio" />
     <meta property="og:description" content="Proyectos web, diseño gráfico, fotografía y vídeo." />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=10" />
+    <link rel="stylesheet" href="css/styles.css?v=11" />
   </head>
   <body>
     <header class="hero" id="inicio">
@@ -44,6 +44,7 @@
               data-bg="#ffe0e0"
               data-fg="#8f0008"
               data-view="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
+              data-still="img/vista-maximo.webp"
               ><b>Máximo Parra</b><span><small>Tienda de bisutería</small></span></a
             >
           </li>
@@ -53,6 +54,7 @@
               data-bg="#c4090f"
               data-fg="#fff"
               data-view="https://aitoroa.github.io/MWHE_PROYECTO_FINAL/fabrica.html"
+              data-still="img/vista-lego.webp"
               ><b>LEGO</b><span><small>Scroll storytelling en 3D</small></span></a
             >
           </li>
@@ -62,32 +64,62 @@
             >
           </li>
           <li>
-            <a href="#lt" data-bg="#2359d8" data-fg="#fff" data-view="https://ltimpulsa.com/"
+            <a
+              href="#lt"
+              data-bg="#2359d8"
+              data-fg="#fff"
+              data-view="https://ltimpulsa.com/"
+              data-still="img/vista-lt.webp"
               ><b>LT Impulsa</b><span><small>Asesoría digital</small></span></a
             >
           </li>
           <li>
-            <a href="#plana" data-bg="#ffd65c" data-fg="#12263a" data-view="https://beplana.com/"
+            <a
+              href="#plana"
+              data-bg="#ffd65c"
+              data-fg="#12263a"
+              data-view="https://beplana.com/"
+              data-still="img/vista-plana.webp"
               ><b>Plana</b><span><small>Selección a precio fijo</small></span></a
             >
           </li>
           <li>
-            <a href="#nextrun" data-bg="#015c6f" data-fg="#fff" data-view="proyectos/nextrun/index.html"
+            <a
+              href="#nextrun"
+              data-bg="#015c6f"
+              data-fg="#fff"
+              data-view="proyectos/nextrun/index.html"
+              data-still="img/vista-nextrun.webp"
               ><b>NextRun</b><span><small>Webapp de running</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#4a1a9e" data-fg="#fff" data-view="proyectos/buenos-aires-trap/index.html"
+            <a
+              href="#mas"
+              data-bg="#4a1a9e"
+              data-fg="#fff"
+              data-view="proyectos/buenos-aires-trap/index.html"
+              data-still="img/vista-trap.webp"
               ><b>Buenos Aires Trap</b><span><small>Festival de música</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#0a55b0" data-fg="#fff" data-view="proyectos/albacete/index.html"
+            <a
+              href="#mas"
+              data-bg="#0a55b0"
+              data-fg="#fff"
+              data-view="proyectos/albacete/index.html"
+              data-still="img/vista-albacete.webp"
               ><b>Albacete Turismo</b><span><small>Web de una ciudad</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#000405" data-fg="#7dffab" data-view="proyectos/404s-to-mars/index.html"
+            <a
+              href="#mas"
+              data-bg="#000405"
+              data-fg="#7dffab"
+              data-view="proyectos/404s-to-mars/index.html"
+              data-still="img/vista-mars.webp"
               ><b>404s to Mars</b><span><small>Hackathon</small></span></a
             >
           </li>
@@ -133,8 +165,15 @@
               aria-label="Abrir la web de Máximo Parra"
               target="_blank"
               rel="noopener"
-              ><b>Máximo Parra</b></a
-            >
+              ><b>Máximo Parra</b
+              ><img
+                class="still"
+                src="img/vista-maximo.webp"
+                width="1280"
+                height="800"
+                decoding="async"
+                alt=""
+            /></a>
           </div>
         </section>
 
@@ -172,8 +211,9 @@
               aria-label="Abrir la web de LEGO"
               target="_blank"
               rel="noopener"
-              ><b>LEGO</b></a
-            >
+              ><b>LEGO</b
+              ><img class="still" src="img/vista-lego.webp" width="1280" height="800" decoding="async" alt=""
+            /></a>
           </div>
         </section>
         <span class="at" id="thub"></span>
@@ -242,11 +282,13 @@
               class="live"
               href="https://ltimpulsa.com/"
               data-live="https://ltimpulsa.com/"
+              data-wait="11000"
               aria-label="Abrir la web de LT Impulsa"
               target="_blank"
               rel="noopener"
-              ><b>LT Impulsa</b></a
-            >
+              ><b>LT Impulsa</b
+              ><img class="still" src="img/vista-lt.webp" width="1280" height="800" decoding="async" alt=""
+            /></a>
           </div>
         </section>
 
@@ -260,8 +302,15 @@
               aria-label="Abrir la web de Plana"
               target="_blank"
               rel="noopener"
-              ><b>Plana</b></a
-            >
+              ><b>Plana</b
+              ><img
+                class="still"
+                src="img/vista-plana.webp"
+                width="1280"
+                height="800"
+                decoding="async"
+                alt=""
+            /></a>
           </div>
           <div class="txt">
             <h2>Plana</h2>
@@ -322,8 +371,15 @@
             aria-label="Abrir la web de NextRun"
             target="_blank"
             rel="noopener"
-            ><b>NextRun</b></a
-          >
+            ><b>NextRun</b
+            ><img
+              class="still"
+              src="img/vista-nextrun.webp"
+              width="1280"
+              height="800"
+              decoding="async"
+              alt=""
+          /></a>
         </section>
 
         <span class="at" id="mas"></span>
@@ -336,8 +392,9 @@
               aria-label="Abrir la web de Buenos Aires Trap"
               target="_blank"
               rel="noopener"
-              ><b>Buenos Aires Trap</b></a
-            >
+              ><b>Buenos Aires Trap</b
+              ><img class="still" src="img/vista-trap.webp" width="1280" height="800" decoding="async" alt=""
+            /></a>
             <div>
               <h3>Buenos Aires Trap</h3>
               <p>
@@ -360,11 +417,19 @@
               class="live"
               href="proyectos/albacete/index.html"
               data-live="proyectos/albacete/index.html"
+              data-wait="2500"
               aria-label="Abrir la web de Albacete Turismo"
               target="_blank"
               rel="noopener"
-              ><b>Albacete Turismo</b></a
-            >
+              ><b>Albacete Turismo</b
+              ><img
+                class="still"
+                src="img/vista-albacete.webp"
+                width="1280"
+                height="800"
+                decoding="async"
+                alt=""
+            /></a>
             <div>
               <h3>Albacete Turismo</h3>
               <p>
@@ -390,8 +455,9 @@
               aria-label="Abrir la web de 404s to Mars"
               target="_blank"
               rel="noopener"
-              ><b>404s to Mars</b></a
-            >
+              ><b>404s to Mars</b
+              ><img class="still" src="img/vista-mars.webp" width="1280" height="800" decoding="async" alt=""
+            /></a>
             <div>
               <h3>404s to Mars</h3>
               <p>
@@ -576,15 +642,6 @@
                 height="1500"
                 decoding="async"
                 alt="Montón de zapatillas en la sombra"
-              />
-            </button>
-            <button type="button" aria-label="Ver la pieza 4">
-              <img
-                src="img/jordan-4.webp"
-                width="800"
-                height="1500"
-                decoding="async"
-                alt="Seis zapatillas flotando sobre fondo lila"
               />
             </button>
           </div>
@@ -796,6 +853,6 @@
     </footer>
 
     <script src="js/vendor/lenis.min.js"></script>
-    <script src="js/main.js?v=10"></script>
+    <script src="js/main.js?v=11"></script>
   </body>
 </html>

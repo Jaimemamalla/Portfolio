@@ -135,14 +135,22 @@
     for (const old of peek.children) old.classList.remove("ready");
     wait = setTimeout(() => {
       if (!view || peek.classList.contains("none")) return peek.replaceChildren();
-      const image = view.endsWith(".webp");
-      const el = document.createElement(image ? "img" : "iframe");
-      if (!image) el.tabIndex = -1;
-      el.addEventListener("load", () => requestAnimationFrame(() => el.classList.add("ready")));
-      el.src = view;
+      const still = new Image();
+      still.src = a.dataset.still || view;
+      still.alt = "";
+      still.className = "ready";
       peek.style.setProperty("--s", peek.clientWidth / 1440);
-      peek.replaceChildren(el);
-    }, 160);
+      peek.replaceChildren(still);
+      if (!a.dataset.still) return;
+      // la web real solo se abre si te quedas mirando
+      wait = setTimeout(() => {
+        const f = document.createElement("iframe");
+        f.tabIndex = -1;
+        f.addEventListener("load", () => setTimeout(() => f.classList.add("ready"), 400));
+        f.src = view;
+        peek.append(f);
+      }, 900);
+    }, 60);
   };
   idx.addEventListener("pointerleave", () => {
     shown = null;
@@ -238,22 +246,26 @@
   });
 
   /* ---------- Webs en directo ----------
-     Se cargan de una en una, con antelación y solo cuando el scroll está parado, para no dar tirones.
-     Una vez cargadas no se borran: las que quedan lejos se ocultan y dejan de gastar. */
-  const lives = $$("[data-live]").map((el) => ({ el, frame: null, done: false }));
-  const visible = new Set();
-  let loading = false;
+     Primero se ve una imagen de la web, sin espera. La web real entra encima cuando paras en ella,
+     y las que quedan tapadas o lejos se apagan para que el scroll vaya suelto. */
+  const lives = $$("[data-live]").map((el) => ({ el, frame: null, blocked: false, last: 0 }));
+  const inView = new Set();
+  // una franja está tapada cuando la siguiente ya ocupa casi toda la pantalla
+  const covered = (el) => {
+    const over = bands[bands.findIndex((b) => b.el.contains(el)) + 1];
+    return !!over && over.el.getBoundingClientRect().top < innerHeight * 0.1;
+  };
+  const drop = (l) => {
+    l.el.classList.remove("ready");
+    l.frame?.remove();
+    l.frame = null;
+  };
   const mount = (l) => {
-    loading = true;
     const f = document.createElement("iframe");
-    const end = () => {
-      if (l.done) return;
-      l.done = true;
-      loading = false;
-      requestAnimationFrame(() => l.el.classList.add("ready"));
-    };
-    f.addEventListener("load", end);
-    setTimeout(end, 6000);
+    f.addEventListener("load", () =>
+      // un respiro para que la web se dibuje antes de sustituir a la imagen
+      setTimeout(() => l.frame === f && l.el.classList.add("ready"), +l.el.dataset.wait || 900),
+    );
     f.src = l.el.dataset.live;
     f.tabIndex = -1;
     f.setAttribute("aria-hidden", "true");
@@ -261,20 +273,27 @@
     l.el.append(f);
   };
   const feed = () => {
-    if (loading || document.hidden || performance.now() - lastMove < 180) return;
-    const waiting = lives.filter((l) => !l.frame && !l.blocked);
-    if (!waiting.length) return;
-    const dist = (l) => Math.abs(l.el.getBoundingClientRect().top - innerHeight / 2);
-    const next = waiting.reduce((a, b) => (dist(b) < dist(a) ? b : a));
-    // en el móvil solo las cercanas, para no gastar datos ni memoria
-    if (!wide.matches && dist(next) > innerHeight * 2) return;
-    mount(next);
+    const now = performance.now();
+    if (document.hidden || now - lastMove < 260) return;
+    let fresh = false;
+    for (const l of lives) {
+      const on = inView.has(l.el) && !covered(l.el);
+      l.el.classList.toggle("far", !on);
+      if (on) l.last = now;
+      if (on && !l.frame && !l.blocked && !fresh) {
+        mount(l);
+        fresh = true;
+      }
+    }
+    // solo se guardan las tres últimas; el resto se cierra y queda su imagen
+    const open = lives.filter((l) => l.frame).sort((a, b) => b.last - a.last);
+    for (const l of open.slice(3)) if (l.last !== now) drop(l);
   };
   const near = new IntersectionObserver(
     (list) => {
-      for (const { target, isIntersecting } of list) target.classList.toggle("far", !isIntersecting);
+      for (const { target, isIntersecting } of list) inView[isIntersecting ? "add" : "delete"](target);
     },
-    { rootMargin: "50% 0px" },
+    { threshold: 0.3 },
   );
   const scale = new ResizeObserver((list) => {
     for (const { target: el } of list) if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / 1440);
@@ -288,18 +307,29 @@
     for (const l of lives)
       if (l.el.dataset.live.startsWith(e.blockedURI)) {
         l.blocked = true;
-        l.frame?.remove();
-        l.el.classList.remove("ready");
+        drop(l);
       }
   });
 
   /* ---------- 3D: vídeo, cortina y abanico ---------- */
   const film = $("#film");
   if (calm) film.controls = true;
-  else
-    new IntersectionObserver(([e]) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause()), {
+  else {
+    new IntersectionObserver(([e]) => inView[e.isIntersecting ? "add" : "delete"](film), {
       threshold: 0.2,
     }).observe(film);
+    // también se para cuando otra franja lo tapa
+    setInterval(() => {
+      const on = inView.has(film) && !covered(film) && !document.hidden;
+      if (on && film.paused && !film.dataset.wait) {
+        film.dataset.wait = "1";
+        film
+          .play()
+          .catch(() => {})
+          .finally(() => delete film.dataset.wait);
+      } else if (!on && !film.paused) film.pause();
+    }, 250);
+  }
   for (const w of $$(".wipe"))
     w.addEventListener("pointermove", (e) => {
       const q = w.getBoundingClientRect();
