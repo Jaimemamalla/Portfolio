@@ -1089,3 +1089,146 @@ a:hover {
     font-size: clamp(34px, 3.6vw, 60px);
   }
 }
+
+/* ===== 3D ===== */
+.mo {
+  background: #eafbff;
+  color: #1b2857;
+  overflow: hidden;
+}
+.mo .btn {
+  --fg: #1b2857;
+  --bg: #eafbff;
+}
+.yo {
+  background: #ffa6c9;
+  color: #5e0826;
+}
+.af {
+  background: #04070d;
+  color: #58f07f;
+}
+.jo {
+  background: #cbb8d6;
+  color: #4a0509;
+}
+.hint {
+  font-weight: 650;
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.film video:fullscreen {
+  object-fit: contain;
+  background: #eafbff;
+}
+.duo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.6vw, 26px);
+}
+.duo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 55%;
+}
+.wipe {
+  position: relative;
+  overflow: hidden;
+  --cut: 55%;
+  transition: --cut 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.wipe img + img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--cut));
+}
+.wipe::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+.yo .duo > .wipe {
+  flex: 0 1 57%;
+}
+.yo .duo > img {
+  flex: 0 1 43%;
+  min-width: 0;
+}
+.af .duo > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.af .duo img {
+  aspect-ratio: 27/32;
+  object-fit: cover;
+}
+.af .wipe img {
+  object-position: 50% 47%;
+}
+.af .wipe img + img {
+  height: 100%;
+}
+.fan {
+  --h: min(74vh, 660px);
+  display: flex;
+  gap: 10px;
+  height: var(--h);
+  justify-content: flex-end;
+}
+.fan button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 4px;
+  transition:
+    flex-basis 0.8s var(--out),
+    flex-grow 0.8s var(--out);
+}
+.fan button.sel {
+  flex: 0 0 calc(var(--h) * 0.545);
+}
+.fan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 861px) {
+  .mo.case {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  }
+  .mo .film {
+    margin-right: calc(-1 * var(--gut));
+  }
+  .yo .duo > .wipe {
+    flex-basis: min(57%, 50vh);
+  }
+}
+@media (max-width: 860px) {
+  .fan {
+    --h: 112vw;
+    gap: 6px;
+  }
+}

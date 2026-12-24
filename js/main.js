@@ -293,6 +293,26 @@
       }
   });
 
+  /* ---------- 3D: vídeo, cortina y abanico ---------- */
+  const film = $("#film");
+  if (calm) film.controls = true;
+  else
+    new IntersectionObserver(([e]) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause()), {
+      threshold: 0.2,
+    }).observe(film);
+  for (const w of $$(".wipe"))
+    w.addEventListener("pointermove", (e) => {
+      const q = w.getBoundingClientRect();
+      w.style.setProperty("--cut", clamp((e.clientX - q.left) / q.width) * 100 + "%");
+    });
+  const fan = $$("#fan button");
+  for (const b of fan) {
+    const open = () => fan.forEach((o) => o.classList.toggle("sel", o === b));
+    b.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && open());
+    b.addEventListener("focus", open);
+    b.addEventListener("click", open);
+  }
+
   /* ---------- Botones ---------- */
   const label = (el, text) => {
     el.setAttribute("aria-label", text);
@@ -342,6 +362,16 @@
     el.classList.add("roll");
     label(el, el.textContent.trim());
   }
+
+  const sound = $("#sound");
+  film.addEventListener("volumechange", () => label(sound, film.muted ? "Activar sonido" : "Quitar sonido"));
+  sound.addEventListener("click", () => {
+    film.muted = !film.muted;
+    film.play().catch(() => {});
+  });
+  $("#full").addEventListener("click", () =>
+    film.requestFullscreen ? film.requestFullscreen().catch(() => {}) : film.webkitEnterFullscreen?.(),
+  );
 
   const copy = $("#copy");
   copy.addEventListener("click", async () => {
