@@ -9,6 +9,10 @@ Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CS
 - `js/main.js`: nombre interactivo, índice de proyectos, franjas apiladas, galería y botones
 - `img/`: imágenes en WebP
 
+## Webs en directo
+
+Los proyectos web no usan capturas: cada hueco con `data-live` carga la web publicada. Si una web de GitHub Pages todavía no está publicada, su hueco y su botón "Ver la web" no aparecen. En cuanto se publica, salen solos, sin tocar el código.
+
 ## Verla en local
 
 Abre `index.html` en el navegador, o usa Live Server en Visual Studio Code.
