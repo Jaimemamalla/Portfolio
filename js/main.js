@@ -121,6 +121,65 @@
     }
   });
 
+  // Webs en directo: se cargan al acercarse y se quitan al alejarse, para que la página vaya ligera.
+  // Las de GitHub Pages se comprueban antes; si una no está publicada, su hueco no aparece.
+  const answers = new Map();
+  const online = (url) => {
+    if (!url.includes(".github.io/")) return Promise.resolve("si");
+    if (!answers.has(url))
+      answers.set(
+        url,
+        fetch(url).then(
+          (r) => (r.ok ? "si" : "no"),
+          () => "bloqueada",
+        ),
+      );
+    return answers.get(url);
+  };
+  const frames = [...document.querySelectorAll("[data-live]")];
+  const note = (el) => {
+    el.innerHTML = "<p>La web se ve aquí en directo en GitHub Pages</p>";
+    el.dataset.note = "1";
+  };
+  const show = async (el) => {
+    const url = el.dataset.live;
+    const state = await online(url);
+    if (state === "no") return el.classList.add("off");
+    if (state === "bloqueada") return note(el);
+    if (!el.near || el.dataset.note || el.firstElementChild) return;
+    const f = document.createElement("iframe");
+    f.src = url;
+    f.tabIndex = -1;
+    f.setAttribute("aria-hidden", "true");
+    el.append(f);
+  };
+  document.addEventListener("securitypolicyviolation", (e) => {
+    if (e.effectiveDirective !== "frame-src") return;
+    for (const el of frames) if (el.dataset.live.startsWith(e.blockedURI)) note(el);
+  });
+  const nearby = new IntersectionObserver(
+    (list) => {
+      for (const { target: el, isIntersecting } of list) {
+        el.near = isIntersecting;
+        if (isIntersecting) show(el);
+        else if (!el.dataset.note) el.replaceChildren();
+      }
+    },
+    { rootMargin: "60% 0px" },
+  );
+  const scale = new ResizeObserver((list) => {
+    for (const { target: el } of list) {
+      const w = parseFloat(getComputedStyle(el).getPropertyValue("--w"));
+      if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / w);
+    }
+  });
+  for (const el of frames) {
+    nearby.observe(el);
+    scale.observe(el);
+  }
+  for (const a of document.querySelectorAll("[data-if]"))
+    online(a.dataset.if).then((s) => (a.hidden = s !== "si"));
+
   // Botones
   const label = (el, text) => {
     el.setAttribute("aria-label", text);
