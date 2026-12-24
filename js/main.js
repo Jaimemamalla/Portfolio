@@ -1,87 +1,189 @@
 {
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Nombre: cada letra se ensancha al acercar el ratón y las demás le dejan sitio
-  const h1 = document.getElementById("name"),
-    words = [...h1.querySelectorAll("b")],
-    small = matchMedia("(max-width: 760px)");
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const wide = matchMedia("(min-width: 861px)");
+  const small = matchMedia("(max-width: 760px)");
+
+  // Acercamiento suave que dura lo mismo en pantallas de 60, 120 o 144 Hz
+  const ease = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
+
+  /* ---------- Scroll ---------- */
+  const lenis =
+    !calm && window.Lenis
+      ? new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { duration: 1.4 } })
+      : null;
+  let y = scrollY;
+
+  /* ---------- Nombre: las letras se ensanchan cerca del ratón ---------- */
+  const h1 = $("#name");
+  const words = $$("b", h1);
   for (const w of words) w.innerHTML = [...w.textContent].map((c) => `<i>${c}</i>`).join("");
-  const letters = [...h1.querySelectorAll("i")];
-  let mid = [];
-  const widths = (x) => {
-    const want = letters.map((l, i) =>
-      x == null ? 100 : 62 + 88 * Math.exp(-(((mid[i] - x) / (innerWidth * 0.13)) ** 2)),
-    );
-    const k = 100 / (want.reduce((a, b) => a + b, 0) / want.length);
-    letters.forEach((l, i) => {
-      l.style.fontStretch = Math.max(50, Math.min(150, want[i] * k)).toFixed(1) + "%";
-    });
+  const letters = $$("i", h1).map((el, i) => ({
+    el,
+    mid: 0,
+    size: 1,
+    now: calm ? 100 : 55,
+    goal: 100,
+    up: 0,
+    rise: 0,
+    wait: i * 0.045,
+  }));
+  let pointer = null;
+  let nameSeen = true;
+
+  const paintName = () => {
+    for (const l of letters) {
+      l.el.style.fontVariationSettings = `"wdth" ${l.now.toFixed(2)}`;
+      l.el.style.transform = l.up > 0.0005 ? `translate3d(0,${(-l.up).toFixed(4)}em,0)` : "";
+    }
   };
-  const fit = () => {
-    widths(null);
+  const fitName = () => {
+    const keep = letters.map((l) => l.now);
+    for (const l of letters) l.now = 100;
+    paintName();
     h1.style.fontSize = "";
-    if (small.matches)
+    for (const w of words) w.style.fontSize = w.style.width = "";
+    if (small.matches) {
       for (const w of words) {
         w.style.width = "max-content";
         w.style.fontSize = "100px";
-        w.style.fontSize = ((100 * h1.clientWidth) / w.offsetWidth) * 0.99 + "px";
+        w.style.fontSize = (99 * h1.clientWidth) / w.offsetWidth + "px";
       }
-    else {
-      for (const w of words) {
-        w.style.fontSize = "";
-        w.style.width = "";
-      }
+    } else {
       h1.style.fontSize = "100px";
       const sum = words.reduce((a, w) => a + w.scrollWidth, 0);
-      h1.style.fontSize = Math.min(((100 * h1.clientWidth) / sum) * 0.955, innerHeight * 0.42) + "px";
+      h1.style.fontSize = Math.min((95 * h1.clientWidth) / sum, innerHeight * 0.42) + "px";
     }
-    mid = letters.map((l) => {
-      const r = l.getBoundingClientRect();
-      return r.left + r.width / 2;
-    });
+    for (const l of letters) {
+      const r = l.el.getBoundingClientRect();
+      l.mid = r.left + r.width / 2;
+      l.size = r.width;
+    }
+    letters.forEach((l, i) => (l.now = keep[i]));
+    paintName();
   };
-  let aim = null,
-    now = null,
-    busy = false;
-  const flow = () => {
-    now += (aim - now) * 0.14;
-    widths(now);
-    if (Math.abs(aim - now) > 0.5) requestAnimationFrame(flow);
-    else busy = false;
-  };
-  if (!calm && matchMedia("(hover: hover)").matches)
-    h1.parentElement.addEventListener("pointermove", (e) => {
-      if (small.matches) return;
-      aim = e.clientX;
-      now ??= aim;
-      if (!busy) {
-        busy = true;
-        requestAnimationFrame(flow);
+  // Cuanto más cerca está el ratón, más se ensancha y sube la letra. Al tocar el nombre, el efecto es completo.
+  const aimName = () => {
+    // en pantalla estrecha el nombre va en dos líneas y cada palabra se reparte su propio ancho
+    const lines = small.matches ? words.map((w) => letters.filter((l) => w.contains(l.el))) : [letters];
+    for (const line of lines) {
+      let force = 0;
+      if (pointer) {
+        const box = (small.matches ? line[0].el.parentElement : h1).getBoundingClientRect();
+        const away = Math.max(box.top - pointer.y, pointer.y - box.bottom, 0);
+        force = clamp(1 - away / (small.matches ? box.height * 0.8 : innerHeight * 0.45));
       }
-    });
+      const reach = innerWidth * (small.matches ? 0.2 : 0.11);
+      const near = line.map((l) => (force ? Math.exp(-(((l.mid - pointer.x) / reach) ** 2)) * force : 0));
+      const want = near.map((n) => 1 + 1.5 * n);
+      // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
+      const total = line.reduce((a, l) => a + l.size, 0);
+      const k = total / line.reduce((a, l, i) => a + l.size * want[i], 0);
+      line.forEach((l, i) => {
+        l.goal = clamp(100 * k * want[i], 50, 150);
+        l.rise = near[i] * 0.16;
+      });
+    }
+  };
+  const moveName = (dt) => {
+    if (!nameSeen) return;
+    let changed = false;
+    for (const l of letters) {
+      if (l.wait > 0) {
+        l.wait -= dt;
+        continue;
+      }
+      if (Math.abs(l.goal - l.now) < 0.05 && Math.abs(l.rise - l.up) < 0.0005) continue;
+      l.now = ease(l.now, l.goal, 8, dt);
+      l.up = ease(l.up, l.rise, 8, dt);
+      changed = true;
+    }
+    if (changed) paintName();
+  };
+  const hero = h1.parentElement;
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    pointer = { x: e.clientX, y: e.clientY };
+    aimName();
+  });
+  hero.addEventListener("pointerleave", () => {
+    pointer = null;
+    aimName();
+  });
 
-  // Índice: el fondo y la imagen toman los del proyecto señalado
-  const idx = document.getElementById("web"),
-    items = [...idx.querySelectorAll("a")];
+  /* ---------- Índice: el fondo toma el color del proyecto señalado ---------- */
+  const idx = $("#web");
+  const items = $$("a", idx);
+  // Al señalar un proyecto se abre su web en directo. Solo hay una viva a la vez, para no cargar el equipo.
+  const peek = $("#peek");
+  let wait;
+  let shown = null;
+  const look = (a) => {
+    if (innerWidth <= 900 || a === shown) return;
+    shown = a;
+    clearTimeout(wait);
+    const { clip, image } = a.dataset;
+    peek.classList.toggle("none", !(clip || image) || !idx.matches(":hover, :focus-within"));
+    const offset = a.offsetTop + a.offsetHeight / 2 - idx.offsetHeight / 2;
+    peek.style.setProperty("--py", offset * 0.45 + "px");
+    wait = setTimeout(() => {
+      if (peek.classList.contains("none")) return peek.replaceChildren();
+      const el = document.createElement(clip ? "video" : "img");
+      if (clip) {
+        el.poster = `img/vista-${clip}.webp`;
+        el.muted = el.loop = el.playsInline = true;
+        el.src = `video/web-${clip}.mp4`;
+        if (!calm) el.play().catch(() => {});
+      } else {
+        el.src = image;
+        el.alt = "";
+        el.className = "ready";
+      }
+      peek.replaceChildren(el);
+    }, 60);
+  };
+  idx.addEventListener("pointerleave", () => {
+    shown = null;
+    clearTimeout(wait);
+    peek.classList.add("none");
+    wait = setTimeout(() => peek.replaceChildren(), 500);
+  });
   const pick = (a) => {
     for (const o of items) o.classList.toggle("on", o === a);
     idx.style.setProperty("--ibg", a.dataset.bg);
     idx.style.setProperty("--ifg", a.dataset.fg);
+    look(a);
   };
-  for (const a of items) for (const ev of ["pointerenter", "focus"]) a.addEventListener(ev, () => pick(a));
+  for (const a of items)
+    for (const ev of ["pointerenter", "pointermove", "focus"]) a.addEventListener(ev, () => pick(a));
   pick(items[0]);
+  shown = null;
 
-  // Proyectos apilados: cada franja se queda fija cuando se ve entera y la siguiente la tapa
-  const bands = [...document.querySelectorAll(".deck > section")];
-  const gr = document.getElementById("grafico");
-  const strip = document.getElementById("strip");
-  const wide = matchMedia("(min-width: 861px)");
+  /* ---------- Franjas apiladas, galería lateral y fotos ---------- */
+  const bands = $$(".deck > section").map((el) => ({ el, mark: el.previousElementSibling, top: 0, p: -1 }));
+  for (const b of bands) while (!b.mark.classList.contains("at")) b.mark = b.mark.previousElementSibling;
+  const gr = $("#grafico");
+  const strip = $("#strip");
+  const drift = $$(".open img, .wall img").map((el) => ({
+    el,
+    box: el.parentElement,
+    top: 0,
+    h: 0,
+    last: null,
+  }));
+  let grTop = 0;
   let run = 0;
-  const slide = () => {
-    if (run)
-      strip.style.transform = `translateX(${-Math.min(run, Math.max(0, -gr.getBoundingClientRect().top))}px)`;
-  };
-  const layout = () => {
-    for (const b of bands) b.style.setProperty("--stick", Math.min(0, innerHeight - b.offsetHeight) + "px");
+  const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
+
+  const measure = () => {
+    for (const b of bands) {
+      b.el.style.setProperty("--stick", Math.min(0, innerHeight - b.el.offsetHeight) + "px");
+      b.p = -1;
+    }
     const pin = wide.matches && !calm;
     gr.classList.toggle("pin", pin);
     run = 0;
@@ -92,95 +194,409 @@
         strip.scrollWidth - gr.clientWidth + 2 * parseFloat(getComputedStyle(gr).paddingLeft),
       );
       gr.style.setProperty("--run", innerHeight + run + "px");
-      slide();
+    }
+    for (const b of bands) b.top = pageTop(b.mark);
+    grTop = pageTop(gr);
+    for (const d of drift) {
+      d.top = pageTop(d.box);
+      d.h = d.box.offsetHeight;
+      d.last = null;
+    }
+    lenis?.resize();
+  };
+
+  const place = () => {
+    const vh = innerHeight;
+    if (run) strip.style.transform = `translate3d(${-clamp(y - grTop, 0, run)}px,0,0)`;
+    if (calm) return;
+    if (wide.matches)
+      for (let i = 0; i < bands.length - 1; i++) {
+        const b = bands[i];
+        const p = clamp(1 - (bands[i + 1].top - y) / vh);
+        if (p === b.p) continue;
+        b.p = p;
+        b.el.style.setProperty("--p", p.toFixed(4));
+      }
+    for (const d of drift) {
+      const t = (d.top + d.h / 2 - y - vh / 2) / (vh + d.h);
+      if (Math.abs(t) > 0.62 || t === d.last) continue;
+      d.last = t;
+      d.el.style.transform = `translate3d(0,${(t * -10).toFixed(3)}%,0) scale(1.14)`;
     }
   };
-  addEventListener("scroll", slide, { passive: true });
-  const all = () => {
-    fit();
-    layout();
+
+  const move = (dir) => {
+    const step = dir * innerWidth * 0.5;
+    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run), { duration: 1.1 });
+    else
+      (run ? window : strip).scrollBy({ [run ? "top" : "left"]: step, behavior: calm ? "auto" : "smooth" });
   };
-  all();
-  addEventListener("resize", all);
-  addEventListener("load", all);
-  document.fonts.load("900 40px Anybody").then(all, () => {});
-  const grew = new ResizeObserver(layout);
-  grew.observe(strip);
-  for (const b of bands) grew.observe(b);
-  const move = (dir) =>
-    (run ? window : strip).scrollBy({
-      [run ? "top" : "left"]: dir * innerWidth * 0.5,
-      behavior: calm ? "auto" : "smooth",
-    });
-  document.getElementById("prev").addEventListener("click", () => move(-1));
-  document.getElementById("next").addEventListener("click", () => move(1));
+  $("#prev").addEventListener("click", () => move(-1));
+  $("#next").addEventListener("click", () => move(1));
   strip.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      move(e.key === "ArrowRight" ? 1 : -1);
-    }
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    move(e.key === "ArrowRight" ? 1 : -1);
   });
 
-  // Webs en directo: se cargan al acercarse y se quitan al alejarse, para que la página vaya ligera.
-  // Las de GitHub Pages se comprueban antes; si una no está publicada, su hueco no aparece.
-  const answers = new Map();
-  const online = (url) => {
-    if (!url.includes(".github.io/")) return Promise.resolve("si");
-    if (!answers.has(url))
-      answers.set(
-        url,
-        fetch(url).then(
-          (r) => (r.ok ? "si" : "no"),
-          () => "bloqueada",
+  /* ---------- Previews de las webs ----------
+     Cada web es una grabación de la web real. Solo se reproduce la que se ve; la siguiente se va cargando. */
+  // una franja está tapada cuando la siguiente ya ocupa casi toda la pantalla
+  const covered = (el) => {
+    const at = bands.findIndex((b) => b.el.contains(el));
+    const over = at < 0 ? null : bands[at + 1];
+    return !!over && over.el.getBoundingClientRect().top < innerHeight * 0.1;
+  };
+  const clips = $$("[data-play], #film");
+  const inView = new Set();
+  const seen = new IntersectionObserver(
+    (list) => {
+      for (const e of list) inView[e.isIntersecting ? "add" : "delete"](e.target);
+    },
+    { threshold: 0.25 },
+  );
+  const soonSeen = new IntersectionObserver(
+    (list) => {
+      for (const e of list)
+        if (e.isIntersecting) {
+          e.target.preload = "auto";
+          soonSeen.unobserve(e.target);
+        }
+    },
+    { rootMargin: "130% 0px" },
+  );
+  for (const v of clips) {
+    seen.observe(v);
+    soonSeen.observe(v);
+    if (calm) v.controls = v.id === "film";
+  }
+  const playSeen = () => {
+    for (const v of clips) {
+      const on = inView.has(v) && !covered(v) && !document.hidden && !viewer.open;
+      if (on && v.paused && !v.dataset.wait) {
+        v.dataset.wait = "1";
+        v.play()
+          .catch(() => {})
+          .finally(() => delete v.dataset.wait);
+      } else if (!on && !v.paused) v.pause();
+    }
+  };
+  if (!calm) setInterval(playSeen, 200);
+
+  /* ---------- Visor de fotos y vídeos ----------
+     El fondo toma el color de cada pieza (data-tone y data-ink en el HTML). */
+  const viewer = $("#visor");
+  {
+    const box = $(".caja", viewer);
+    const title = $(".tit", viewer);
+    const minis = $(".tira", viewer);
+    const hand = $(".mano", viewer);
+    const out = $(".fuera", viewer);
+    const photos = $$("[data-photo]");
+    const films = $$("[data-video]");
+    const curve = "cubic-bezier(.16,1,.3,1)";
+    let group = photos;
+    let at = 0;
+    let frame = null;
+    let shutting = false;
+    const thumb = (el) => $("img", el) || $("img", el.parentElement);
+    const fit = (f) => {
+      const w = Math.min(box.clientWidth, box.clientHeight * f.ratio);
+      const hgt = w / f.ratio;
+      f.el.style.cssText = `width:${w}px;height:${hgt}px;margin:${-hgt / 2}px 0 0 ${-w / 2}px`;
+    };
+    const build = (item) => {
+      const pic = thumb(item);
+      const f = {
+        el: document.createElement("div"),
+        ratio: pic.getAttribute("width") / pic.getAttribute("height"),
+      };
+      if (item.dataset.video && f.ratio > 1) f.ratio = 16 / 9;
+      f.el.className = "marco";
+      const m = new Image();
+      m.src = pic.src;
+      m.alt = pic.alt || item.dataset.title || "";
+      m.draggable = false;
+      f.el.append(m);
+      fit(f);
+      box.append(f.el);
+      return f;
+    };
+    const playIn = (f, item) => {
+      if (!item.dataset.video || f !== frame) return;
+      const v = document.createElement("iframe");
+      v.allow = "autoplay; fullscreen; picture-in-picture";
+      v.allowFullscreen = true;
+      v.referrerPolicy = "strict-origin-when-cross-origin";
+      v.title = item.dataset.title;
+      v.addEventListener("load", () => v.classList.add("ready"));
+      v.src = item.dataset.video;
+      f.el.append(v);
+    };
+    // si el sitio donde se ve la página no deja abrir el reproductor, se queda la imagen y el botón de abrir aparte
+    document.addEventListener("securitypolicyviolation", (e) => {
+      if (/frame|child/.test(e.effectiveDirective)) $("iframe", box)?.remove();
+    });
+    const tell = (item) => {
+      viewer.style.setProperty("--vb", item.dataset.tone);
+      viewer.style.setProperty("--vf", item.dataset.ink);
+      $(".cuenta", viewer).textContent =
+        `${item.dataset.video ? "Vídeo" : "Foto"} ${at + 1} de ${group.length}`;
+      // las fotos van solas, sin título ni texto
+      const name = item.dataset.title || "";
+      let n = 0;
+      title.hidden = !name;
+      title.setAttribute("aria-label", name);
+      title.innerHTML = name
+        .split(" ")
+        .map(
+          (w) => `<b aria-hidden="true">${[...w].map((c) => `<i style="--i:${n++}">${c}</i>`).join("")}</b>`,
+        )
+        .join(" ");
+      const pie = $(".pie", viewer);
+      pie.hidden = !name;
+      pie.textContent = name && ($("small", item)?.textContent || "Reel vertical para redes");
+      out.hidden = !item.dataset.video;
+      out.style.display = item.dataset.video ? "" : "none";
+      if (item.dataset.video) out.href = item.dataset.video;
+      box.classList.toggle("foto-on", !item.dataset.video);
+      hand.classList.remove("on");
+      [...minis.children].forEach((b, i) => {
+        b.setAttribute("aria-current", i === at);
+        if (i === at)
+          minis.scrollTo({
+            left: b.offsetLeft - minis.clientWidth / 2 + 40,
+            behavior: calm ? "auto" : "smooth",
+          });
+      });
+    };
+    const show = (i) => {
+      const next = (i + group.length) % group.length;
+      if (next === at || shutting) return;
+      const dir = i > at ? 1 : -1;
+      const old = frame;
+      at = next;
+      const item = group[at];
+      const f = (frame = build(item));
+      tell(item);
+      $("iframe", old.el)?.remove();
+      // si se pasa muy rápido no se acumulan piezas
+      for (const el of [...box.children]) if (el !== f.el && el !== old.el) el.remove();
+      if (calm) {
+        old.el.remove();
+        return playIn(f, item);
+      }
+      const time = { duration: 850, easing: curve };
+      old.el.animate(
+        [
+          { transform: "none", opacity: 1 },
+          { transform: `translateX(${-dir * 16}%) scale(.9)`, opacity: 0 },
+        ],
+        { ...time, duration: 520, fill: "forwards" },
+      ).onfinish = () => old.el.remove();
+      f.el.animate(
+        [
+          {
+            transform: `translateX(${dir * 34}%)`,
+            clipPath: dir > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
+          },
+          { transform: "none", clipPath: "inset(0 0 0 0)" },
+        ],
+        time,
+      ).onfinish = () => playIn(f, item);
+      $("img", f.el).animate([{ transform: "scale(1.25)" }, { transform: "none" }], time);
+    };
+    // vuela desde la miniatura hasta su sitio, y al cerrar vuelve
+    const fly = (from, f) => {
+      const a = from.getBoundingClientRect();
+      const b = f.el.getBoundingClientRect();
+      const s = Math.max(a.width / b.width, a.height / b.height);
+      const ix = Math.max(0, (b.width * s - a.width) / 2 / s);
+      const iy = Math.max(0, (b.height * s - a.height) / 2 / s);
+      return {
+        transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})`,
+        clipPath: `inset(${iy}px ${ix}px)`,
+      };
+    };
+    const rest = { transform: "none", clipPath: "inset(0px 0px)" };
+    const parts = () => [$(".cab", viewer), $(".datos", viewer), minis];
+    const openViewer = (item) => {
+      group = item.dataset.video ? films : photos;
+      at = group.indexOf(item);
+      shutting = false;
+      viewer.classList.toggle("solo", group === photos);
+      minis.replaceChildren(
+        ...group.map((g, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", g.dataset.title ? "Ver " + g.dataset.title : `Ver foto ${i + 1}`);
+          const m = new Image();
+          m.src = thumb(g).src;
+          m.alt = "";
+          b.append(m);
+          b.addEventListener("click", () => show(i));
+          return b;
+        }),
+      );
+      box.replaceChildren();
+      const start = thumb(item);
+      viewer.showModal();
+      lenis?.stop();
+      const f = (frame = build(item));
+      tell(item);
+      if (calm) return playIn(f, item);
+      viewer.animate([{ backgroundColor: "transparent" }, { backgroundColor: item.dataset.tone }], {
+        duration: 450,
+        easing: "ease-out",
+      });
+      f.el.animate([fly(start, f), rest], { duration: 900, easing: curve }).onfinish = () => playIn(f, item);
+      parts().forEach((p, i) =>
+        p.animate(
+          [
+            { opacity: 0, transform: `translateY(${i ? 40 : -30}px)` },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: 800,
+            delay: 120 + i * 60,
+            easing: curve,
+            fill: "backwards",
+          },
         ),
       );
-    return answers.get(url);
-  };
-  const frames = [...document.querySelectorAll("[data-live]")];
-  const note = (el) => {
-    el.innerHTML = "<p>La web se ve aquí en directo en GitHub Pages</p>";
-    el.dataset.note = "1";
-  };
-  const show = async (el) => {
-    const url = el.dataset.live;
-    const state = await online(url);
-    if (state === "no") return el.classList.add("off");
-    if (state === "bloqueada") return note(el);
-    if (!el.near || el.dataset.note || el.firstElementChild) return;
-    const f = document.createElement("iframe");
-    f.src = url;
-    f.tabIndex = -1;
-    f.setAttribute("aria-hidden", "true");
-    el.append(f);
-  };
-  document.addEventListener("securitypolicyviolation", (e) => {
-    if (e.effectiveDirective !== "frame-src") return;
-    for (const el of frames) if (el.dataset.live.startsWith(e.blockedURI)) note(el);
-  });
-  const nearby = new IntersectionObserver(
-    (list) => {
-      for (const { target: el, isIntersecting } of list) {
-        el.near = isIntersecting;
-        if (isIntersecting) show(el);
-        else if (!el.dataset.note) el.replaceChildren();
+    };
+    const closeViewer = () => {
+      if (shutting || !viewer.open) return;
+      shutting = true;
+      hand.classList.remove("on");
+      $("iframe", box)?.remove();
+      const back = thumb(group[at]);
+      const r = back.getBoundingClientRect();
+      if (calm) return viewer.close();
+      const time = { duration: 520, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards" };
+      const here = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      const moves = [
+        frame.el.animate([rest, here ? fly(back, frame) : { transform: "scale(.8)", opacity: 0 }], time),
+        viewer.animate(
+          [{ backgroundColor: group[at].dataset.tone }, { backgroundColor: "transparent" }],
+          time,
+        ),
+        ...parts().map((p) => p.animate([{ opacity: 1 }, { opacity: 0 }], { ...time, duration: 220 })),
+      ];
+      moves[0].onfinish = () => {
+        viewer.close();
+        moves.forEach((m) => m.cancel());
+      };
+    };
+    for (const el of [...photos, ...films]) el.addEventListener("click", () => openViewer(el));
+    $(".ant", viewer).addEventListener("click", () => show(at - 1));
+    $(".sig", viewer).addEventListener("click", () => show(at + 1));
+    $(".x", viewer).addEventListener("click", closeViewer);
+    viewer.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeViewer();
+    });
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    viewer.addEventListener("close", () => {
+      // si ya se ha abierto otra pieza, no se toca
+      if (viewer.open) return;
+      box.replaceChildren();
+      lenis?.start();
+    });
+    addEventListener("resize", () => viewer.open && frame && fit(frame));
+    // la mano: media pantalla de la foto pasa a la anterior y la otra media a la siguiente
+    let hx = 0;
+    let hy = 0;
+    let hgx = 0;
+    let hgy = 0;
+    let handLoop = 0;
+    const moveHand = () => {
+      hx += (hgx - hx) * 0.2;
+      hy += (hgy - hy) * 0.2;
+      hand.style.transform = `translate3d(${hx.toFixed(1)}px,${hy.toFixed(1)}px,0)`;
+      handLoop =
+        Math.abs(hgx - hx) + Math.abs(hgy - hy) > 0.2 && viewer.open ? requestAnimationFrame(moveHand) : 0;
+    };
+    const side = (e) => {
+      const q = box.getBoundingClientRect();
+      return e.clientX < q.left + q.width / 2 ? -1 : 1;
+    };
+    box.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || group[at].dataset.video || shutting) return;
+      hgx = e.clientX;
+      hgy = e.clientY;
+      if (!hand.classList.contains("on")) [hx, hy] = [hgx, hgy];
+      hand.textContent = side(e) < 0 ? "Anterior" : "Siguiente";
+      hand.classList.add("on");
+      if (!handLoop) handLoop = requestAnimationFrame(moveHand);
+    });
+    box.addEventListener("pointerleave", () => hand.classList.remove("on"));
+    let press = null;
+    box.addEventListener("pointerdown", (e) => (press = { x: e.clientX, y: e.clientY }));
+    box.addEventListener("pointerup", (e) => {
+      if (!press) return;
+      const dx = e.clientX - press.x;
+      const dy = e.clientY - press.y;
+      press = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+      else if (e.pointerType !== "touch" && !group[at].dataset.video) show(at + side(e));
+    });
+    // el título se ensancha bajo el ratón, como el nombre de la portada
+    title.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      for (const l of $$("i", title)) {
+        const q = l.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - q.left - q.width / 2, (e.clientY - q.top - q.height / 2) * 0.8);
+        l.style.setProperty("--w", (72 + 58 * Math.exp(-((d / (q.height * 0.75)) ** 2))).toFixed(1));
       }
-    },
-    { rootMargin: "60% 0px" },
-  );
-  const scale = new ResizeObserver((list) => {
-    for (const { target: el } of list) {
-      const w = parseFloat(getComputedStyle(el).getPropertyValue("--w"));
-      if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / w);
+    });
+    title.addEventListener("pointerleave", () =>
+      $$("i", title).forEach((l) => l.style.setProperty("--w", 72)),
+    );
+  }
+
+  /* ---------- Menú móvil ---------- */
+  const burger = $("#burger");
+  const menu = $("#menu");
+  $$("nav a", menu).forEach((a, i) => a.style.setProperty("--n", i));
+  const toggleMenu = (on) => {
+    menu.classList.toggle("open-menu", on);
+    menu.inert = !on;
+    burger.setAttribute("aria-expanded", on);
+    burger.setAttribute("aria-label", on ? "Cerrar menú" : "Abrir menú");
+    document.documentElement.style.overflow = on ? "hidden" : "";
+    lenis?.[on ? "stop" : "start"]();
+  };
+  burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open-menu")));
+  // se cierra antes de que el enlace desplace la página
+  menu.addEventListener("click", (e) => e.target.closest("a") && toggleMenu(false), true);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open-menu")) {
+      toggleMenu(false);
+      burger.focus();
     }
   });
-  for (const el of frames) {
-    nearby.observe(el);
-    scale.observe(el);
-  }
-  for (const a of document.querySelectorAll("[data-if]"))
-    online(a.dataset.if).then((s) => (a.hidden = s !== "si"));
+  matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && toggleMenu(false));
 
-  // Botones
+  /* ---------- 3D: vídeo, cortina y abanico ---------- */
+  const film = $("#film");
+  for (const w of $$(".wipe"))
+    w.addEventListener("pointermove", (e) => {
+      const q = w.getBoundingClientRect();
+      w.style.setProperty("--cut", clamp((e.clientX - q.left) / q.width) * 100 + "%");
+    });
+  const fan = $$("#fan button");
+  for (const b of fan) {
+    const open = () => fan.forEach((o) => o.classList.toggle("sel", o === b));
+    b.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && open());
+    b.addEventListener("focus", open);
+    b.addEventListener("click", open);
+  }
+
+  /* ---------- Botones ---------- */
   const label = (el, text) => {
     el.setAttribute("aria-label", text);
     el.innerHTML =
@@ -188,38 +604,59 @@
       [...text].map((c, i) => `<i style="--i:${i}">${c}</i>`).join("") +
       "</span>";
   };
-  const mouse = matchMedia("(hover: hover)").matches;
-  for (const el of document.querySelectorAll(".links a, .links button, .nav button")) {
+  const magnets = [];
+  for (const el of $$(".links a, .links button, .nav button")) {
     el.classList.add("btn");
     label(el, el.textContent.trim());
     if (!mouse) continue;
+    const m = { el, x: 0, y: 0, gx: 0, gy: 0 };
+    magnets.push(m);
+    const read = (e) => {
+      const q = el.getBoundingClientRect();
+      return { q, dx: e.clientX - (q.left - m.x), dy: e.clientY - (q.top - m.y) };
+    };
     const ink = (e) => {
-      const q = el.getBoundingClientRect(),
-        x = e.clientX - q.left,
-        y = e.clientY - q.top;
-      el.style.setProperty("--x", x + "px");
-      el.style.setProperty("--y", y + "px");
+      const { q, dx, dy } = read(e);
+      el.style.setProperty("--x", dx + "px");
+      el.style.setProperty("--y", dy + "px");
       el.style.setProperty("--d", 2.1 * Math.hypot(q.width, q.height) + "px");
     };
     el.addEventListener("pointerenter", ink);
     el.addEventListener("pointerleave", (e) => {
       ink(e);
-      el.style.setProperty("--mx", "0px");
-      el.style.setProperty("--my", "0px");
+      m.gx = m.gy = 0;
     });
     if (!calm)
       el.addEventListener("pointermove", (e) => {
-        const q = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (e.clientX - q.left - q.width / 2) * 0.12 + "px");
-        el.style.setProperty("--my", (e.clientY - q.top - q.height / 2) * 0.25 + "px");
+        const { q, dx, dy } = read(e);
+        m.gx = (dx - q.width / 2) * 0.16;
+        m.gy = (dy - q.height / 2) * 0.32;
       });
   }
-  for (const el of document.querySelectorAll(".top a")) {
+  const pull = (dt) => {
+    for (const m of magnets) {
+      if (Math.abs(m.gx - m.x) + Math.abs(m.gy - m.y) < 0.02) continue;
+      m.x = ease(m.x, m.gx, 9, dt);
+      m.y = ease(m.y, m.gy, 9, dt);
+      m.el.style.transform = `translate3d(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px,0)`;
+    }
+  };
+  for (const el of $$(".top a")) {
     el.classList.add("roll");
     label(el, el.textContent.trim());
   }
 
-  const copy = document.getElementById("copy");
+  const sound = $("#sound");
+  film.addEventListener("volumechange", () => label(sound, film.muted ? "Activar sonido" : "Quitar sonido"));
+  sound.addEventListener("click", () => {
+    film.muted = !film.muted;
+    film.play().catch(() => {});
+  });
+  $("#full").addEventListener("click", () =>
+    film.requestFullscreen ? film.requestFullscreen().catch(() => {}) : film.webkitEnterFullscreen?.(),
+  );
+
+  const copy = $("#copy");
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("jaimeamayasanchez02@gmail.com");
@@ -227,8 +664,95 @@
     } catch {
       label(copy, "Selecciónalo arriba");
     }
-    setTimeout(() => {
-      label(copy, "Copiar correo");
-    }, 2200);
+    setTimeout(() => label(copy, "Copiar correo"), 2200);
   });
+
+  /* ---------- Entrada de textos e imágenes: solo se desplazan, nunca se ocultan ---------- */
+  if (!calm) {
+    const enter = new IntersectionObserver(
+      (list) => {
+        for (const e of list)
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            enter.unobserve(e.target);
+          }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    const groups =
+      ".case > *, .th .txt > *, .th .two > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
+    for (const el of $$(groups)) {
+      el.classList.add("rise");
+      el.style.setProperty("--n", [...el.parentElement.children].indexOf(el) % 3);
+      enter.observe(el);
+    }
+  }
+
+  /* ---------- Un único bucle para todo el movimiento ---------- */
+  new IntersectionObserver(([e]) => {
+    nameSeen = e.isIntersecting;
+    if (nameSeen) wake();
+  }).observe(h1);
+  let before = performance.now();
+  let until = 0;
+  let awake = false;
+  const wake = (ms = 900) => {
+    until = Math.max(until, performance.now() + ms);
+    if (awake) return;
+    awake = true;
+    before = performance.now();
+    lenis?.raf(before); // pone en hora el scroll suave tras el descanso
+    requestAnimationFrame(frame);
+  };
+  const frame = (now) => {
+    const dt = clamp((now - before) / 1000, 0, 0.05);
+    before = now;
+    lenis?.raf(now);
+    y = scrollY;
+    place();
+    moveName(dt);
+    pull(dt);
+    // cuando no se mueve nada, el bucle se para y el equipo descansa
+    const opening =
+      nameSeen &&
+      letters.some(
+        (l) =>
+          l.wait > 0 || Math.abs(l.goal - l.now) >= 0.05 || (l.up !== 0 && Math.abs(l.rise - l.up) >= 0.0005),
+      );
+    if (lenis?.isScrolling || opening) until = Math.max(until, now + 300);
+    if (now < until) requestAnimationFrame(frame);
+    else awake = false;
+  };
+  for (const ev of [
+    "wheel",
+    "scroll",
+    "touchmove",
+    "pointermove",
+    "pointerout",
+    "keydown",
+    "click",
+    "resize",
+  ])
+    addEventListener(ev, () => wake(), { passive: true, capture: true });
+
+  const all = () => {
+    fitName();
+    measure();
+    aimName();
+  };
+  let later;
+  const soon = () => {
+    clearTimeout(later);
+    later = setTimeout(all, 80);
+  };
+  all();
+  addEventListener("resize", soon);
+  addEventListener("load", all);
+  document.fonts.load("900 40px Anybody").then(all, () => {});
+  const grew = new ResizeObserver(() => {
+    clearTimeout(later);
+    later = setTimeout(measure, 80);
+  });
+  grew.observe($("main"));
+  wake(3000);
 }

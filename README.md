@@ -1,6 +1,6 @@
 # Portfolio de Jaime Amaya
 
-Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CSS y JavaScript, sin dependencias ni paso de compilación.
+Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CSS y JavaScript, sin paso de compilación.
 
 ## Estructura
 
@@ -9,9 +9,17 @@ Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CS
 - `js/main.js`: nombre interactivo, índice de proyectos, franjas apiladas, galería y botones
 - `img/`: imágenes en WebP
 
-## Webs en directo
+## Previews de las webs
 
-Los proyectos web no usan capturas: cada hueco con `data-live` carga la web publicada. Si una web de GitHub Pages todavía no está publicada, su hueco y su botón "Ver la web" no aparecen. En cuanto se publica, salen solos, sin tocar el código.
+Cada hueco con `data-play` es una grabación de la web real recorriéndose. Está en `video/web-nombre.mp4` y su primer fotograma en `img/vista-nombre.webp`. Solo se reproduce la que se ve en pantalla. El botón "Ver la web" abre la publicada.
+
+NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia en `proyectos/`, así se abren sin activar GitHub Pages en sus repositorios.
+
+## Fotos y vídeos
+
+Las fotos están en `img/foto-nombre.webp`. Los vídeos se reproducen desde Adobe Portfolio y YouTube, así que tienen que seguir publicados allí.
+
+El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`.
 
 ## Verla en local
 
@@ -25,4 +33,4 @@ Abre `index.html` en el navegador, o usa Live Server en Visual Studio Code.
 
 ## Cambiar la foto de portada
 
-Sustituye `img/retrato.webp` por otra imagen con el mismo nombre. El fondo de la portada es negro, así que funciona mejor una foto con fondo oscuro.
+Sustituye `img/retrato.webp` por otra imagen con el mismo nombre. La portada es blanca, así que la foto necesita el fondo blanco puro.

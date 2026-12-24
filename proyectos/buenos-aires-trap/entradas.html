@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zona de Pago - Buenos Aires Trap</title>
+  <link rel="icon" href="images/logo bstrap negro.png" type="image/png">
+  <link rel="stylesheet" href="styles/entradas.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="main-hdr">
+        <nav class="main-nav">
+            <ul class="navbar">
+
+                <li class="logo-container">
+                    <a href="index.html">
+                        <img src="images/logo bstrap.png" alt="logo bstrap" class="logo">
+                    </a>
+                </li>
+                <!-- <div class="nav-links">
+                    <li><a href="index.html#Line-Up">Artistas</a></li>
+                    <li><a href="index.html#programa">Programa</a></li>
+                    <li><a href="index.html#entradas">Entradas</a></li>
+                    <li><a href="index.html#info">Info</a></li>
+                </div>
+
+                
+                <div class="burger">
+                    <i class="fas fa-bars"></i>
+                </div> -->
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="btn--link">&larr; Volver a Entradas</a>
+
+        <div class="checkout__content">
+            <!-- FORMULARIO IZQUIERDA -->
+            <div class="checkout__left">
+                <!-- DATOS PERSONALES -->
+                <section class="section">
+                    <h2>Datos del comprador</h2>
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com">
+
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Nombre y Apellido">
+                </section>
+
+                <!-- DATOS DE PAGO -->
+                <section class="section section--pago">
+                    <h2>Datos de pago</h2>
+                    <div class="card">
+                        <label class="card__label">Tarjeta de crédito o débito</label>
+                        <div class="card-logo">
+                            <i class="fa-brands fa-cc-visa"></i>
+                            <i class="fa-brands fa-cc-mastercard"></i>
+                        </div>
+
+                        <label for="card-number">Número de tarjeta</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000">
+
+                        <div class="row">
+                            <div>
+                                <label for="expiry">Caducidad (MM/AA)</label>
+                                <input type="text" id="expiry" placeholder="MM/AA">
+                            </div>
+                            <div>
+                                <label for="cvc">CVC</label>
+                                <input type="text" id="cvc" placeholder="***">
+                            </div>
+                        </div>
+
+                        <label for="card-name">Nombre del titular</label>
+                        <input type="text" id="card-name" placeholder="Nombre en la tarjeta">
+                    </div>
+                </section>
+
+                <section id="entradas">
+                    <div class="entradas">
+                        <h2>ENTRADAS</h2>
+
+                        <div class="entradas__fecha" data-fecha="Viernes 21">
+
+                            <div class="entradas__fila" data-tipo="Entrada Normal" data-precio="90000">
+                                <span class="entradas__tipo">Entrada Normal</span>
+                                <div class="entradas__controles">
+                                    <button class="entradas__btn entradas__btn--minus">-</button>
+                                    <span class="entradas__count">0</span>
+                                    <button class="entradas__btn entradas__btn--plus">+</button>
+                                </div>
+                                <span class="entradas__precio">90.000 ARG$</span>
+                            </div>
+
+                            <div class="entradas__fila" data-tipo="Entrada VIP" data-precio="150000">
+                                <span class="entradas__tipo">Entrada VIP</span>
+                                <div class="entradas__controles">
+                                    <button class="entradas__btn entradas__btn--minus">-</button>
+                                    <span class="entradas__count">0</span>
+                                    <button class="entradas__btn entradas__btn--plus">+</button>
+                                </div>
+                                <span class="entradas__precio">150.000 ARG$</span>
+                            </div>
+
+                            <div class="entradas__fila" data-tipo="Full Pass" data-precio="250000">
+                                <span class="entradas__tipo">Full Pass</span>
+                                <div class="entradas__controles">
+                                <button class="entradas__btn entradas__btn--minus">-</button>
+                                <span class="entradas__count">0</span>
+                                <button class="entradas__btn entradas__btn--plus">+</button>
+                                </div>
+                                <span class="entradas__precio">250.000 ARG$</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BOTÓN FINAL -->
+                <button class="btn btn--primary btn--full" id="finalizarCompra">
+                    Finalizar compra
+                </button>
+
+            </div>
+
+            <!-- RESUMEN DERECHA -->
+            <div class="checkout__right">
+                <div class="section summary">
+                <h3>Resumen del pedido</h3>
+                <div class="summary__field">
+                    <span>Entradas seleccionadas</span><span>—</span>
+                </div>
+                <div class="summary__field">
+                    <span>Subtotal</span><span>0 ARG$</span>
+                </div>
+                <div class="summary__field summary__field--total">
+                    <span>Total</span><span>0 ARG$</span>
+                </div>
+                <p class="summary__nota">* La compra es simbólica. No se realiza ningún pago real.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-left">
+                    <img src="images/logo bstrap.png" alt="logo bsastrap" class="footer-logo">
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-socials">
+                        <a href="https://open.spotify.com/playlist/37i9dQZF1DX4FDGDDBk2nJ?si=63c5b8a1e3f54ef2"><i class="fab fa-spotify"></i></a>
+                        <a href="https://www.instagram.com/festival.bat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/bsastrap"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@bsas.trap?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@bsastrap?si=4KQ_R-_b1XjaltKv"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+                
+            <div class="footer-bottom">
+                &copy; 2025 Buenos Aires Trap. Todos los derechos reservados.
+            </div>
+        </footer>
+    <!-- JS -->
+        <script src="js/entradas.js"></script>
+</body>
+</html>

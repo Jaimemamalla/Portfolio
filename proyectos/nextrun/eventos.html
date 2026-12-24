@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextRun · Eventos</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="media/favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="media/favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="media/favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="media/favicon/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://site-assets.fontawesome.com/releases/v7.1.0/css/all.css"
+    />
+  </head>
+  <body>
+    <!-- ANCLA Y HEADER -->
+
+    <header class="site-header" id="top">
+      <a href="index.html" class="brand" aria-label="Ir a inicio">
+        <img
+          src="media/img/NextRun_logo.webp"
+          alt="NextRun"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="menu" id="main-menu">
+          <li class="menulink"><a href="eventos.html">Eventos</a></li>
+          <li class="menulink"><a href="corredores.html">Corredores</a></li>
+          <li class="menulink"><a href="marcas.html">Mis marcas</a></li>
+          <li class="menulink menulink--profile-mobile">
+            <a href="perfil.html">Perfil</a>
+          </li>
+        </ul>
+
+        <a class="profile-icon" href="perfil.html" aria-label="Perfil">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </a>
+
+        <button
+          class="burger"
+          type="button"
+          aria-controls="main-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </nav>
+    </header>
+
+    <main class="page-results">
+      <section class="results-filters">
+        <div class="results__wrap">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="eventsSearch"
+              placeholder="Buscar carrera, ciudad, día..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="chips-scroll" id="typeFilters">
+            <button class="chip is-active" data-type="all">Todos</button>
+            <button class="chip" data-type="Media Maratón">
+              Media Maratón
+            </button>
+            <button class="chip" data-type="Maratón">Maratón</button>
+            <button class="chip" data-type="10K">10K</button>
+            <button class="chip" data-type="5K">5K</button>
+            <button class="chip" data-type="Cross">Cross</button>
+          </div>
+
+          <div class="chips-scroll" id="cityFilters">
+            <button class="chip-city is-active" data-city="Madrid">
+              Madrid
+            </button>
+            <button class="chip-city" data-city="Valencia">Valencia</button>
+            <button class="chip-city" data-city="Barcelona">Barcelona</button>
+            <button class="chip-city" data-city="Sevilla">Sevilla</button>
+            <!-- opcional -->
+            <button class="chip-city" data-city="all">Todas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="events-list" aria-labelledby="eventsTitle">
+        <div class="events__wrap">
+          <header class="events-head">
+            <h2
+              class="welcome__title"
+              style="text-align: center; margin: 3rem 0"
+            >
+              EVENTOS
+            </h2>
+            <p class="events-subtitle" id="eventsCount" aria-live="polite"></p>
+          </header>
+
+          <div
+            class="events-grid"
+            id="eventsGrid"
+            aria-label="Listado de eventos"
+          ></div>
+
+          <p class="events-empty" id="eventsEmpty" hidden>
+            No hay eventos con esos filtros.
+          </p>
+        </div>
+      </section>
+
+      <!-- MODAL DETALLES     -->
+
+      <dialog
+        class="event-modal"
+        id="eventModal"
+        aria-labelledby="eventModalTitle"
+      >
+        <div class="event-modal__inner">
+          <button
+            class="event-modal__close"
+            type="button"
+            id="closeEventModal"
+            aria-label="Cerrar"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+
+          <div class="event-modal__media">
+            <img
+              id="eventModalImg"
+              class="event-modal__img"
+              src="media/img/placeholder.png"
+              alt=""
+            />
+          </div>
+
+          <div class="event-modal__content">
+            <h2 id="eventModalTitle" class="event-modal__title">
+              Título evento
+            </h2>
+
+            <p class="event-modal__meta" id="eventModalMeta"></p>
+
+            <div class="event-modal__details" id="eventModalDetails"></div>
+
+            <div class="event-modal__price">
+              <span class="event-modal__price-label">Precio</span>
+              <strong class="event-modal__price-value" id="eventModalPrice"
+                >—</strong
+              >
+            </div>
+
+            <button class="event-modal__cta" id="eventSignupBtn" type="button">
+              Inscribirse
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Toast/Mensaje inscripción -->
+
+      <div
+        class="signup-toast"
+        id="signupToast"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <p class="signup-toast__title">
+          ¡Inscripción completada correctamente!
+        </p>
+        <p class="signup-toast__text">
+          En unos momentos te redirigiremos a la home principal.<br />
+          ¡Gracias por confiar en nosotros!
+        </p>
+      </div>
+
+      <div class="results__wrap">
+        <h2 class="welcome__title" style="text-align: center; margin: 3rem 0">
+          RESULTADOS
+        </h2>
+
+        <section class="results-board">
+          <div class="board__header">
+            <h3
+              class="font-secondary"
+              style="font-size: 2rem; color: var(--color-secondary)"
+            >
+              Individual
+            </h3>
+            <div class="board__tabs">
+              <button class="tab is-active">INDIVIDUAL</button>
+              <button class="tab">EQUIPOS</button>
+              <button class="tab">RESUMEN</button>
+            </div>
+          </div>
+
+          <p style="color: var(--color-neutral-medium); margin-top: 10px">
+            General
+          </p>
+
+          <div class="board__mini-filters">
+            <span class="mini-chip"
+              ><i class="fa-solid fa-users"></i> General 20918</span
+            >
+            <span class="mini-chip"
+              ><i class="fa-solid fa-venus-mars"></i> Género 2</span
+            >
+            <span class="mini-chip"
+              ><i class="fa-solid fa-calendar"></i> Categoría 25</span
+            >
+          </div>
+
+          <div class="podium-grid" id="podium-container"></div>
+
+          <div class="table-container">
+            <table class="nextrun-table">
+              <thead>
+                <tr>
+                  <th>Posición</th>
+                  <th>Dorsal</th>
+                  <th>Nombre</th>
+                  <th>Apellidos</th>
+                  <th>Tiempo</th>
+                  <th>Neto</th>
+                  <th>Nacionalidad</th>
+                  <th>Club</th>
+                </tr>
+              </thead>
+              <tbody id="runners-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer" id="site-footer" aria-labelledby="footerTitle">
+      <div class="footer__wrap">
+        <section class="footer__sponsors" aria-label="Patrocinadores">
+          <ul class="sponsor-grid">
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Polar.svg"
+                alt="Patrocinador 1 - Polar"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/BBVA.svg"
+                alt="Patrocinador 2 - BBVA"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Garmin.svg"
+                alt="Patrocinador 3 - Garmin"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Iberdrola.svg"
+                alt="Patrocinador 4 - Iberdrola"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/NIKE.svg"
+                alt="Patrocinador 5 - Nike"
+                loading="lazy"
+              />
+            </li>
+            <li class="sponsor-item">
+              <img
+                src="https://ik.imagekit.io/aitoroa/WEBAPP/Asics.svg"
+                alt="Patrocinador 6 - Asics"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+        </section>
+
+        <div class="footer__brand" aria-label="Marca NextRun">
+          <img
+            src="media/img/NextRun_logo.webp"
+            alt="NextRun"
+            class="footer__logo"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <nav class="footer__social" aria-label="Redes sociales">
+          <a
+            class="social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de NextRun"
+            title="Instagram"
+          >
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a
+            class="social-link"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube de NextRun"
+            title="YouTube"
+          >
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          </a>
+          <a
+            class="social-link"
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de NextRun"
+            title="Facebook"
+          >
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          </a>
+        </nav>
+
+        <p class="footer__copy">© 2026 · NextRun</p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -10,23 +10,64 @@
     />
     <meta property="og:title" content="Jaime Amaya, portfolio" />
     <meta property="og:description" content="Proyectos web, diseño gráfico, fotografía y vídeo." />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css?v=17" />
   </head>
   <body>
+    <button
+      class="burger"
+      id="burger"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <i></i><i></i>
+    </button>
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
+      <nav aria-label="Menú">
+        <a href="#inicio">Inicio</a><a href="#web">Web</a><a href="#tresd">3D</a><a href="#grafico">Gráfico</a
+        ><a href="#foto">Fotografía</a><a href="#video">Vídeo</a><a href="#sobre">Sobre mí</a
+        ><a href="#contacto">Contacto</a>
+      </nav>
+      <div class="social">
+        <a
+          href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
+          aria-label="LinkedIn de Jaime Amaya"
+          title="LinkedIn"
+          target="_blank"
+          rel="noopener"
+          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+            <path
+              fill="currentColor"
+              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+            /></svg
+        ></a>
+        <a
+          href="https://github.com/Jaimemamalla"
+          aria-label="GitHub de Jaime Amaya"
+          title="GitHub"
+          target="_blank"
+          rel="noopener"
+          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+            <path
+              fill="currentColor"
+              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+            /></svg
+        ></a>
+      </div>
+    </div>
     <header class="hero" id="inicio">
       <div class="top">
         <a href="#inicio">Inicio</a>
         <nav aria-label="Principal">
-          <a href="#web">Web</a><a href="#grafico">Gráfico</a><a href="#foto">Foto y vídeo</a
-          ><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
+          <a href="#web">Web</a><a href="#tresd">3D</a><a href="#grafico">Gráfico</a
+          ><a href="#foto">Foto y vídeo</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
         </nav>
       </div>
-      <img class="me-pic" src="img/retrato.webp" width="1200" height="896" alt="Retrato de Jaime Amaya" />
+      <img class="me-pic" src="img/retrato.webp" width="1600" height="2231" alt="Retrato de Jaime Amaya" />
       <h1 id="name" aria-label="Jaime Amaya">
         <b aria-hidden="true">Jaime</b> <b aria-hidden="true">Amaya</b>
       </h1>
@@ -43,45 +84,57 @@
       <section class="band idx" id="web" aria-label="Índice de proyectos web">
         <ul>
           <li>
-            <a href="#maximo" data-bg="#ffe0e0" data-fg="#8f0008"
-              ><b>Máximo Parra</b><span>Tienda de bisutería</span></a
+            <a href="#maximo" data-bg="#ffe0e0" data-fg="#8f0008" data-clip="maximo"
+              ><b>Máximo Parra</b><span><small>Tienda de bisutería</small></span></a
             >
           </li>
           <li>
-            <a href="#thub" data-bg="#202031" data-fg="#fff"><b>T-HUB</b><span>CRM de Tessera</span></a>
-          </li>
-          <li>
-            <a href="#lt" data-bg="#2359d8" data-fg="#fff"><b>LT Impulsa</b><span>Asesoría digital</span></a>
-          </li>
-          <li>
-            <a href="#plana" data-bg="#ffd65c" data-fg="#12263a"
-              ><b>Plana</b><span>Selección a precio fijo</span></a
+            <a href="#lego" data-bg="#c4090f" data-fg="#fff" data-clip="lego"
+              ><b>LEGO</b><span><small>Scroll storytelling en 3D</small></span></a
             >
           </li>
           <li>
-            <a href="#nextrun" data-bg="#015c6f" data-fg="#fff"
-              ><b>NextRun</b><span>Webapp de running</span></a
+            <a href="#tessera" data-bg="#cfe0e0" data-fg="#14232e" data-clip="tessera"
+              ><b>Tessera</b><span><small>Web corporativa</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#4a1a9e" data-fg="#fff"
-              ><b>Buenos Aires Trap</b><span>Festival de música</span></a
+            <a href="#thub" data-bg="#202031" data-fg="#fff" data-image="img/thub-embudo.webp"
+              ><b>T-HUB</b><span><small>CRM de Tessera</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#0a55b0" data-fg="#fff"
-              ><b>Albacete Turismo</b><span>Web de una ciudad</span></a
+            <a href="#lt" data-bg="#2359d8" data-fg="#fff" data-clip="lt"
+              ><b>LT Impulsa</b><span><small>Asesoría digital</small></span></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#000405" data-fg="#7dffab"><b>404s to Mars</b><span>Hackathon</span></a>
+            <a href="#plana" data-bg="#ffd65c" data-fg="#12263a" data-clip="plana"
+              ><b>Plana</b><span><small>Selección a precio fijo</small></span></a
+            >
           </li>
           <li>
-            <a href="#mas" data-bg="#e00b14" data-fg="#fff"
-              ><b>Madrid Urban</b><span>Exposición de ropa urbana</span></a
+            <a href="#nextrun" data-bg="#015c6f" data-fg="#fff" data-clip="nextrun"
+              ><b>NextRun</b><span><small>Webapp de running</small></span></a
+            >
+          </li>
+          <li>
+            <a href="#mas" data-bg="#4a1a9e" data-fg="#fff" data-clip="trap"
+              ><b>Buenos Aires Trap</b><span><small>Festival de música</small></span></a
+            >
+          </li>
+          <li>
+            <a href="#mas" data-bg="#0a55b0" data-fg="#fff" data-clip="albacete"
+              ><b>Albacete Turismo</b><span><small>Web de una ciudad</small></span></a
+            >
+          </li>
+          <li>
+            <a href="#mas" data-bg="#000405" data-fg="#7dffab" data-clip="mars"
+              ><b>404s to Mars</b><span><small>Hackathon</small></span></a
             >
           </li>
         </ul>
+        <div class="peek none" id="peek" aria-hidden="true"></div>
       </section>
 
       <div class="deck">
@@ -104,22 +157,134 @@
               <dd>2026, práctica de UDIT</dd>
             </dl>
             <div class="links">
-              <a href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/">Ver la web</a
-              ><a href="https://github.com/Jaimemamalla/Ejercicio-web-de-barrio">Código en GitHub</a>
+              <a href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/" target="_blank" rel="noopener"
+                >Ver la web</a
+              ><a
+                href="https://github.com/Jaimemamalla/Ejercicio-web-de-barrio"
+                target="_blank"
+                rel="noopener"
+                >Código en GitHub</a
+              >
             </div>
           </div>
           <div class="shots">
             <a
               class="live"
               href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
-              data-live="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
               aria-label="Abrir la web de Máximo Parra"
-            ></a
-            ><a
-              class="live phone"
-              href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
-              data-live="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
-              aria-label="Abrir la web de Máximo Parra en el móvil"
+              target="_blank"
+              rel="noopener"
+              ><b>Máximo Parra</b
+              ><video
+                data-play
+                src="video/web-maximo.mp4"
+                poster="img/vista-maximo.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
+            ></a>
+          </div>
+        </section>
+
+        <span class="at" id="lego"></span>
+        <section class="band lg case">
+          <div class="txt">
+            <h2>LEGO</h2>
+            <p>
+              Web que cuenta la historia de la marca con el scroll. Una minifigura en 3D se monta pieza a
+              pieza al bajar y después se abren los universos y la fábrica.
+            </p>
+            <dl class="pair">
+              <dt>Equipo</dt>
+              <dd>En grupo con Martina, Aitor y Alena</dd>
+              <dt>Páginas</dt>
+              <dd>Inicio, universos y la fábrica</dd>
+              <dt>Hecho con</dt>
+              <dd>Tailwind, GSAP ScrollTrigger, Lenis y modelos 3D con model-viewer</dd>
+              <dt>Año</dt>
+              <dd>2026, proyecto académico de UDIT, no oficial</dd>
+            </dl>
+            <div class="links">
+              <a href="https://aitoroa.github.io/MWHE_PROYECTO_FINAL/" target="_blank" rel="noopener"
+                >Ver la web</a
+              ><a href="https://github.com/aitoroa/MWHE_PROYECTO_FINAL" target="_blank" rel="noopener"
+                >Código en GitHub</a
+              >
+            </div>
+          </div>
+          <div class="shots">
+            <a
+              class="live"
+              href="https://aitoroa.github.io/MWHE_PROYECTO_FINAL/"
+              aria-label="Abrir la web de LEGO"
+              target="_blank"
+              rel="noopener"
+              ><b>LEGO</b
+              ><video
+                data-play
+                src="video/web-lego.mp4"
+                poster="img/vista-lego.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
+            ></a>
+          </div>
+        </section>
+        <span class="at" id="tessera"></span>
+        <section class="band ts case">
+          <div class="txt">
+            <h2>Tessera</h2>
+            <p>
+              Web corporativa de Tessera, consultora de finanzas y capital humano para pymes y startups. El
+              vídeo de la ciudad acompaña la portada y sigue detrás de la presentación del equipo.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Diseño y desarrollo de la web, la página de empleo y la newsletter</dd>
+              <dt>Incluye</dt>
+              <dd>Versión en español e inglés, servicios, casos y formulario de contacto</dd>
+              <dt>Hecho con</dt>
+              <dd>HTML, CSS y JavaScript</dd>
+              <dt>Año</dt>
+              <dd>2026, proyecto profesional</dd>
+            </dl>
+            <div class="links">
+              <a href="https://tesseraservices.com/" target="_blank" rel="noopener">Ver la web</a>
+            </div>
+          </div>
+          <div class="shots">
+            <a
+              class="live"
+              href="https://tesseraservices.com/"
+              aria-label="Abrir la web de Tessera"
+              target="_blank"
+              rel="noopener"
+              ><b>Tessera</b
+              ><video
+                data-play
+                src="video/web-tessera.mp4"
+                poster="img/vista-tessera.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
           </div>
         </section>
@@ -150,13 +315,13 @@
               src="img/thub-dash.webp"
               width="1400"
               height="875"
-              loading="lazy"
+              decoding="async"
               alt="Dashboard de T-HUB con indicadores de vacantes y facturación de ejemplo"
             /><img
               src="img/thub-embudo.webp"
               width="1400"
               height="875"
-              loading="lazy"
+              decoding="async"
               alt="Embudo de ventas de T-HUB en columnas, con empresas de ejemplo"
             />
           </div>
@@ -181,14 +346,31 @@
               <dt>Año</dt>
               <dd>2026, proyecto profesional en Tessera</dd>
             </dl>
-            <div class="links"><a href="https://ltimpulsa.com">Ver la web</a></div>
+            <div class="links">
+              <a href="https://ltimpulsa.com" target="_blank" rel="noopener">Ver la web</a>
+            </div>
           </div>
           <div class="shots">
             <a
               class="live"
               href="https://ltimpulsa.com/"
-              data-live="https://ltimpulsa.com/"
               aria-label="Abrir la web de LT Impulsa"
+              target="_blank"
+              rel="noopener"
+              ><b>LT Impulsa</b
+              ><video
+                data-play
+                src="video/web-lt.mp4"
+                poster="img/vista-lt.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
           </div>
         </section>
@@ -199,8 +381,23 @@
             <a
               class="live"
               href="https://beplana.com/"
-              data-live="https://beplana.com/"
               aria-label="Abrir la web de Plana"
+              target="_blank"
+              rel="noopener"
+              ><b>Plana</b
+              ><video
+                data-play
+                src="video/web-plana.mp4"
+                poster="img/vista-plana.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
           </div>
           <div class="txt">
@@ -219,7 +416,9 @@
               <dt>Año</dt>
               <dd>2026, proyecto profesional</dd>
             </dl>
-            <div class="links"><a href="https://beplana.com">Ver la web</a></div>
+            <div class="links">
+              <a href="https://beplana.com" target="_blank" rel="noopener">Ver la web</a>
+            </div>
           </div>
         </section>
 
@@ -233,12 +432,13 @@
                 un panel con ritmo, pasos y descanso.
               </p>
               <div class="links">
-                <a
-                  href="https://jaimemamalla.github.io/DWA_PROYECTO_FINAL_WEBAPP_API/"
-                  data-if="https://jaimemamalla.github.io/DWA_PROYECTO_FINAL_WEBAPP_API/"
-                  hidden
-                  >Ver la web</a
-                ><a href="https://github.com/Jaimemamalla/DWA_PROYECTO_FINAL_WEBAPP_API">Código en GitHub</a>
+                <a href="proyectos/nextrun/index.html" target="_blank" rel="noopener">Ver la web</a
+                ><a
+                  href="https://github.com/Jaimemamalla/DWA_PROYECTO_FINAL_WEBAPP_API"
+                  target="_blank"
+                  rel="noopener"
+                  >Código en GitHub</a
+                >
               </div>
             </div>
             <dl class="pair">
@@ -254,9 +454,24 @@
           </div>
           <a
             class="live"
-            href="https://jaimemamalla.github.io/DWA_PROYECTO_FINAL_WEBAPP_API/"
-            data-live="https://jaimemamalla.github.io/DWA_PROYECTO_FINAL_WEBAPP_API/"
+            href="proyectos/nextrun/index.html"
             aria-label="Abrir la web de NextRun"
+            target="_blank"
+            rel="noopener"
+            ><b>NextRun</b
+            ><video
+              data-play
+              src="video/web-nextrun.mp4"
+              poster="img/vista-nextrun.webp"
+              width="1440"
+              height="900"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-hidden="true"
+              tabindex="-1"
+            ></video
           ></a>
         </section>
 
@@ -265,9 +480,24 @@
           <article class="bat">
             <a
               class="live"
-              href="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA/"
-              data-live="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA/"
+              href="proyectos/buenos-aires-trap/index.html"
               aria-label="Abrir la web de Buenos Aires Trap"
+              target="_blank"
+              rel="noopener"
+              ><b>Buenos Aires Trap</b
+              ><video
+                data-play
+                src="video/web-trap.mp4"
+                poster="img/vista-trap.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
             <div>
               <h3>Buenos Aires Trap</h3>
@@ -276,12 +506,11 @@
                 de compra de entradas que suma el pedido. Práctica, 2025.
               </p>
               <div class="links">
-                <a
-                  href="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA/"
-                  data-if="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA/"
-                  hidden
-                  >Ver la web</a
-                ><a href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA"
+                <a href="proyectos/buenos-aires-trap/index.html" target="_blank" rel="noopener">Ver la web</a
+                ><a
+                  href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA"
+                  target="_blank"
+                  rel="noopener"
                   >Código en GitHub</a
                 >
               </div>
@@ -290,9 +519,24 @@
           <article class="alb">
             <a
               class="live"
-              href="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-/"
-              data-live="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-/"
+              href="proyectos/albacete/index.html"
               aria-label="Abrir la web de Albacete Turismo"
+              target="_blank"
+              rel="noopener"
+              ><b>Albacete Turismo</b
+              ><video
+                data-play
+                src="video/web-albacete.mp4"
+                poster="img/vista-albacete.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
             <div>
               <h3>Albacete Turismo</h3>
@@ -301,12 +545,11 @@
                 formulario de contacto. Práctica, 2025.
               </p>
               <div class="links">
-                <a
-                  href="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-/"
-                  data-if="https://jaimemamalla.github.io/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-/"
-                  hidden
-                  >Ver la web</a
-                ><a href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-"
+                <a href="proyectos/albacete/index.html" target="_blank" rel="noopener">Ver la web</a
+                ><a
+                  href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-"
+                  target="_blank"
+                  rel="noopener"
                   >Código en GitHub</a
                 >
               </div>
@@ -315,9 +558,24 @@
           <article class="mars">
             <a
               class="live"
-              href="https://jaimemamalla.github.io/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME/"
-              data-live="https://jaimemamalla.github.io/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME/"
+              href="proyectos/404s-to-mars/index.html"
               aria-label="Abrir la web de 404s to Mars"
+              target="_blank"
+              rel="noopener"
+              ><b>404s to Mars</b
+              ><video
+                data-play
+                src="video/web-mars.mp4"
+                poster="img/vista-mars.webp"
+                width="1440"
+                height="900"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
             ></a>
             <div>
               <h3>404s to Mars</h3>
@@ -326,26 +584,186 @@
                 Semana de la Ciencia con Alejandro, Martina y Alena, 2025.
               </p>
               <div class="links">
-                <a
-                  href="https://jaimemamalla.github.io/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME/"
-                  data-if="https://jaimemamalla.github.io/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME/"
-                  hidden
-                  >Ver la web</a
-                ><a href="https://github.com/Jaimemamalla/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME"
+                <a href="proyectos/404s-to-mars/index.html" target="_blank" rel="noopener">Ver la web</a
+                ><a
+                  href="https://github.com/Jaimemamalla/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME"
+                  target="_blank"
+                  rel="noopener"
                   >Código en GitHub</a
                 >
               </div>
             </div>
           </article>
-          <article class="mad">
-            <div>
-              <h3>Madrid Urban</h3>
-              <p>
-                Web de una exposición de ropa urbana, adaptada a ordenador, tablet y móvil. La compra de
-                entradas queda siempre a la vista en el menú. Práctica, 2025.
-              </p>
+        </section>
+
+        <span class="at" id="tresd"></span>
+        <section class="band mo case">
+          <div class="txt">
+            <h2>Tessera Motion</h2>
+            <p>
+              Pieza de identidad en 3D para Tessera. Las gráficas se rompen, sus trozos levantan la T y la T
+              estalla para dejar el logotipo.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Modelado, animación, cámaras y montaje</dd>
+              <dt>Hecho con</dt>
+              <dd>Cinema 4D</dd>
+              <dt>Año</dt>
+              <dd>2026, práctica de UDIT</dd>
+            </dl>
+            <div class="links">
+              <button id="sound" type="button">Activar sonido</button
+              ><button id="full" type="button">Pantalla completa</button>
             </div>
-          </article>
+          </div>
+          <div class="film">
+            <video
+              id="film"
+              src="video/tessera-motion.mp4"
+              poster="img/tessera-motion.webp"
+              width="1600"
+              height="900"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Animación 3D de la identidad de Tessera"
+            ></video>
+          </div>
+        </section>
+        <span class="at" id="yorokobu"></span>
+        <section class="band yo case">
+          <div class="txt">
+            <h2>Yorokobu</h2>
+            <p>
+              Portada y contraportada para la revista. Yorokobu significa estar feliz, así que la palabra se
+              escribe con dulces: un bastón de caramelo, dónuts, regaliz, chocolate y un gusano de gominola.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Concepto, modelado, materiales e iluminación</dd>
+              <dt>Hecho con</dt>
+              <dd>Cinema 4D</dd>
+              <dt>Año</dt>
+              <dd>2026, práctica de UDIT, pieza no oficial</dd>
+            </dl>
+            <p class="hint">Pasa el ratón o el dedo por la portada para ver el modelo sin color.</p>
+          </div>
+          <div class="duo">
+            <div class="wipe">
+              <img
+                src="img/yorokobu-portada.webp"
+                width="510"
+                height="748"
+                decoding="async"
+                alt="Portada de Yorokobu escrita con dulces en 3D"
+              /><img
+                src="img/yorokobu-modelo.webp"
+                width="510"
+                height="748"
+                decoding="async"
+                alt="La misma portada en gris, sin materiales"
+              />
+            </div>
+            <img
+              src="img/yorokobu-contraportada.webp"
+              width="1100"
+              height="1100"
+              decoding="async"
+              alt="Contraportada con el logotipo de Volkswagen hecho de purpurina rosa y un dónut"
+            />
+          </div>
+        </section>
+        <span class="at" id="after"></span>
+        <section class="band af case">
+          <div class="txt">
+            <h2>After</h2>
+            <p>
+              Gafas de sol y campaña para una marca inventada, entre la moda urbana y la música electrónica.
+              Montura gruesa de líneas rectas y patillas anchas que llevan el nombre.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Marca, modelado, iluminación y cartel</dd>
+              <dt>Hecho con</dt>
+              <dd>Cinema 4D, y ChatGPT para poner las gafas al modelo</dd>
+              <dt>Año</dt>
+              <dd>2026, práctica de UDIT</dd>
+            </dl>
+            <p class="hint">Pasa el ratón o el dedo por las gafas para ver el modelo sin color.</p>
+          </div>
+          <div class="duo">
+            <img
+              src="img/after-cartel.webp"
+              width="1080"
+              height="1280"
+              decoding="async"
+              alt="Cartel de After, un chico con gafas blancas de cristales verdes entre luces de neón"
+            />
+            <div class="wipe">
+              <img
+                src="img/after-render.webp"
+                width="1080"
+                height="1920"
+                decoding="async"
+                alt="Render de las gafas After"
+              /><img
+                src="img/after-modelo.webp"
+                width="1080"
+                height="1920"
+                decoding="async"
+                alt="Las mismas gafas sin materiales"
+              />
+            </div>
+          </div>
+        </section>
+        <span class="at" id="jordan"></span>
+        <section class="band jo case">
+          <div class="txt">
+            <h2>Air Jordan 1 Low</h2>
+            <p>
+              Campaña para redes con la zapatilla en 3D. Cada pieza cambia la luz y el encuadre: un foco de
+              escenario, una oferta sobre rojo y un montón de pares en la sombra.
+            </p>
+            <dl class="pair">
+              <dt>Qué hice</dt>
+              <dd>Renders, composición y diseño de las piezas</dd>
+              <dt>Formato</dt>
+              <dd>Vertical, para historias</dd>
+              <dt>Marca</dt>
+              <dd>Pieza no oficial, sin relación con Nike</dd>
+            </dl>
+          </div>
+          <div class="fan" id="fan">
+            <button type="button" class="sel" aria-label="Ver la pieza 1">
+              <img
+                src="img/jordan-1.webp"
+                width="800"
+                height="1422"
+                decoding="async"
+                alt="Zapatilla bajo un foco de escenario"
+              />
+            </button>
+            <button type="button" aria-label="Ver la pieza 2">
+              <img
+                src="img/jordan-2.webp"
+                width="800"
+                height="1500"
+                decoding="async"
+                alt="Zapatilla sobre fondo rojo con las letras de Nike"
+              />
+            </button>
+            <button type="button" aria-label="Ver la pieza 3">
+              <img
+                src="img/jordan-3.webp"
+                width="800"
+                height="1500"
+                decoding="async"
+                alt="Montón de zapatillas en la sombra"
+              />
+            </button>
+          </div>
         </section>
       </div>
 
@@ -364,7 +782,7 @@
                 src="img/cartel-animacion.webp"
                 width="693"
                 height="967"
-                loading="lazy"
+                decoding="async"
                 alt="Cartel ilustrado Donde la imaginación cobra vida"
               />
               <figcaption>Cartel, festival de cine de animación</figcaption>
@@ -374,7 +792,7 @@
                 src="img/calendario.webp"
                 width="1200"
                 height="798"
-                loading="lazy"
+                decoding="async"
                 alt="Calendario de mesa inspirado en Takashi Murakami"
               />
               <figcaption>Calendario de mesa sobre Takashi Murakami</figcaption>
@@ -384,7 +802,7 @@
                 src="img/cartel-santjordi.webp"
                 width="600"
                 height="849"
-                loading="lazy"
+                decoding="async"
                 alt="Cartel de Sant Jordi con una rosa que crece de letras"
               />
               <figcaption>Cartel, Sant Jordi 2026</figcaption>
@@ -394,7 +812,7 @@
                 src="img/kas.webp"
                 width="556"
                 height="992"
-                loading="lazy"
+                decoding="async"
                 alt="Lata de KAS en 3D rodeada de naranjas y hielo"
               />
               <figcaption>Lata de KAS en 3D, pieza no oficial</figcaption>
@@ -404,7 +822,7 @@
                 src="img/persigue.webp"
                 width="701"
                 height="992"
-                loading="lazy"
+                decoding="async"
                 alt="Ilustración de un bombo y un platillo con cara"
               />
               <figcaption>Ilustración, Persigue tu pasión</figcaption>
@@ -414,7 +832,7 @@
                 src="img/vasos.webp"
                 width="1200"
                 height="952"
-                loading="lazy"
+                decoding="async"
                 alt="Tres vasos navideños de Starbucks"
               />
               <figcaption>Vasos de Navidad para Starbucks, pieza no oficial</figcaption>
@@ -429,45 +847,367 @@
             src="img/foto-arco.webp"
             width="1200"
             height="973"
-            loading="lazy"
+            decoding="async"
             alt="Fotomontaje del Arco de la Victoria entre coches abandonados, visto a través de una valla"
           />
           <h2>Fotografía</h2>
+          <button
+            type="button"
+            class="tap"
+            data-photo
+            data-tone="#33261a"
+            data-ink="#ffd08a"
+            aria-label="Ampliar la foto"
+          ></button>
         </figure>
-        <div class="wall">
-          <img
-            class="big"
-            src="img/foto-mesa.webp"
-            loading="lazy"
-            alt="Dos chicas frente a frente en una mesa, de noche"
-          />
-          <img
-            class="t"
-            src="img/foto-rosa.webp"
-            loading="lazy"
-            alt="Retrato con fondo magenta y luz verde"
-          />
-          <img class="t" src="img/foto-fruta.webp" loading="lazy" alt="Bodegón de fruta con luz lateral" />
-          <img
-            class="t"
-            src="img/foto-rojo.webp"
-            loading="lazy"
-            alt="Retrato con luz roja sobre fondo negro"
-          />
+        <div class="fotos">
+          <button
+            data-tone="#cbc8d4"
+            data-ink="#1c1712"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Retrato con camisa blanca"
+          >
+            <img
+              src="img/foto-camisa.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato con camisa blanca"
+            /></button
+          ><button
+            data-tone="#0b0b0c"
+            data-ink="#ffffff"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Dos perfiles a contraluz"
+          >
+            <img
+              src="img/foto-perfiles.webp"
+              width="719"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+              alt="Dos perfiles a contraluz"
+            /></button
+          ><button
+            data-tone="#1c0f07"
+            data-ink="#ffb867"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Dos chicas frente a frente en una mesa, de noche"
+          >
+            <img
+              src="img/foto-mesa.webp"
+              width="1200"
+              height="798"
+              loading="lazy"
+              decoding="async"
+              alt="Dos chicas frente a frente en una mesa, de noche"
+            /></button
+          ><button
+            data-tone="#256576"
+            data-ink="#ffffff"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Tejados de Madrid al atardecer"
+          >
+            <img
+              src="img/foto-tejados.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="Tejados de Madrid al atardecer"
+            /></button
+          ><button
+            data-tone="#e07bf2"
+            data-ink="#1b0424"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Retrato con fondo magenta y luz verde"
+          >
+            <img
+              src="img/foto-rosa.webp"
+              width="659"
+              height="992"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato con fondo magenta y luz verde"
+            /></button
+          ><button
+            data-tone="#cdbab7"
+            data-ink="#4a0b12"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Retrato con corsé negro y pistola de atrezo"
+          >
+            <img
+              src="img/foto-corse.webp"
+              width="800"
+              height="957"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato con corsé negro y pistola de atrezo"
+            /></button
+          ><button
+            data-tone="#ececec"
+            data-ink="#0c0c0c"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Joven encendiendo un cigarro a contraluz"
+          >
+            <img
+              src="img/foto-humo.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="Joven encendiendo un cigarro a contraluz"
+            /></button
+          ><button
+            data-tone="#51667a"
+            data-ink="#ffffff"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Vista de Madrid con las torres al fondo"
+          >
+            <img
+              src="img/foto-madrid.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="Vista de Madrid con las torres al fondo"
+            /></button
+          ><button
+            data-tone="#2a0620"
+            data-ink="#ff7fdc"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Retrato con luz magenta sobre fondo negro"
+          >
+            <img
+              src="img/foto-magenta.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato con luz magenta sobre fondo negro"
+            /></button
+          ><button
+            data-tone="#2a1509"
+            data-ink="#ffae3d"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Bodegón de fruta con luz lateral"
+          >
+            <img
+              src="img/foto-fruta.webp"
+              width="659"
+              height="992"
+              loading="lazy"
+              decoding="async"
+              alt="Bodegón de fruta con luz lateral"
+            /></button
+          ><button
+            data-tone="#17649e"
+            data-ink="#ffffff"
+            type="button"
+            data-photo
+            aria-label="Ampliar: El Palacio Real reflejado en un charco"
+          >
+            <img
+              src="img/foto-palacio.webp"
+              width="800"
+              height="1199"
+              loading="lazy"
+              decoding="async"
+              alt="El Palacio Real reflejado en un charco"
+            /></button
+          ><button
+            data-tone="#1a0a0b"
+            data-ink="#ff9382"
+            type="button"
+            data-photo
+            aria-label="Ampliar: Retrato con luz roja sobre fondo negro"
+          >
+            <img
+              src="img/foto-rojo.webp"
+              width="659"
+              height="992"
+              loading="lazy"
+              decoding="async"
+              alt="Retrato con luz roja sobre fondo negro"
+            />
+          </button>
         </div>
-        <div class="vid">
-          <h3>Vídeo</h3>
-          <div>
-            <dl class="pair">
-              <dt>Al Niño Dios, de Carlos Baute</dt>
-              <dd>Videoclip, técnico de iluminación</dd>
-              <dt>Tal vez merezca La Pena</dt>
-              <dd>Proyecto personal basado en una historia real</dd>
-            </dl>
-            <div class="links">
-              <a href="https://jaimeamaya78cc.myportfolio.com/video">Ver los vídeos</a
-              ><a href="https://jaimeamaya78cc.myportfolio.com/fotografia">Ver más fotos</a>
-            </div>
+        <div class="vids" id="video">
+          <h2>Vídeo</h2>
+          <div class="cine">
+            <button
+              data-title="Al Niño Dios"
+              data-tone="#7d0d18"
+              data-ink="#ffd9a0"
+              type="button"
+              data-video="https://www.youtube-nocookie.com/embed/bKX7_HELJZQ?autoplay=1"
+              aria-label="Reproducir: Al Niño Dios, Carlos Baute"
+            >
+              <img
+                src="img/video-baute.webp"
+                width="1280"
+                height="670"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /><span
+                ><b>Al Niño Dios, Carlos Baute</b><small>Videoclip, técnico de iluminación</small></span
+              ></button
+            ><button
+              data-title="Tal vez merezca La Pena"
+              data-tone="#140d10"
+              data-ink="#ff7468"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/KfLjf3wGQXz/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Tal vez merezca La Pena"
+            >
+              <img
+                src="img/video-pena.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /><span
+                ><b>Tal vez merezca La Pena</b><small>Corto personal basado en una historia real</small></span
+              ></button
+            ><button
+              data-title="Opel Zafira"
+              data-tone="#1c2733"
+              data-ink="#ffffff"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/8hmc3bMHtHf/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Opel Zafira"
+            >
+              <img
+                src="img/video-coche.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /><span><b>Opel Zafira</b><small>Grabación y edición</small></span>
+            </button>
+          </div>
+          <h3>Reels</h3>
+          <div class="reels" tabindex="0" aria-label="Reels, desliza para ver más">
+            <button
+              data-title="Campo"
+              data-tone="#2a611c"
+              data-ink="#ffffff"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/EhJBinDAuAY/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, campo y alimentación"
+            >
+              <img
+                src="img/reel-1.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Riego"
+              data-tone="#0e5a4c"
+              data-ink="#ffffff"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/TRt2CRqcnu7/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, sistemas de riego"
+            >
+              <img
+                src="img/reel-2.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Naturaleza"
+              data-tone="#3d4a1e"
+              data-ink="#ffffff"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/Go7ayhpWh25/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, naturaleza y consumo"
+            >
+              <img
+                src="img/reel-3.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Lámparas"
+              data-tone="#15080a"
+              data-ink="#ffb13d"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/IbNNWwWzWfv/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, lámparas de colores"
+            >
+              <img
+                src="img/reel-4.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Wok"
+              data-tone="#2b1405"
+              data-ink="#ffc04d"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/8hZEkiIaM2J/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, cocina al wok"
+            >
+              <img
+                src="img/reel-5.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Agua"
+              data-tone="#16241c"
+              data-ink="#cfe9dc"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/Lt4afkssxVi/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, gestión del agua"
+            >
+              <img
+                src="img/reel-6.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              /></button
+            ><button
+              data-title="Generaciones"
+              data-tone="#d8d3c3"
+              data-ink="#2a2118"
+              type="button"
+              data-video="https://www-ccv.adobe.io/v1/player/ccv/Hy5yvQp7Mgm/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
+              aria-label="Reproducir: Reel, siguientes generaciones"
+            >
+              <img src="img/reel-7.webp" width="360" height="640" loading="lazy" decoding="async" alt="" />
+            </button>
           </div>
         </div>
       </section>
@@ -521,10 +1261,57 @@
       <a class="mail" href="mailto:jaimeamayasanchez02@gmail.com">jaimeamayasanchez02@gmail.com</a>
       <div class="links">
         <button id="copy" type="button" aria-live="polite">Copiar correo</button
-        ><a href="https://github.com/Jaimemamalla">GitHub</a><a href="#inicio">Volver arriba</a>
+        ><a href="#inicio">Volver arriba</a>
+      </div>
+      <div class="social">
+        <a
+          href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
+          aria-label="LinkedIn de Jaime Amaya"
+          title="LinkedIn"
+          target="_blank"
+          rel="noopener"
+          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+            <path
+              fill="currentColor"
+              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+            /></svg
+        ></a>
+        <a
+          href="https://github.com/Jaimemamalla"
+          aria-label="GitHub de Jaime Amaya"
+          title="GitHub"
+          target="_blank"
+          rel="noopener"
+          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+            <path
+              fill="currentColor"
+              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+            /></svg
+        ></a>
       </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <dialog class="visor" id="visor" aria-label="Visor de fotos y vídeos" data-lenis-prevent>
+      <div class="cab">
+        <p class="cuenta" aria-live="polite"></p>
+        <div class="links"><button type="button" class="x">Cerrar</button></div>
+      </div>
+      <div class="datos">
+        <h2 class="tit"></h2>
+        <p class="pie"></p>
+        <div class="links">
+          <button type="button" class="ant">Anterior</button
+          ><button type="button" class="sig">Siguiente</button
+          ><a class="fuera" target="_blank" rel="noopener">Abrir aparte</a>
+        </div>
+      </div>
+      <div class="caja" tabindex="-1" autofocus></div>
+      <div class="tira" role="group" aria-label="Miniaturas"></div>
+      <span class="mano" aria-hidden="true"></span>
+    </dialog>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/main.js?v=17"></script>
   </body>
 </html>
