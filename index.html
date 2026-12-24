@@ -11,47 +11,102 @@
     <meta property="og:title" content="Jaime Amaya, portfolio" />
     <meta property="og:description" content="Proyectos web, diseño gráfico, fotografía y vídeo." />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=17" />
+    <link rel="stylesheet" href="css/styles.css?v=20" />
   </head>
   <body>
+    <!-- Menú móvil -->
     <button
-      class="burger"
+      class="burger hidden max-md:fixed max-md:top-3.5 max-md:right-3.5 max-md:z-90 max-md:grid max-md:h-14 max-md:w-14 max-md:cursor-pointer max-md:place-content-center max-md:gap-2 max-md:rounded-full max-md:border-2 max-md:border-solid max-md:border-white max-md:bg-noche max-md:p-0 max-md:text-white max-md:[transition:background_0.45s_var(--out),color_0.45s_var(--out)]"
       id="burger"
       type="button"
       aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="menu"
     >
-      <i></i><i></i>
+      <i
+        class="max-md:block max-md:h-0.75 max-md:w-6 max-md:rounded-[2px] max-md:bg-[currentColor] max-md:[transition:transform_0.5s_var(--out)]"
+      ></i
+      ><i
+        class="max-md:block max-md:h-0.75 max-md:w-6 max-md:rounded-[2px] max-md:bg-[currentColor] max-md:[transition:transform_0.5s_var(--out)]"
+      ></i>
     </button>
-    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
-      <nav aria-label="Menú">
-        <a href="#inicio">Inicio</a><a href="#web">Web</a><a href="#tresd">3D</a><a href="#grafico">Gráfico</a
-        ><a href="#foto">Fotografía</a><a href="#video">Vídeo</a><a href="#sobre">Sobre mí</a
-        ><a href="#contacto">Contacto</a>
-      </nav>
-      <div class="social">
+    <div
+      class="menu hidden max-md:invisible max-md:fixed max-md:inset-0 max-md:z-80 max-md:flex max-md:h-dvh max-md:flex-col max-md:justify-between max-md:gap-3 max-md:overflow-y-auto max-md:bg-nombre max-md:px-gut max-md:pt-5.5 max-md:pb-6.5 max-md:text-white max-md:[clip-path:circle(0_at_calc(100%_-_42px)_42px)] max-md:[transition:clip-path_0.75s_var(--out),visibility_0s_0.75s]"
+      id="menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menú"
+      inert
+    >
+      <nav class="max-md:flex max-md:flex-col" aria-label="Menú">
         <a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#inicio"
+          >Inicio</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#sobre"
+          >Sobre mí</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#web"
+          >Web</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#tresd"
+          >3D</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#grafico"
+          >Gráfico</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#foto"
+          >Fotografía</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#video"
+          >Vídeo</a
+        ><a
+          class="max-md:[transform:translateY(40px)] max-md:font-titulo max-md:text-[min(19vw,9.4dvh)] max-md:leading-[1.08] max-md:font-extrabold max-md:tracking-[-0.01em] max-md:text-white max-md:font-stretch-72% max-md:no-underline max-md:opacity-0 max-md:[transition:transform_0.7s_var(--out),opacity_0.4s,font-stretch_0.5s_var(--out)] max-md:active:font-stretch-110%"
+          href="#contacto"
+          >Contacto</a
+        >
+      </nav>
+      <div class="social mt-8.5 flex gap-3.5 max-md:mt-0">
+        <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
           href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
           aria-label="LinkedIn de Jaime Amaya"
           title="LinkedIn"
           target="_blank"
           rel="noopener"
-          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 448 512"
+          >
             <path
               fill="currentColor"
               d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
             /></svg
         ></a>
         <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
           href="https://github.com/Jaimemamalla"
           aria-label="GitHub de Jaime Amaya"
           title="GitHub"
           target="_blank"
           rel="noopener"
-          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+          >
             <path
               fill="currentColor"
               d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
@@ -59,104 +114,318 @@
         ></a>
       </div>
     </div>
-    <header class="hero" id="inicio">
-      <div class="top">
-        <a href="#inicio">Inicio</a>
-        <nav aria-label="Principal">
-          <a href="#web">Web</a><a href="#tresd">3D</a><a href="#grafico">Gráfico</a
-          ><a href="#foto">Foto y vídeo</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
+    <!-- Portada -->
+    <header
+      class="hero relative isolate h-[max(620px,100svh)] max-h-275 overflow-hidden bg-white px-gut text-tinta [--bg:#fff] [--fg:var(--ink)] max-md:h-auto max-md:max-h-none max-md:pt-21 max-md:pb-7.5"
+      id="inicio"
+    >
+      <div class="top flex flex-wrap justify-between gap-x-7 py-4.5 font-semibold max-md:hidden">
+        <a class="py-2.5 no-underline" href="#inicio">Inicio</a>
+        <nav class="flex flex-wrap gap-x-6" aria-label="Principal">
+          <a class="py-2.5 no-underline" href="#sobre">Sobre mí</a
+          ><a class="py-2.5 no-underline" href="#web">Web</a
+          ><a class="py-2.5 no-underline" href="#tresd">3D</a
+          ><a class="py-2.5 no-underline" href="#grafico">Gráfico</a
+          ><a class="py-2.5 no-underline" href="#foto">Foto y vídeo</a
+          ><a class="py-2.5 no-underline" href="#contacto">Contacto</a>
         </nav>
       </div>
-      <img class="me-pic" src="img/retrato.webp" width="1600" height="2231" alt="Retrato de Jaime Amaya" />
-      <h1 id="name" aria-label="Jaime Amaya">
-        <b aria-hidden="true">Jaime</b> <b aria-hidden="true">Amaya</b>
+      <img
+        class="absolute right-[-5vw] bottom-0 -z-1 h-full w-auto max-w-none max-md:relative max-md:right-auto max-md:-mx-gut max-md:mt-2 max-md:mb-0 max-md:block max-md:h-[min(118vw,620px)] max-md:w-[calc(100%_+_2_*_var(--gut))] max-md:[transform:none] max-md:object-cover max-md:object-[50%_0] max-md:[-webkit-mask:none] max-md:[mask:none] md:right-[max(0px,2vw)] md:h-[95%] md:max-w-[56vw] md:object-cover md:object-[50%_0]"
+        src="img/retrato.webp"
+        width="1600"
+        height="2231"
+        alt="Retrato de Jaime Amaya"
+      />
+      <h1
+        class="absolute right-gut bottom-[clamp(14px,2.4vw,34px)] left-gut flex justify-between font-titulo text-[14vw] leading-[0.78] font-black tracking-[-0.02em] whitespace-nowrap text-nombre font-stretch-normal [contain:layout] max-md:relative max-md:right-0 max-md:left-0 max-md:mt-[-19vw] max-md:block"
+        id="name"
+        aria-label="Jaime Amaya"
+      >
+        <b class="flex [font-weight:inherit]" aria-hidden="true">Jaime</b>
+        <b class="flex [font-weight:inherit]" aria-hidden="true">Amaya</b>
       </h1>
-      <div class="say">
+      <div
+        class="mt-[clamp(8px,3vh,40px)] max-w-[min(24em,33vw)] text-[clamp(18px,1.55vw,23px)] leading-[1.4] max-md:mt-6.5 max-md:max-w-none"
+      >
         <p>
           Diseño webs y las programo. Vengo de la fotografía, estudio Diseño Multimedia y Gráfico en UDIT y
           trabajo como Brand Specialist en Tessera, en Madrid.
         </p>
-        <div class="links"><a href="#web">Ver proyectos web</a><a href="#contacto">Escríbeme</a></div>
+        <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
+          <a href="#web">Ver proyectos web</a><a href="#contacto">Escríbeme</a>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="band idx" id="web" aria-label="Índice de proyectos web">
+      <!-- Sobre mí -->
+      <section
+        class="me grid grid-cols-2 gap-x-[clamp(28px,6vw,100px)] gap-y-7 bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white max-lg:grid-cols-1"
+        id="sobre"
+      >
+        <div>
+          <h2>Sobre mí</h2>
+          <p class="mt-5 max-w-[34em]">
+            Mi primera formación fue en fotografía e iluminación. Después llegaron el diseño gráfico y el
+            código, y hoy junto las tres cosas en cada proyecto.
+          </p>
+          <p class="mt-5 max-w-[34em]">
+            Ahora me centro en UX/UI y desarrollo web. Estoy en 4º de carrera y preparo mi TFG, una app de
+            entrenamiento y nutrición.
+          </p>
+        </div>
+        <div>
+          <h3 class="mt-2 mb-3.5 text-[22px] tracking-[-0.01em]">Experiencia</h3>
+          <dl class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2">
+            <dt class="font-[680]">Tessera</dt>
+            <dd>Brand Specialist: marca, web y diseño</dd>
+            <dt class="font-[680]">UDIT Media-Lab</dt>
+            <dd>Prácticas en el estudio de fotografía, 2024 a 2026</dd>
+            <dt class="font-[680]">Cutfilms</dt>
+            <dd>Editor de vídeo, 2023</dd>
+            <dt class="font-[680]">TopChess</dt>
+            <dd>Editor de podcast, 2022</dd>
+          </dl>
+          <h3 class="mt-9 mb-3.5 text-[22px] tracking-[-0.01em]">Formación</h3>
+          <dl class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2">
+            <dt class="font-[680]">UDIT</dt>
+            <dd>Grado en Diseño Multimedia y Gráfico, en curso</dd>
+            <dt class="font-[680]">UFV</dt>
+            <dd>Técnico Superior en Iluminación, Captación y Tratamiento de Imagen</dd>
+          </dl>
+          <h3 class="mt-9 mb-3.5 text-[22px] tracking-[-0.01em]">Herramientas</h3>
+          <dl class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2">
+            <dt class="font-[680]">Diseño</dt>
+            <dd>Figma, Illustrator, Photoshop, Cinema 4D</dd>
+            <dt class="font-[680]">Web</dt>
+            <dd>HTML, CSS, JavaScript, React, Tailwind, GSAP, WordPress</dd>
+            <dt class="font-[680]">Vídeo</dt>
+            <dd>Premiere, After Effects</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Índice de webs -->
+      <section
+        class="idx relative bg-[var(--ibg,#fff)] px-gut py-[clamp(56px,8vw,120px)] text-[var(--ifg,var(--ink))] [transition:background-color_0.7s_var(--out),color_0.5s_var(--out)]"
+        id="web"
+        aria-label="Índice de proyectos web"
+      >
         <ul>
           <li>
-            <a href="#maximo" data-bg="#ffe0e0" data-fg="#8f0008" data-clip="maximo"
-              ><b>Máximo Parra</b><span><small>Tienda de bisutería</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#maximo"
+              data-bg="#ffe0e0"
+              data-fg="#8f0008"
+              data-clip="maximo"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >Máximo Parra</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Tienda de bisutería</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#lego" data-bg="#c4090f" data-fg="#fff" data-clip="lego"
-              ><b>LEGO</b><span><small>Scroll storytelling en 3D</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#lego"
+              data-bg="#c4090f"
+              data-fg="#fff"
+              data-clip="lego"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >LEGO</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Scroll storytelling en 3D</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#tessera" data-bg="#cfe0e0" data-fg="#14232e" data-clip="tessera"
-              ><b>Tessera</b><span><small>Web corporativa</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#tessera"
+              data-bg="#cfe0e0"
+              data-fg="#14232e"
+              data-clip="tessera"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >Tessera</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Web corporativa</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#thub" data-bg="#202031" data-fg="#fff" data-image="img/thub-embudo.webp"
-              ><b>T-HUB</b><span><small>CRM de Tessera</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#thub"
+              data-bg="#202031"
+              data-fg="#fff"
+              data-image="img/thub-embudo.webp"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >T-HUB</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >CRM de Tessera</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#lt" data-bg="#2359d8" data-fg="#fff" data-clip="lt"
-              ><b>LT Impulsa</b><span><small>Asesoría digital</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#lt"
+              data-bg="#2359d8"
+              data-fg="#fff"
+              data-clip="lt"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >LT Impulsa</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Asesoría digital</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#plana" data-bg="#ffd65c" data-fg="#12263a" data-clip="plana"
-              ><b>Plana</b><span><small>Selección a precio fijo</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#plana"
+              data-bg="#ffd65c"
+              data-fg="#12263a"
+              data-clip="plana"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >Plana</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Selección a precio fijo</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#nextrun" data-bg="#015c6f" data-fg="#fff" data-clip="nextrun"
-              ><b>NextRun</b><span><small>Webapp de running</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#nextrun"
+              data-bg="#015c6f"
+              data-fg="#fff"
+              data-clip="nextrun"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >NextRun</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Webapp de running</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#4a1a9e" data-fg="#fff" data-clip="trap"
-              ><b>Buenos Aires Trap</b><span><small>Festival de música</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#mas"
+              data-bg="#4a1a9e"
+              data-fg="#fff"
+              data-clip="trap"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >Buenos Aires Trap</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Festival de música</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#0a55b0" data-fg="#fff" data-clip="albacete"
-              ><b>Albacete Turismo</b><span><small>Web de una ciudad</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#mas"
+              data-bg="#0a55b0"
+              data-fg="#fff"
+              data-clip="albacete"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >Albacete Turismo</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Web de una ciudad</small
+                ></span
+              ></a
             >
           </li>
           <li>
-            <a href="#mas" data-bg="#000405" data-fg="#7dffab" data-clip="mars"
-              ><b>404s to Mars</b><span><small>Hackathon</small></span></a
+            <a
+              class="static flex items-baseline justify-between gap-5.5 py-0.5 no-underline max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3.5 max-xl:gap-y-0 max-xl:py-1.75 xl:block xl:w-fit xl:max-w-[50vw] xl:py-0"
+              href="#mas"
+              data-bg="#000405"
+              data-fg="#7dffab"
+              data-clip="mars"
+              ><b
+                class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
+                >404s to Mars</b
+              ><span
+                class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
+                ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
+                  >Hackathon</small
+                ></span
+              ></a
             >
           </li>
         </ul>
-        <div class="peek none" id="peek" aria-hidden="true"></div>
+        <div
+          class="peek none pointer-events-none absolute top-[50%] right-[calc(var(--gut)_+_200px)] z-0 mt-[min(-11vw,-1px)] aspect-8/5 w-[min(35vw,660px)] [transform:translate3d(0,var(--py,0px),0)] overflow-hidden rounded-[8px] bg-[#0000001f] [transition:transform_0.9s_var(--out),opacity_0.4s_ease] max-xl:hidden xl:right-gut xl:mt-[min(-13.4vw,-1px)] xl:w-[min(43vw,900px)]"
+          id="peek"
+          aria-hidden="true"
+        ></div>
       </section>
 
-      <div class="deck">
-        <span class="at" id="maximo"></span>
-        <section class="band mp case">
+      <div class="deck lg:motion-safe:bg-black">
+        <!-- Máximo Parra -->
+        <span class="at block" id="maximo"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-maximo px-gut py-[clamp(56px,8vw,120px)] text-maximo-ink [--bg:#ffe0e0] [--fg:#8f0008] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>Máximo Parra</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Web para una bisutería de Madrid abierta desde 1941. La portada funciona como un escaparate: el
               pendiente gira con el scroll mientras aparecen los materiales y los cierres.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Diseño en Figma y maquetación, en pareja con Martina</dd>
-              <dt>Páginas</dt>
+              <dt class="font-[680]">Páginas</dt>
               <dd>Inicio, productos con filtros y novedades, en modo claro y oscuro</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Tailwind, GSAP ScrollTrigger y 144 fotogramas en canvas</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, práctica de UDIT</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/" target="_blank" rel="noopener"
                 >Ver la web</a
               ><a
@@ -167,15 +436,18 @@
               >
             </div>
           </div>
-          <div class="shots">
+          <div class="relative">
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/"
               aria-label="Abrir la web de Máximo Parra"
               target="_blank"
               rel="noopener"
-              ><b>Máximo Parra</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >Máximo Parra</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-maximo.mp4"
                 poster="img/vista-maximo.webp"
@@ -192,25 +464,30 @@
           </div>
         </section>
 
-        <span class="at" id="lego"></span>
-        <section class="band lg case">
+        <!-- LEGO -->
+        <span class="at block" id="lego"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-lego px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#c4090f] [--fg:#fff] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>LEGO</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Web que cuenta la historia de la marca con el scroll. Una minifigura en 3D se monta pieza a
               pieza al bajar y después se abren los universos y la fábrica.
             </p>
-            <dl class="pair">
-              <dt>Equipo</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Equipo</dt>
               <dd>En grupo con Martina, Aitor y Alena</dd>
-              <dt>Páginas</dt>
+              <dt class="font-[680]">Páginas</dt>
               <dd>Inicio, universos y la fábrica</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Tailwind, GSAP ScrollTrigger, Lenis y modelos 3D con model-viewer</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, proyecto académico de UDIT, no oficial</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://aitoroa.github.io/MWHE_PROYECTO_FINAL/" target="_blank" rel="noopener"
                 >Ver la web</a
               ><a href="https://github.com/aitoroa/MWHE_PROYECTO_FINAL" target="_blank" rel="noopener"
@@ -218,15 +495,18 @@
               >
             </div>
           </div>
-          <div class="shots">
+          <div>
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://aitoroa.github.io/MWHE_PROYECTO_FINAL/"
               aria-label="Abrir la web de LEGO"
               target="_blank"
               rel="noopener"
-              ><b>LEGO</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >LEGO</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-lego.mp4"
                 poster="img/vista-lego.webp"
@@ -242,37 +522,45 @@
             ></a>
           </div>
         </section>
-        <span class="at" id="tessera"></span>
-        <section class="band ts case">
+        <!-- Tessera -->
+        <span class="at block" id="tessera"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-tessera px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#cfe0e0] [--fg:#14232e] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>Tessera</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Web corporativa de Tessera, consultora de finanzas y capital humano para pymes y startups. El
               vídeo de la ciudad acompaña la portada y sigue detrás de la presentación del equipo.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Diseño y desarrollo de la web, la página de empleo y la newsletter</dd>
-              <dt>Incluye</dt>
+              <dt class="font-[680]">Incluye</dt>
               <dd>Versión en español e inglés, servicios, casos y formulario de contacto</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>HTML, CSS y JavaScript</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, proyecto profesional</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://tesseraservices.com/" target="_blank" rel="noopener">Ver la web</a>
             </div>
           </div>
-          <div class="shots">
+          <div>
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://tesseraservices.com/"
               aria-label="Abrir la web de Tessera"
               target="_blank"
               rel="noopener"
-              ><b>Tessera</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >Tessera</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-tessera.mp4"
                 poster="img/vista-tessera.webp"
@@ -289,9 +577,14 @@
           </div>
         </section>
 
-        <span class="at" id="thub"></span>
-        <section class="band th">
-          <div class="txt">
+        <!-- T-HUB -->
+        <span class="at block" id="thub"></span>
+        <section
+          class="th sticky top-[var(--stick,0px)] bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
+          <div
+            class="txt mb-[clamp(32px,4vw,60px)] grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] max-lg:grid-cols-1"
+          >
             <div>
               <h2>T-HUB</h2>
               <p style="margin-top: 18px; max-width: 34em">
@@ -299,25 +592,29 @@
                 cliente y la factura: ventas, vacantes, candidatos y agenda del equipo.
               </p>
             </div>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] content-end gap-x-5 gap-y-2 max-lg:mt-6"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Interfaz, identidad visual y desarrollo, en equipo</dd>
-              <dt>Incluye</dt>
+              <dt class="font-[680]">Incluye</dt>
               <dd>Embudo de ventas con arrastre, tablero de vacantes, facturación y permisos según el rol</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>HTML, CSS y JavaScript, con Supabase</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, proyecto profesional</dd>
             </dl>
           </div>
-          <div class="two">
+          <div class="two grid grid-cols-[1fr_1fr] gap-4 max-[701px]:grid-cols-1">
             <img
+              class="w-full rounded-[6px]"
               src="img/thub-dash.webp"
               width="1400"
               height="875"
               decoding="async"
               alt="Dashboard de T-HUB con indicadores de vacantes y facturación de ejemplo"
             /><img
+              class="w-full rounded-[6px]"
               src="img/thub-embudo.webp"
               width="1400"
               height="875"
@@ -325,40 +622,50 @@
               alt="Embudo de ventas de T-HUB en columnas, con empresas de ejemplo"
             />
           </div>
-          <small>Herramienta privada. Las empresas, personas y cifras de las capturas son inventadas.</small>
+          <small class="mt-3.5 block text-[15px]"
+            >Herramienta privada. Las empresas, personas y cifras de las capturas son inventadas.</small
+          >
         </section>
 
-        <span class="at" id="lt"></span>
-        <section class="band lt case">
+        <!-- LT Impulsa -->
+        <span class="at block" id="lt"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-impulsa px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#2359d8] [--fg:#fff] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>LT Impulsa</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Rediseño de la web de una asesoría digital. Los precios están a la vista y cada visitante marca
               lo que necesita para ver su presupuesto al momento.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Auditoría, sistema de marca, diseño en Figma y web</dd>
-              <dt>Páginas</dt>
+              <dt class="font-[680]">Páginas</dt>
               <dd>Inicio, empresas, autónomos, servicios y contacto</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Figma y WordPress con Bricks</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, proyecto profesional en Tessera</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://ltimpulsa.com" target="_blank" rel="noopener">Ver la web</a>
             </div>
           </div>
-          <div class="shots">
+          <div class="grid gap-4">
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://ltimpulsa.com/"
               aria-label="Abrir la web de LT Impulsa"
               target="_blank"
               rel="noopener"
-              ><b>LT Impulsa</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >LT Impulsa</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-lt.mp4"
                 poster="img/vista-lt.webp"
@@ -375,17 +682,23 @@
           </div>
         </section>
 
-        <span class="at" id="plana"></span>
-        <section class="band pl case">
-          <div class="shots">
+        <!-- Plana -->
+        <span class="at block" id="plana"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,8fr)_minmax(0,5fr)] items-center gap-[clamp(28px,5vw,80px)] bg-plana px-gut py-[clamp(56px,8vw,120px)] text-plana-ink [--bg:#ffd65c] [--fg:#12263a] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
+          <div class="-order-1 grid gap-4 max-lg:order-0">
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://beplana.com/"
               aria-label="Abrir la web de Plana"
               target="_blank"
               rel="noopener"
-              ><b>Plana</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >Plana</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-plana.mp4"
                 poster="img/vista-plana.webp"
@@ -402,36 +715,41 @@
           </div>
           <div class="txt">
             <h2>Plana</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Web de un servicio de selección de personal a precio fijo. El precio es el mensaje, así que se
               ve desde la primera pantalla y una calculadora compara el coste con el de una agencia.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Desarrollo de la web para empresas y de la Comunidad para candidatos</dd>
-              <dt>Incluye</dt>
+              <dt class="font-[680]">Incluye</dt>
               <dd>Calculadora de ahorro, español e inglés, y acceso a un área de clientes</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>HTML, CSS, JavaScript y anime.js, con Supabase</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, proyecto profesional</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://beplana.com" target="_blank" rel="noopener">Ver la web</a>
             </div>
           </div>
         </section>
 
-        <span class="at" id="nextrun"></span>
-        <section class="band nr">
-          <div class="txt">
+        <!-- NextRun -->
+        <span class="at block" id="nextrun"></span>
+        <section
+          class="nr sticky top-[var(--stick,0px)] block bg-nextrun px-gut pt-[clamp(56px,8vw,120px)] pb-0 text-white [--bg:#015c6f] [--fg:#fff] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
+          <div class="txt grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] max-lg:grid-cols-1">
             <div>
               <h2>NextRun</h2>
               <p style="margin-top: 18px; max-width: 34em">
                 Webapp para corredores. Reúne carreras, perfiles de otros corredores y tus propias marcas en
                 un panel con ritmo, pasos y descanso.
               </p>
-              <div class="links">
+              <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
                 <a href="proyectos/nextrun/index.html" target="_blank" rel="noopener">Ver la web</a
                 ><a
                   href="https://github.com/Jaimemamalla/DWA_PROYECTO_FINAL_WEBAPP_API"
@@ -441,25 +759,30 @@
                 >
               </div>
             </div>
-            <dl class="pair">
-              <dt>Equipo</dt>
+            <dl
+              class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] content-end gap-x-5 gap-y-2 max-lg:mt-6"
+            >
+              <dt class="font-[680]">Equipo</dt>
               <dd>Proyecto final con Alejandro, Micaela y Aitor</dd>
-              <dt>Páginas</dt>
+              <dt class="font-[680]">Páginas</dt>
               <dd>Inicio, eventos, corredores, marcas y perfil</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>JavaScript, jQuery, Chart.js y datos de APIs externas</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, Diseño Web Avanzado en UDIT</dd>
             </dl>
           </div>
           <a
-            class="live"
+            class="live relative isolate mx-auto mt-[clamp(24px,4vw,48px)] block aspect-8/5 w-[min(100%,99svh)] overflow-hidden rounded-[8px_8px_0_0] bg-[#0000002b] no-underline"
             href="proyectos/nextrun/index.html"
             aria-label="Abrir la web de NextRun"
             target="_blank"
             rel="noopener"
-            ><b>NextRun</b
+            ><b
+              class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+              >NextRun</b
             ><video
+              class="absolute inset-0 h-full w-full object-cover"
               data-play
               src="video/web-nextrun.mp4"
               poster="img/vista-nextrun.webp"
@@ -475,17 +798,26 @@
           ></a>
         </section>
 
-        <span class="at" id="mas"></span>
-        <section class="four" aria-label="Más proyectos web">
-          <article class="bat">
+        <!-- Buenos Aires Trap, Albacete y 404s to Mars -->
+        <span class="at block" id="mas"></span>
+        <section
+          class="four sticky top-[var(--stick,0px)] grid grid-cols-[1fr_1fr] max-md:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          aria-label="Más proyectos web"
+        >
+          <article
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-trap px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#4a1a9e] [--fg:#fff]"
+          >
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="proyectos/buenos-aires-trap/index.html"
               aria-label="Abrir la web de Buenos Aires Trap"
               target="_blank"
               rel="noopener"
-              ><b>Buenos Aires Trap</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >Buenos Aires Trap</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-trap.mp4"
                 poster="img/vista-trap.webp"
@@ -501,11 +833,11 @@
             ></a>
             <div>
               <h3>Buenos Aires Trap</h3>
-              <p>
+              <p class="mt-3 max-w-[33em]">
                 Web de un festival ficticio de dos días, con vídeo en portada, cartel, programa y un proceso
                 de compra de entradas que suma el pedido. Práctica, 2025.
               </p>
-              <div class="links">
+              <div class="links mt-3 flex flex-wrap gap-3 font-[650]">
                 <a href="proyectos/buenos-aires-trap/index.html" target="_blank" rel="noopener">Ver la web</a
                 ><a
                   href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_01_WEB_FESTIVAL_JAIME_AMAYA"
@@ -516,15 +848,20 @@
               </div>
             </div>
           </article>
-          <article class="alb">
+          <article
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-albacete px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#0a55b0] [--fg:#fff]"
+          >
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="proyectos/albacete/index.html"
               aria-label="Abrir la web de Albacete Turismo"
               target="_blank"
               rel="noopener"
-              ><b>Albacete Turismo</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >Albacete Turismo</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-albacete.mp4"
                 poster="img/vista-albacete.webp"
@@ -540,11 +877,11 @@
             ></a>
             <div>
               <h3>Albacete Turismo</h3>
-              <p>
+              <p class="mt-3 max-w-[33em]">
                 Cuatro páginas para descubrir la ciudad y la provincia, con cuenta atrás para la Feria, mapa y
                 formulario de contacto. Práctica, 2025.
               </p>
-              <div class="links">
+              <div class="links mt-3 flex flex-wrap gap-3 font-[650]">
                 <a href="proyectos/albacete/index.html" target="_blank" rel="noopener">Ver la web</a
                 ><a
                   href="https://github.com/Jaimemamalla/DWA_2025-26_PRACTICA_02_WEB_CIUDAD_JAIME_AMAYA-"
@@ -555,15 +892,20 @@
               </div>
             </div>
           </article>
-          <article class="mars">
+          <article
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-mars px-gut py-[clamp(32px,4.4vw,68px)] text-mars-ink [--bg:#000405] [--fg:#7dffab] lg:col-span-full lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-[clamp(28px,4.4vw,72px)]"
+          >
             <a
-              class="live"
+              class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="proyectos/404s-to-mars/index.html"
               aria-label="Abrir la web de 404s to Mars"
               target="_blank"
               rel="noopener"
-              ><b>404s to Mars</b
+              ><b
+                class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
+                >404s to Mars</b
               ><video
+                class="absolute inset-0 h-full w-full object-cover"
                 data-play
                 src="video/web-mars.mp4"
                 poster="img/vista-mars.webp"
@@ -578,12 +920,12 @@
               ></video
             ></a>
             <div>
-              <h3>404s to Mars</h3>
-              <p>
+              <h3 class="lg:text-[clamp(34px,3.6vw,60px)]">404s to Mars</h3>
+              <p class="mt-3 max-w-[33em]">
                 Una página de error contada como una transmisión perdida camino de Marte. Hackathon de la
                 Semana de la Ciencia con Alejandro, Martina y Alena, 2025.
               </p>
-              <div class="links">
+              <div class="links mt-3 flex flex-wrap gap-3 font-[650]">
                 <a href="proyectos/404s-to-mars/index.html" target="_blank" rel="noopener">Ver la web</a
                 ><a
                   href="https://github.com/Jaimemamalla/404s-to-mars-ALEJANDRO-MARTINA-ALENA-JAIME"
@@ -596,29 +938,35 @@
           </article>
         </section>
 
-        <span class="at" id="tresd"></span>
-        <section class="band mo case">
+        <!-- 3D: Tessera Motion -->
+        <span class="at block" id="tresd"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] overflow-hidden bg-motion px-gut py-[clamp(56px,8vw,120px)] text-motion-ink [--bg:#eafbff] [--fg:#1b2857] max-lg:grid-cols-1 lg:min-h-[100svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>Tessera Motion</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Pieza de identidad en 3D para Tessera. Las gráficas se rompen, sus trozos levantan la T y la T
               estalla para dejar el logotipo.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Modelado, animación, cámaras y montaje</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Cinema 4D</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, práctica de UDIT</dd>
             </dl>
-            <div class="links">
+            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <button id="sound" type="button">Activar sonido</button
               ><button id="full" type="button">Pantalla completa</button>
             </div>
           </div>
-          <div class="film">
+          <div class="film lg:-mr-gut">
             <video
+              class="block aspect-16/9 h-auto w-full object-cover"
               id="film"
               src="video/tessera-motion.mp4"
               poster="img/tessera-motion.webp"
@@ -632,33 +980,44 @@
             ></video>
           </div>
         </section>
-        <span class="at" id="yorokobu"></span>
-        <section class="band yo case">
+        <!-- 3D: Yorokobu -->
+        <span class="at block" id="yorokobu"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-yorokobu px-gut py-[clamp(56px,8vw,120px)] text-yorokobu-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>Yorokobu</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Portada y contraportada para la revista. Yorokobu significa estar feliz, así que la palabra se
               escribe con dulces: un bastón de caramelo, dónuts, regaliz, chocolate y un gusano de gominola.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Concepto, modelado, materiales e iluminación</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Cinema 4D</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, práctica de UDIT, pieza no oficial</dd>
             </dl>
-            <p class="hint">Pasa el ratón o el dedo por la portada para ver el modelo sin color.</p>
+            <p class="mt-4.5 max-w-[34em] font-[650]">
+              Pasa el ratón o el dedo por la portada para ver el modelo sin color.
+            </p>
           </div>
-          <div class="duo">
-            <div class="wipe">
+          <div class="flex items-end justify-end gap-[clamp(12px,1.6vw,26px)]">
+            <div
+              class="wipe relative flex-[0_1_57%] cursor-ew-resize touch-pan-y overflow-hidden [--cut:55%] [transition:--cut_0.55s_cubic-bezier(0.2,0.8,0.2,1)] lg:[flex-basis:min(57%,50vh)]"
+            >
               <img
+                class="block h-auto w-full"
                 src="img/yorokobu-portada.webp"
                 width="510"
                 height="748"
                 decoding="async"
                 alt="Portada de Yorokobu escrita con dulces en 3D"
               /><img
+                class="absolute inset-0 block h-auto w-full [clip-path:inset(0_0_0_var(--cut))]"
                 src="img/yorokobu-modelo.webp"
                 width="510"
                 height="748"
@@ -667,6 +1026,7 @@
               />
             </div>
             <img
+              class="block h-auto w-full min-w-0 flex-[0_1_43%]"
               src="img/yorokobu-contraportada.webp"
               width="1100"
               height="1100"
@@ -675,40 +1035,52 @@
             />
           </div>
         </section>
-        <span class="at" id="after"></span>
-        <section class="band af case">
+        <!-- 3D: After -->
+        <span class="at block" id="after"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-after px-gut py-[clamp(56px,8vw,120px)] text-after-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>After</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Gafas de sol y campaña para una marca inventada, entre la moda urbana y la música electrónica.
               Montura gruesa de líneas rectas y patillas anchas que llevan el nombre.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Marca, modelado, iluminación y cartel</dd>
-              <dt>Hecho con</dt>
+              <dt class="font-[680]">Hecho con</dt>
               <dd>Cinema 4D, y ChatGPT para poner las gafas al modelo</dd>
-              <dt>Año</dt>
+              <dt class="font-[680]">Año</dt>
               <dd>2026, práctica de UDIT</dd>
             </dl>
-            <p class="hint">Pasa el ratón o el dedo por las gafas para ver el modelo sin color.</p>
+            <p class="mt-4.5 max-w-[34em] font-[650]">
+              Pasa el ratón o el dedo por las gafas para ver el modelo sin color.
+            </p>
           </div>
-          <div class="duo">
+          <div class="flex items-end justify-end gap-[clamp(12px,1.6vw,26px)]">
             <img
+              class="block aspect-27/32 h-auto w-full min-w-0 flex-[1_1_0] object-cover"
               src="img/after-cartel.webp"
               width="1080"
               height="1280"
               decoding="async"
               alt="Cartel de After, un chico con gafas blancas de cristales verdes entre luces de neón"
             />
-            <div class="wipe">
+            <div
+              class="wipe relative min-w-0 flex-[1_1_0] cursor-ew-resize touch-pan-y overflow-hidden [--cut:55%] [transition:--cut_0.55s_cubic-bezier(0.2,0.8,0.2,1)]"
+            >
               <img
+                class="block aspect-27/32 h-auto w-full object-cover object-[50%_47%]"
                 src="img/after-render.webp"
                 width="1080"
                 height="1920"
                 decoding="async"
                 alt="Render de las gafas After"
               /><img
+                class="absolute inset-0 block aspect-27/32 h-full w-full object-cover object-[50%_47%] [clip-path:inset(0_0_0_var(--cut))]"
                 src="img/after-modelo.webp"
                 width="1080"
                 height="1920"
@@ -718,26 +1090,39 @@
             </div>
           </div>
         </section>
-        <span class="at" id="jordan"></span>
-        <section class="band jo case">
+        <!-- 3D: Air Jordan -->
+        <span class="at block" id="jordan"></span>
+        <section
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-jordan px-gut py-[clamp(56px,8vw,120px)] text-jordan-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+        >
           <div class="txt">
             <h2>Air Jordan 1 Low</h2>
-            <p>
+            <p class="mt-4.5 max-w-[34em]">
               Campaña para redes con la zapatilla en 3D. Cada pieza cambia la luz y el encuadre: un foco de
               escenario, una oferta sobre rojo y un montón de pares en la sombra.
             </p>
-            <dl class="pair">
-              <dt>Qué hice</dt>
+            <dl
+              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
+            >
+              <dt class="font-[680]">Qué hice</dt>
               <dd>Renders, composición y diseño de las piezas</dd>
-              <dt>Formato</dt>
+              <dt class="font-[680]">Formato</dt>
               <dd>Vertical, para historias</dd>
-              <dt>Marca</dt>
+              <dt class="font-[680]">Marca</dt>
               <dd>Pieza no oficial, sin relación con Nike</dd>
             </dl>
           </div>
-          <div class="fan" id="fan">
-            <button type="button" class="sel" aria-label="Ver la pieza 1">
+          <div
+            class="fan flex h-[var(--h)] justify-end gap-2.5 [--h:min(74vh,660px)] max-lg:gap-1.5 max-lg:[--h:112vw]"
+            id="fan"
+          >
+            <button
+              class="sel min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+              type="button"
+              aria-label="Ver la pieza 1"
+            >
               <img
+                class="block h-full w-full object-cover"
                 src="img/jordan-1.webp"
                 width="800"
                 height="1422"
@@ -745,8 +1130,13 @@
                 alt="Zapatilla bajo un foco de escenario"
               />
             </button>
-            <button type="button" aria-label="Ver la pieza 2">
+            <button
+              class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+              type="button"
+              aria-label="Ver la pieza 2"
+            >
               <img
+                class="block h-full w-full object-cover"
                 src="img/jordan-2.webp"
                 width="800"
                 height="1500"
@@ -754,8 +1144,13 @@
                 alt="Zapatilla sobre fondo rojo con las letras de Nike"
               />
             </button>
-            <button type="button" aria-label="Ver la pieza 3">
+            <button
+              class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+              type="button"
+              aria-label="Ver la pieza 3"
+            >
               <img
+                class="block h-full w-full object-cover"
                 src="img/jordan-3.webp"
                 width="800"
                 height="1500"
@@ -767,101 +1162,188 @@
         </section>
       </div>
 
-      <section class="band gr" id="grafico">
+      <!-- Diseño gráfico -->
+      <section class="gr py-[clamp(56px,8vw,120px)] pr-0 pl-gut" id="grafico">
         <div class="hold">
-          <div class="head">
+          <div class="mb-[clamp(24px,3.5vw,48px)] flex flex-wrap items-end justify-between gap-4 pr-gut">
             <h2>Diseño gráfico</h2>
-            <div class="nav">
+            <div class="nav flex gap-2.5">
               <button id="prev" type="button">Anterior</button
               ><button id="next" type="button">Siguiente</button>
             </div>
           </div>
-          <div class="strip" id="strip" tabindex="0" aria-label="Piezas de diseño gráfico">
-            <figure>
+          <div
+            class="strip flex [scroll-snap-type:x_mandatory] [scrollbar-color:var(--red)_transparent] gap-[clamp(14px,2vw,28px)] overflow-x-auto pb-4.5"
+            id="strip"
+            tabindex="0"
+            aria-label="Piezas de diseño gráfico"
+          >
+            <figure class="flex-none snap-start">
               <img
-                src="img/cartel-animacion.webp"
-                width="693"
-                height="967"
-                decoding="async"
-                alt="Cartel ilustrado Donde la imaginación cobra vida"
-              />
-              <figcaption>Cartel, festival de cine de animación</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="img/calendario.webp"
-                width="1200"
-                height="798"
-                decoding="async"
-                alt="Calendario de mesa inspirado en Takashi Murakami"
-              />
-              <figcaption>Calendario de mesa sobre Takashi Murakami</figcaption>
-            </figure>
-            <figure>
-              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
                 src="img/cartel-santjordi.webp"
                 width="600"
                 height="849"
                 decoding="async"
                 alt="Cartel de Sant Jordi con una rosa que crece de letras"
               />
-              <figcaption>Cartel, Sant Jordi 2026</figcaption>
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Cartel, Sant Jordi 2026</figcaption>
             </figure>
-            <figure>
+            <figure class="flex-none snap-start">
               <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/albor.webp"
+                width="798"
+                height="798"
+                decoding="async"
+                alt="Caja y frasco del perfume Albor"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Packaging, perfume Albor</figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/cartel-incendios.webp"
+                width="774"
+                height="1081"
+                decoding="async"
+                alt="Cartel El peor verano de los últimos 30 años, con un bosque en llamas"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">
+                Cartel sobre los incendios forestales
+              </figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/calendario-portada.webp"
+                width="1198"
+                height="798"
+                decoding="async"
+                alt="Calendario de mesa inspirado en Takashi Murakami"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">
+                Calendario de mesa sobre Takashi Murakami
+              </figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/calendario-may.webp"
+                width="640"
+                height="760"
+                decoding="async"
+                alt="Hoja de mayo del calendario"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Calendario, mayo</figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/calendario-oct.webp"
+                width="640"
+                height="760"
+                decoding="async"
+                alt="Hoja de octubre del calendario"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Calendario, octubre</figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/calendario-dic.webp"
+                width="640"
+                height="760"
+                decoding="async"
+                alt="Hoja de diciembre del calendario"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Calendario, diciembre</figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
                 src="img/kas.webp"
                 width="556"
                 height="992"
                 decoding="async"
                 alt="Lata de KAS en 3D rodeada de naranjas y hielo"
               />
-              <figcaption>Lata de KAS en 3D, pieza no oficial</figcaption>
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">
+                Lata de KAS en 3D, pieza no oficial
+              </figcaption>
             </figure>
-            <figure>
+            <figure class="flex-none snap-start">
               <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
+                src="img/cartel-adestiempo.webp"
+                width="718"
+                height="1280"
+                decoding="async"
+                alt="Cartel del cortometraje A destiempo, una mano con una baqueta"
+              />
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">
+                Cartel, cortometraje A destiempo
+              </figcaption>
+            </figure>
+            <figure class="flex-none snap-start">
+              <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
                 src="img/persigue.webp"
                 width="701"
                 height="992"
                 decoding="async"
                 alt="Ilustración de un bombo y un platillo con cara"
               />
-              <figcaption>Ilustración, Persigue tu pasión</figcaption>
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">Ilustración, Persigue tu pasión</figcaption>
             </figure>
-            <figure>
+            <figure class="flex-none snap-start">
               <img
+                class="h-[clamp(300px,42vw,540px)] w-auto max-w-none"
                 src="img/vasos.webp"
                 width="1200"
                 height="952"
                 decoding="async"
                 alt="Tres vasos navideños de Starbucks"
               />
-              <figcaption>Vasos de Navidad para Starbucks, pieza no oficial</figcaption>
+              <figcaption class="mt-3 w-0 min-w-full text-[15px]">
+                Vasos de Navidad para Starbucks, pieza no oficial
+              </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section class="band ph" id="foto">
-        <figure class="open">
+      <!-- Fotografía -->
+      <section
+        class="bg-noche px-gut pb-[clamp(56px,8vw,120px)] text-white [--bg:#0d0807] [--fg:#fff]"
+        id="foto"
+      >
+        <figure class="open relative -mx-gut overflow-hidden">
           <img
+            class="h-[min(100vh,72vw)] w-full object-cover will-change-transform [transition:scale_1.4s_var(--out)]"
             src="img/foto-arco.webp"
             width="1200"
             height="973"
             decoding="async"
             alt="Fotomontaje del Arco de la Victoria entre coches abandonados, visto a través de una valla"
           />
-          <h2>Fotografía</h2>
+          <h2 class="absolute bottom-[clamp(18px,3vw,44px)] left-gut z-1 text-[clamp(44px,9vw,140px)]">
+            Fotografía
+          </h2>
           <button
+            class="absolute inset-0 z-2 cursor-pointer border-0 bg-transparent p-0"
             type="button"
-            class="tap"
             data-photo
             data-tone="#33261a"
             data-ink="#ffd08a"
             aria-label="Ampliar la foto"
           ></button>
         </figure>
-        <div class="fotos">
+        <div
+          class="fotos mt-[clamp(8px,1.2vw,18px)] columns-3 gap-x-[clamp(8px,1.2vw,18px)] max-md:columns-2"
+        >
           <button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#cbc8d4"
             data-ink="#1c1712"
             type="button"
@@ -869,6 +1351,7 @@
             aria-label="Ampliar: Retrato con camisa blanca"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-camisa.webp"
               width="800"
               height="1199"
@@ -877,6 +1360,7 @@
               alt="Retrato con camisa blanca"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#0b0b0c"
             data-ink="#ffffff"
             type="button"
@@ -884,6 +1368,7 @@
             aria-label="Ampliar: Dos perfiles a contraluz"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-perfiles.webp"
               width="719"
               height="1280"
@@ -892,6 +1377,7 @@
               alt="Dos perfiles a contraluz"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#1c0f07"
             data-ink="#ffb867"
             type="button"
@@ -899,6 +1385,7 @@
             aria-label="Ampliar: Dos chicas frente a frente en una mesa, de noche"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-mesa.webp"
               width="1200"
               height="798"
@@ -907,6 +1394,7 @@
               alt="Dos chicas frente a frente en una mesa, de noche"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#256576"
             data-ink="#ffffff"
             type="button"
@@ -914,6 +1402,7 @@
             aria-label="Ampliar: Tejados de Madrid al atardecer"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-tejados.webp"
               width="800"
               height="1199"
@@ -922,6 +1411,7 @@
               alt="Tejados de Madrid al atardecer"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#e07bf2"
             data-ink="#1b0424"
             type="button"
@@ -929,6 +1419,7 @@
             aria-label="Ampliar: Retrato con fondo magenta y luz verde"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-rosa.webp"
               width="659"
               height="992"
@@ -937,6 +1428,7 @@
               alt="Retrato con fondo magenta y luz verde"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#cdbab7"
             data-ink="#4a0b12"
             type="button"
@@ -944,6 +1436,7 @@
             aria-label="Ampliar: Retrato con corsé negro y pistola de atrezo"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-corse.webp"
               width="800"
               height="957"
@@ -952,6 +1445,7 @@
               alt="Retrato con corsé negro y pistola de atrezo"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#ececec"
             data-ink="#0c0c0c"
             type="button"
@@ -959,6 +1453,7 @@
             aria-label="Ampliar: Joven encendiendo un cigarro a contraluz"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-humo.webp"
               width="800"
               height="1199"
@@ -967,6 +1462,7 @@
               alt="Joven encendiendo un cigarro a contraluz"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#51667a"
             data-ink="#ffffff"
             type="button"
@@ -974,6 +1470,7 @@
             aria-label="Ampliar: Vista de Madrid con las torres al fondo"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-madrid.webp"
               width="800"
               height="1199"
@@ -982,6 +1479,7 @@
               alt="Vista de Madrid con las torres al fondo"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#2a0620"
             data-ink="#ff7fdc"
             type="button"
@@ -989,6 +1487,7 @@
             aria-label="Ampliar: Retrato con luz magenta sobre fondo negro"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-magenta.webp"
               width="800"
               height="1199"
@@ -997,6 +1496,7 @@
               alt="Retrato con luz magenta sobre fondo negro"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#2a1509"
             data-ink="#ffae3d"
             type="button"
@@ -1004,6 +1504,7 @@
             aria-label="Ampliar: Bodegón de fruta con luz lateral"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-fruta.webp"
               width="659"
               height="992"
@@ -1012,6 +1513,7 @@
               alt="Bodegón de fruta con luz lateral"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#17649e"
             data-ink="#ffffff"
             type="button"
@@ -1019,6 +1521,7 @@
             aria-label="Ampliar: El Palacio Real reflejado en un charco"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-palacio.webp"
               width="800"
               height="1199"
@@ -1027,6 +1530,7 @@
               alt="El Palacio Real reflejado en un charco"
             /></button
           ><button
+            class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#1a0a0b"
             data-ink="#ff9382"
             type="button"
@@ -1034,6 +1538,7 @@
             aria-label="Ampliar: Retrato con luz roja sobre fondo negro"
           >
             <img
+              class="block h-auto w-full [transition:transform_1.1s_var(--out)]"
               src="img/foto-rojo.webp"
               width="659"
               height="992"
@@ -1043,10 +1548,14 @@
             />
           </button>
         </div>
-        <div class="vids" id="video">
+        <!-- Vídeo -->
+        <div class="pt-[clamp(56px,8vw,120px)]" id="video">
           <h2>Vídeo</h2>
-          <div class="cine">
+          <div
+            class="cine mt-[clamp(20px,3vw,44px)] grid grid-cols-3 gap-[clamp(10px,1.4vw,22px)] max-md:grid-cols-1 max-md:gap-6.5"
+          >
             <button
+              class="relative cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
               data-title="Al Niño Dios"
               data-tone="#7d0d18"
               data-ink="#ffd9a0"
@@ -1055,16 +1564,21 @@
               aria-label="Reproducir: Al Niño Dios, Carlos Baute"
             >
               <img
+                class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/video-baute.webp"
                 width="1280"
                 height="670"
                 loading="lazy"
                 decoding="async"
                 alt=""
-              /><span
-                ><b>Al Niño Dios, Carlos Baute</b><small>Videoclip, técnico de iluminación</small></span
+              /><span class="relative block bg-noche pt-3.5"
+                ><b class="block text-[17px] leading-[1.4]">Al Niño Dios, Carlos Baute</b
+                ><small class="block text-[17px] leading-[1.4] opacity-80"
+                  >Videoclip, técnico de iluminación</small
+                ></span
               ></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
               data-title="Tal vez merezca La Pena"
               data-tone="#140d10"
               data-ink="#ff7468"
@@ -1073,16 +1587,21 @@
               aria-label="Reproducir: Tal vez merezca La Pena"
             >
               <img
+                class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/video-pena.webp"
                 width="1280"
                 height="720"
                 loading="lazy"
                 decoding="async"
                 alt=""
-              /><span
-                ><b>Tal vez merezca La Pena</b><small>Corto personal basado en una historia real</small></span
+              /><span class="relative block bg-noche pt-3.5"
+                ><b class="block text-[17px] leading-[1.4]">Tal vez merezca La Pena</b
+                ><small class="block text-[17px] leading-[1.4] opacity-80"
+                  >Corto personal basado en una historia real</small
+                ></span
               ></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
               data-title="Opel Zafira"
               data-tone="#1c2733"
               data-ink="#ffffff"
@@ -1091,18 +1610,27 @@
               aria-label="Reproducir: Opel Zafira"
             >
               <img
+                class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/video-coche.webp"
                 width="1280"
                 height="720"
                 loading="lazy"
                 decoding="async"
                 alt=""
-              /><span><b>Opel Zafira</b><small>Grabación y edición</small></span>
+              /><span class="relative block bg-noche pt-3.5"
+                ><b class="block text-[17px] leading-[1.4]">Opel Zafira</b
+                ><small class="block text-[17px] leading-[1.4] opacity-80">Grabación y edición</small></span
+              >
             </button>
           </div>
-          <h3>Reels</h3>
-          <div class="reels" tabindex="0" aria-label="Reels, desliza para ver más">
+          <h3 class="mt-[clamp(32px,4vw,64px)] mb-4">Reels</h3>
+          <div
+            class="reels grid grid-cols-7 gap-[clamp(8px,1vw,16px)] max-md:-mr-gut max-md:flex max-md:[scroll-snap-type:x_mandatory] max-md:[scrollbar-width:none] max-md:overflow-x-auto max-md:pr-gut"
+            tabindex="0"
+            aria-label="Reels, desliza para ver más"
+          >
             <button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Campo"
               data-tone="#2a611c"
               data-ink="#ffffff"
@@ -1111,6 +1639,7 @@
               aria-label="Reproducir: Reel, campo y alimentación"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-1.webp"
                 width="360"
                 height="640"
@@ -1119,6 +1648,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Riego"
               data-tone="#0e5a4c"
               data-ink="#ffffff"
@@ -1127,6 +1657,7 @@
               aria-label="Reproducir: Reel, sistemas de riego"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-2.webp"
                 width="360"
                 height="640"
@@ -1135,6 +1666,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Naturaleza"
               data-tone="#3d4a1e"
               data-ink="#ffffff"
@@ -1143,6 +1675,7 @@
               aria-label="Reproducir: Reel, naturaleza y consumo"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-3.webp"
                 width="360"
                 height="640"
@@ -1151,6 +1684,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Lámparas"
               data-tone="#15080a"
               data-ink="#ffb13d"
@@ -1159,6 +1693,7 @@
               aria-label="Reproducir: Reel, lámparas de colores"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-4.webp"
                 width="360"
                 height="640"
@@ -1167,6 +1702,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Wok"
               data-tone="#2b1405"
               data-ink="#ffc04d"
@@ -1175,6 +1711,7 @@
               aria-label="Reproducir: Reel, cocina al wok"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-5.webp"
                 width="360"
                 height="640"
@@ -1183,6 +1720,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Agua"
               data-tone="#16241c"
               data-ink="#cfe9dc"
@@ -1191,6 +1729,7 @@
               aria-label="Reproducir: Reel, gestión del agua"
             >
               <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
                 src="img/reel-6.webp"
                 width="360"
                 height="640"
@@ -1199,6 +1738,7 @@
                 alt=""
               /></button
             ><button
+              class="relative cursor-pointer overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit] max-md:flex-[0_0_46vw] max-md:snap-start"
               data-title="Generaciones"
               data-tone="#d8d3c3"
               data-ink="#2a2118"
@@ -1206,85 +1746,70 @@
               data-video="https://www-ccv.adobe.io/v1/player/ccv/Hy5yvQp7Mgm/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
               aria-label="Reproducir: Reel, siguientes generaciones"
             >
-              <img src="img/reel-7.webp" width="360" height="640" loading="lazy" decoding="async" alt="" />
+              <img
+                class="block aspect-9/16 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
+                src="img/reel-7.webp"
+                width="360"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
             </button>
           </div>
         </div>
       </section>
-
-      <section class="band me" id="sobre">
-        <div>
-          <h2>Sobre mí</h2>
-          <p>
-            Mi primera formación fue en fotografía e iluminación. Después llegaron el diseño gráfico y el
-            código, y hoy junto las tres cosas en cada proyecto.
-          </p>
-          <p>
-            Ahora me centro en UX/UI y desarrollo web. Estoy en 4º de carrera y preparo mi TFG, una app de
-            entrenamiento y nutrición.
-          </p>
-        </div>
-        <div>
-          <h3>Experiencia</h3>
-          <dl class="pair">
-            <dt>Tessera</dt>
-            <dd>Brand Specialist: marca, web y diseño</dd>
-            <dt>UDIT Media-Lab</dt>
-            <dd>Prácticas en el estudio de fotografía, 2024 a 2026</dd>
-            <dt>Cutfilms</dt>
-            <dd>Editor de vídeo, 2023</dd>
-            <dt>TopChess</dt>
-            <dd>Editor de podcast, 2022</dd>
-          </dl>
-          <h3>Formación</h3>
-          <dl class="pair">
-            <dt>UDIT</dt>
-            <dd>Grado en Diseño Multimedia y Gráfico, en curso</dd>
-            <dt>UFV</dt>
-            <dd>Técnico Superior en Iluminación, Captación y Tratamiento de Imagen</dd>
-          </dl>
-          <h3>Herramientas</h3>
-          <dl class="pair">
-            <dt>Diseño</dt>
-            <dd>Figma, Illustrator, Photoshop, Cinema 4D</dd>
-            <dt>Web</dt>
-            <dd>HTML, CSS, JavaScript, React, Tailwind, GSAP, WordPress</dd>
-            <dt>Vídeo</dt>
-            <dd>Premiere, After Effects</dd>
-          </dl>
-        </div>
-      </section>
     </main>
 
-    <footer class="band end" id="contacto">
+    <!-- Contacto -->
+    <footer
+      class="end bg-rojo px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:var(--red)] [--fg:#fff]"
+      id="contacto"
+    >
       <h2>¿Hablamos?</h2>
-      <a class="mail" href="mailto:jaimeamayasanchez02@gmail.com">jaimeamayasanchez02@gmail.com</a>
-      <div class="links">
+      <a
+        class="mt-7 inline-block text-[clamp(21px,4.6vw,62px)] leading-[1.1] font-[750] tracking-[-0.035em] wrap-anywhere [text-decoration-thickness:3px] [transition:letter-spacing_0.7s_var(--out)]! lg:hover:tracking-[-0.005em]"
+        href="mailto:jaimeamayasanchez02@gmail.com"
+        >jaimeamayasanchez02@gmail.com</a
+      >
+      <div class="links mt-7.5 flex flex-wrap items-center gap-3 font-[650]">
         <button id="copy" type="button" aria-live="polite">Copiar correo</button
         ><a href="#inicio">Volver arriba</a>
       </div>
-      <div class="social">
+      <div class="social mt-8.5 flex gap-3.5">
         <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
           href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
           aria-label="LinkedIn de Jaime Amaya"
           title="LinkedIn"
           target="_blank"
           rel="noopener"
-          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 448 512"
+          >
             <path
               fill="currentColor"
               d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
             /></svg
         ></a>
         <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
           href="https://github.com/Jaimemamalla"
           aria-label="GitHub de Jaime Amaya"
           title="GitHub"
           target="_blank"
           rel="noopener"
-          ><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+          >
             <path
               fill="currentColor"
               d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
@@ -1293,25 +1818,50 @@
       </div>
     </footer>
 
-    <dialog class="visor" id="visor" aria-label="Visor de fotos y vídeos" data-lenis-prevent>
-      <div class="cab">
-        <p class="cuenta" aria-live="polite"></p>
-        <div class="links"><button type="button" class="x">Cerrar</button></div>
+    <!-- Visor de fotos y vídeos -->
+    <dialog
+      class="visor m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden overscroll-contain border-0 bg-[var(--vb)] p-0 text-[var(--vf)] [--bg:var(--vb)] [--fg:var(--vf)] [--vb:#0d0807] [--vf:#fff] [transition:background-color_0.9s_var(--out),color_0.6s_var(--out)]"
+      id="visor"
+      aria-label="Visor de fotos y vídeos"
+      data-lenis-prevent
+    >
+      <div class="cab flex items-center justify-between px-gut pt-5 pb-3.5 [grid-area:cab] max-lg:py-3">
+        <p class="cuenta font-[650] tabular-nums" aria-live="polite"></p>
+        <div class="links flex flex-wrap gap-3 font-[650]">
+          <button class="x" type="button">Cerrar</button>
+        </div>
       </div>
-      <div class="datos">
-        <h2 class="tit"></h2>
-        <p class="pie"></p>
-        <div class="links">
-          <button type="button" class="ant">Anterior</button
-          ><button type="button" class="sig">Siguiente</button
+      <div
+        class="datos min-w-0 self-end pr-0 pb-[clamp(18px,3vh,36px)] pl-gut [grid-area:datos] max-lg:pt-4 max-lg:pr-gut max-lg:pb-0"
+      >
+        <h2
+          class="tit cursor-default font-titulo text-[clamp(44px,min(7.4vw,14vh),150px)] leading-[0.92] font-black tracking-[-0.02em] font-stretch-normal [word-spacing:-0.05em] max-lg:text-[min(12.5vw,8dvh)]"
+        ></h2>
+        <p
+          class="pie mt-3.5 mb-6.5 max-w-[26em] text-[clamp(17px,1.3vw,20px)] max-lg:mt-1.5 max-lg:mb-3.5 max-lg:text-[16px] max-lg:leading-[1.35]"
+        ></p>
+        <div class="links flex flex-wrap gap-3 font-[650] max-lg:gap-2">
+          <button class="ant" type="button">Anterior</button
+          ><button class="sig" type="button">Siguiente</button
           ><a class="fuera" target="_blank" rel="noopener">Abrir aparte</a>
         </div>
       </div>
-      <div class="caja" tabindex="-1" autofocus></div>
-      <div class="tira" role="group" aria-label="Miniaturas"></div>
-      <span class="mano" aria-hidden="true"></span>
+      <div
+        class="caja relative mr-gut min-h-0 min-w-0 touch-pan-y outline-0 [grid-area:caja] max-lg:my-0 max-lg:ml-gut"
+        tabindex="-1"
+        autofocus
+      ></div>
+      <div
+        class="tira mt-[clamp(14px,2.4vh,26px)] mb-5 flex h-[clamp(64px,11vh,104px)] gap-1.5 px-gut [grid-area:tira] max-lg:mt-3.5 max-lg:mb-4 max-lg:h-14.5 max-lg:[scrollbar-width:none] max-lg:overflow-x-auto"
+        role="group"
+        aria-label="Miniaturas"
+      ></div>
+      <span
+        class="mano pointer-events-none fixed top-0 left-0 z-5 -mt-14.5 mr-0 -ml-14.5 grid h-29 w-29 [scale:0.3] place-items-center rounded-full bg-[var(--vf)] font-[680] text-[var(--vb)] opacity-0 [transition:scale_0.5s_var(--out),opacity_0.25s,background-color_0.6s,color_0.6s]"
+        aria-hidden="true"
+      ></span>
     </dialog>
-    <script src="js/vendor/lenis.min.js"></script>
-    <script src="js/main.js?v=17"></script>
+    <script src="js/vendor/lenis.js"></script>
+    <script src="js/main.js?v=20"></script>
   </body>
 </html>

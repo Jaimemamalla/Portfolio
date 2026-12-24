@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-jaime-amaya",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i css/tailwind.css -o css/styles.css --watch",
+    "build": "tailwindcss -i css/tailwind.css -o css/styles.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,13 +1,25 @@
 # Portfolio de Jaime Amaya
 
-Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CSS y JavaScript, sin paso de compilación.
+Web personal con proyectos web, diseño gráfico, 3D, fotografía y vídeo. HTML, Tailwind CSS 4 y JavaScript.
 
 ## Estructura
 
-- `index.html`: contenido de la página
-- `css/styles.css`: estilos, ordenados por sección
-- `js/main.js`: nombre interactivo, índice de proyectos, franjas apiladas, galería y botones
-- `img/`: imágenes en WebP
+- `index.html`: contenido, con las clases de Tailwind
+- `css/tailwind.css`: colores, tipografías, botones y animaciones. Este es el que se edita
+- `css/styles.css`: lo genera Tailwind. No se toca a mano
+- `js/main.js`: nombre interactivo, índice, franjas, visor, menú móvil y botones
+- `img/`, `video/`, `fonts/`: imágenes, vídeos y tipografías
+
+## Editar los estilos
+
+Hace falta [Node.js](https://nodejs.org).
+
+1. `npm install`, solo la primera vez.
+2. `npm run dev` y déjalo abierto mientras trabajas con Live Server. Cada vez que guardas, actualiza `css/styles.css`.
+
+Puntos de corte: `md` desde 761 px, `lg` desde 861 px y `xl` desde 901 px. `max-md`, `max-lg` y `max-xl` son lo contrario.
+
+Los colores tienen el nombre de cada proyecto (`bg-tessera`, `text-tessera-ink`) y `gut` es el margen lateral de la web (`px-gut`).
 
 ## Previews de las webs
 
@@ -19,7 +31,7 @@ NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia en `proyect
 
 Las fotos están en `img/foto-nombre.webp`. Los vídeos se reproducen desde Adobe Portfolio y YouTube, así que tienen que seguir publicados allí.
 
-El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`.
+El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`. Los iconos de LinkedIn y GitHub son de [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0).
 
 ## Verla en local
 

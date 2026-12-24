@@ -8,7 +8,6 @@
   const wide = matchMedia("(min-width: 861px)");
   const small = matchMedia("(max-width: 760px)");
 
-  // Acercamiento suave que dura lo mismo en pantallas de 60, 120 o 144 Hz
   const ease = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
 
   /* ---------- Scroll ---------- */
@@ -18,7 +17,7 @@
       : null;
   let y = scrollY;
 
-  /* ---------- Nombre: las letras se ensanchan cerca del ratón ---------- */
+  /* ---------- Nombre ---------- */
   const h1 = $("#name");
   const words = $$("b", h1);
   for (const w of words) w.innerHTML = [...w.textContent].map((c) => `<i>${c}</i>`).join("");
@@ -66,9 +65,7 @@
     letters.forEach((l, i) => (l.now = keep[i]));
     paintName();
   };
-  // Cuanto más cerca está el ratón, más se ensancha y sube la letra. Al tocar el nombre, el efecto es completo.
   const aimName = () => {
-    // en pantalla estrecha el nombre va en dos líneas y cada palabra se reparte su propio ancho
     const lines = small.matches ? words.map((w) => letters.filter((l) => w.contains(l.el))) : [letters];
     for (const line of lines) {
       let force = 0;
@@ -80,7 +77,6 @@
       const reach = innerWidth * (small.matches ? 0.2 : 0.11);
       const near = line.map((l) => (force ? Math.exp(-(((l.mid - pointer.x) / reach) ** 2)) * force : 0));
       const want = near.map((n) => 1 + 1.5 * n);
-      // lo que gana una letra lo ceden las demás: el nombre ocupa siempre lo mismo
       const total = line.reduce((a, l) => a + l.size, 0);
       const k = total / line.reduce((a, l, i) => a + l.size * want[i], 0);
       line.forEach((l, i) => {
@@ -115,10 +111,9 @@
     aimName();
   });
 
-  /* ---------- Índice: el fondo toma el color del proyecto señalado ---------- */
+  /* ---------- Índice ---------- */
   const idx = $("#web");
   const items = $$("a", idx);
-  // Al señalar un proyecto se abre su web en directo. Solo hay una viva a la vez, para no cargar el equipo.
   const peek = $("#peek");
   let wait;
   let shown = null;
@@ -168,7 +163,7 @@
   for (const b of bands) while (!b.mark.classList.contains("at")) b.mark = b.mark.previousElementSibling;
   const gr = $("#grafico");
   const strip = $("#strip");
-  const drift = $$(".open img, .wall img").map((el) => ({
+  const drift = $$(".open img").map((el) => ({
     el,
     box: el.parentElement,
     top: 0,
@@ -239,9 +234,7 @@
     move(e.key === "ArrowRight" ? 1 : -1);
   });
 
-  /* ---------- Previews de las webs ----------
-     Cada web es una grabación de la web real. Solo se reproduce la que se ve; la siguiente se va cargando. */
-  // una franja está tapada cuando la siguiente ya ocupa casi toda la pantalla
+  /* ---------- Previews de las webs ---------- */
   const covered = (el) => {
     const at = bands.findIndex((b) => b.el.contains(el));
     const over = at < 0 ? null : bands[at + 1];
@@ -283,8 +276,7 @@
   };
   if (!calm) setInterval(playSeen, 200);
 
-  /* ---------- Visor de fotos y vídeos ----------
-     El fondo toma el color de cada pieza (data-tone y data-ink en el HTML). */
+  /* ---------- Visor de fotos y vídeos ---------- */
   const viewer = $("#visor");
   {
     const box = $(".caja", viewer);
@@ -333,7 +325,7 @@
       v.src = item.dataset.video;
       f.el.append(v);
     };
-    // si el sitio donde se ve la página no deja abrir el reproductor, se queda la imagen y el botón de abrir aparte
+    // IMPORTANTE: si el navegador bloquea el reproductor, se queda la imagen con el botón de abrir aparte
     document.addEventListener("securitypolicyviolation", (e) => {
       if (/frame|child/.test(e.effectiveDirective)) $("iframe", box)?.remove();
     });
@@ -342,7 +334,6 @@
       viewer.style.setProperty("--vf", item.dataset.ink);
       $(".cuenta", viewer).textContent =
         `${item.dataset.video ? "Vídeo" : "Foto"} ${at + 1} de ${group.length}`;
-      // las fotos van solas, sin título ni texto
       const name = item.dataset.title || "";
       let n = 0;
       title.hidden = !name;
@@ -380,7 +371,6 @@
       const f = (frame = build(item));
       tell(item);
       $("iframe", old.el)?.remove();
-      // si se pasa muy rápido no se acumulan piezas
       for (const el of [...box.children]) if (el !== f.el && el !== old.el) el.remove();
       if (calm) {
         old.el.remove();
@@ -406,7 +396,6 @@
       ).onfinish = () => playIn(f, item);
       $("img", f.el).animate([{ transform: "scale(1.25)" }, { transform: "none" }], time);
     };
-    // vuela desde la miniatura hasta su sitio, y al cerrar vuelve
     const fly = (from, f) => {
       const a = from.getBoundingClientRect();
       const b = f.el.getBoundingClientRect();
@@ -501,13 +490,11 @@
       if (e.key === "ArrowRight") show(at + 1);
     });
     viewer.addEventListener("close", () => {
-      // si ya se ha abierto otra pieza, no se toca
       if (viewer.open) return;
       box.replaceChildren();
       lenis?.start();
     });
     addEventListener("resize", () => viewer.open && frame && fit(frame));
-    // la mano: media pantalla de la foto pasa a la anterior y la otra media a la siguiente
     let hx = 0;
     let hy = 0;
     let hgx = 0;
@@ -544,7 +531,6 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
       else if (e.pointerType !== "touch" && !group[at].dataset.video) show(at + side(e));
     });
-    // el título se ensancha bajo el ratón, como el nombre de la portada
     title.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       for (const l of $$("i", title)) {
@@ -571,7 +557,6 @@
     lenis?.[on ? "stop" : "start"]();
   };
   burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open-menu")));
-  // se cierra antes de que el enlace desplace la página
   menu.addEventListener("click", (e) => e.target.closest("a") && toggleMenu(false), true);
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu.classList.contains("open-menu")) {
@@ -581,7 +566,7 @@
   });
   matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && toggleMenu(false));
 
-  /* ---------- 3D: vídeo, cortina y abanico ---------- */
+  /* ---------- 3D ---------- */
   const film = $("#film");
   for (const w of $$(".wipe"))
     w.addEventListener("pointermove", (e) => {
@@ -667,7 +652,7 @@
     setTimeout(() => label(copy, "Copiar correo"), 2200);
   });
 
-  /* ---------- Entrada de textos e imágenes: solo se desplazan, nunca se ocultan ---------- */
+  /* ---------- Entrada de textos e imágenes ---------- */
   if (!calm) {
     const enter = new IntersectionObserver(
       (list) => {
@@ -701,7 +686,7 @@
     if (awake) return;
     awake = true;
     before = performance.now();
-    lenis?.raf(before); // pone en hora el scroll suave tras el descanso
+    lenis?.raf(before);
     requestAnimationFrame(frame);
   };
   const frame = (now) => {
@@ -712,7 +697,6 @@
     place();
     moveName(dt);
     pull(dt);
-    // cuando no se mueve nada, el bucle se para y el equipo descansa
     const opening =
       nameSeen &&
       letters.some(
