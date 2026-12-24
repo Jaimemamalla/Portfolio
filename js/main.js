@@ -17,8 +17,6 @@
       ? new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { duration: 1.4 } })
       : null;
   let y = scrollY;
-  let lastMove = 0;
-  addEventListener("scroll", () => (lastMove = performance.now()), { passive: true });
 
   /* ---------- Nombre: las letras se ensanchan cerca del ratón ---------- */
   const h1 = $("#name");
@@ -128,28 +126,24 @@
     if (innerWidth <= 900 || a === shown) return;
     shown = a;
     clearTimeout(wait);
-    const view = a.dataset.view;
-    peek.classList.toggle("none", !view || !idx.matches(":hover, :focus-within"));
+    const { clip, image } = a.dataset;
+    peek.classList.toggle("none", !(clip || image) || !idx.matches(":hover, :focus-within"));
     const offset = a.offsetTop + a.offsetHeight / 2 - idx.offsetHeight / 2;
     peek.style.setProperty("--py", offset * 0.45 + "px");
-    for (const old of peek.children) old.classList.remove("ready");
     wait = setTimeout(() => {
-      if (!view || peek.classList.contains("none")) return peek.replaceChildren();
-      const still = new Image();
-      still.src = a.dataset.still || view;
-      still.alt = "";
-      still.className = "ready";
-      peek.style.setProperty("--s", peek.clientWidth / 1440);
-      peek.replaceChildren(still);
-      if (!a.dataset.still) return;
-      // la web real solo se abre si te quedas mirando
-      wait = setTimeout(() => {
-        const f = document.createElement("iframe");
-        f.tabIndex = -1;
-        f.addEventListener("load", () => setTimeout(() => f.classList.add("ready"), 400));
-        f.src = view;
-        peek.append(f);
-      }, 900);
+      if (peek.classList.contains("none")) return peek.replaceChildren();
+      const el = document.createElement(clip ? "video" : "img");
+      if (clip) {
+        el.poster = `img/vista-${clip}.webp`;
+        el.muted = el.loop = el.playsInline = true;
+        el.src = `video/web-${clip}.mp4`;
+        if (!calm) el.play().catch(() => {});
+      } else {
+        el.src = image;
+        el.alt = "";
+        el.className = "ready";
+      }
+      peek.replaceChildren(el);
     }, 60);
   };
   idx.addEventListener("pointerleave", () => {
@@ -245,91 +239,122 @@
     move(e.key === "ArrowRight" ? 1 : -1);
   });
 
-  /* ---------- Webs en directo ----------
-     Primero se ve una imagen de la web, sin espera. La web real entra encima cuando paras en ella,
-     y las que quedan tapadas o lejos se apagan para que el scroll vaya suelto. */
-  const lives = $$("[data-live]").map((el) => ({ el, frame: null, blocked: false, last: 0 }));
-  const inView = new Set();
+  /* ---------- Previews de las webs ----------
+     Cada web es una grabación de la web real. Solo se reproduce la que se ve; la siguiente se va cargando. */
   // una franja está tapada cuando la siguiente ya ocupa casi toda la pantalla
   const covered = (el) => {
-    const over = bands[bands.findIndex((b) => b.el.contains(el)) + 1];
+    const at = bands.findIndex((b) => b.el.contains(el));
+    const over = at < 0 ? null : bands[at + 1];
     return !!over && over.el.getBoundingClientRect().top < innerHeight * 0.1;
   };
-  const drop = (l) => {
-    l.el.classList.remove("ready");
-    l.frame?.remove();
-    l.frame = null;
-  };
-  const mount = (l) => {
-    const f = document.createElement("iframe");
-    f.addEventListener("load", () =>
-      // un respiro para que la web se dibuje antes de sustituir a la imagen
-      setTimeout(() => l.frame === f && l.el.classList.add("ready"), +l.el.dataset.wait || 900),
-    );
-    f.src = l.el.dataset.live;
-    f.tabIndex = -1;
-    f.setAttribute("aria-hidden", "true");
-    l.frame = f;
-    l.el.append(f);
-  };
-  const feed = () => {
-    const now = performance.now();
-    if (document.hidden || now - lastMove < 260) return;
-    let fresh = false;
-    for (const l of lives) {
-      const on = inView.has(l.el) && !covered(l.el);
-      l.el.classList.toggle("far", !on);
-      if (on) l.last = now;
-      if (on && !l.frame && !l.blocked && !fresh) {
-        mount(l);
-        fresh = true;
-      }
-    }
-    // solo se guardan las tres últimas; el resto se cierra y queda su imagen
-    const open = lives.filter((l) => l.frame).sort((a, b) => b.last - a.last);
-    for (const l of open.slice(3)) if (l.last !== now) drop(l);
-  };
-  const near = new IntersectionObserver(
+  const clips = $$("[data-play], #film");
+  const inView = new Set();
+  const seen = new IntersectionObserver(
     (list) => {
-      for (const { target, isIntersecting } of list) inView[isIntersecting ? "add" : "delete"](target);
+      for (const e of list) inView[e.isIntersecting ? "add" : "delete"](e.target);
     },
-    { threshold: 0.3 },
+    { threshold: 0.25 },
   );
-  const scale = new ResizeObserver((list) => {
-    for (const { target: el } of list) if (el.clientWidth) el.style.setProperty("--s", el.clientWidth / 1440);
-  });
-  for (const l of lives) {
-    near.observe(l.el);
-    scale.observe(l.el);
+  const soonSeen = new IntersectionObserver(
+    (list) => {
+      for (const e of list)
+        if (e.isIntersecting) {
+          e.target.preload = "auto";
+          soonSeen.unobserve(e.target);
+        }
+    },
+    { rootMargin: "130% 0px" },
+  );
+  for (const v of clips) {
+    seen.observe(v);
+    soonSeen.observe(v);
+    if (calm) v.controls = v.id === "film";
   }
-  document.addEventListener("securitypolicyviolation", (e) => {
-    if (e.effectiveDirective !== "frame-src") return;
-    for (const l of lives)
-      if (l.el.dataset.live.startsWith(e.blockedURI)) {
-        l.blocked = true;
-        drop(l);
-      }
+  const playSeen = () => {
+    for (const v of clips) {
+      const on = inView.has(v) && !covered(v) && !document.hidden && !viewer.open;
+      if (on && v.paused && !v.dataset.wait) {
+        v.dataset.wait = "1";
+        v.play()
+          .catch(() => {})
+          .finally(() => delete v.dataset.wait);
+      } else if (!on && !v.paused) v.pause();
+    }
+  };
+  if (!calm) setInterval(playSeen, 200);
+
+  /* ---------- Visor de fotos y vídeos ---------- */
+  const viewer = $("#visor");
+  const box = $(".caja", viewer);
+  const link = $("p a", viewer);
+  const photos = $$("[data-photo]");
+  const films = $$("[data-video]");
+  let group = photos;
+  let at = 0;
+  const show = (i) => {
+    at = (i + group.length) % group.length;
+    const el = group[at];
+    if (el.dataset.video) {
+      const f = document.createElement("iframe");
+      f.allow = "autoplay; fullscreen; picture-in-picture";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.title = el.getAttribute("aria-label");
+      f.src = link.href = el.dataset.video;
+      box.replaceChildren(f);
+    } else {
+      const m = new Image();
+      m.src = $("img", el).src;
+      m.alt = $("img", el).alt;
+      box.replaceChildren(m);
+    }
+    link.hidden = !el.dataset.video;
+  };
+  for (const el of [...photos, ...films])
+    el.addEventListener("click", () => {
+      group = el.dataset.video ? films : photos;
+      show(group.indexOf(el));
+      viewer.showModal();
+      lenis?.stop();
+    });
+  $(".ant", viewer).addEventListener("click", () => show(at - 1));
+  $(".sig", viewer).addEventListener("click", () => show(at + 1));
+  $(".x", viewer).addEventListener("click", () => viewer.close());
+  box.addEventListener("click", (e) => e.target === box && viewer.close());
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
   });
+  viewer.addEventListener("close", () => {
+    box.replaceChildren();
+    lenis?.start();
+  });
+
+  /* ---------- Menú móvil ---------- */
+  const burger = $("#burger");
+  const menu = $("#menu");
+  $$("nav a", menu).forEach((a, i) => a.style.setProperty("--n", i));
+  const toggleMenu = (on) => {
+    menu.classList.toggle("open-menu", on);
+    menu.inert = !on;
+    burger.setAttribute("aria-expanded", on);
+    burger.setAttribute("aria-label", on ? "Cerrar menú" : "Abrir menú");
+    document.documentElement.style.overflow = on ? "hidden" : "";
+    lenis?.[on ? "stop" : "start"]();
+  };
+  burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open-menu")));
+  // se cierra antes de que el enlace desplace la página
+  menu.addEventListener("click", (e) => e.target.closest("a") && toggleMenu(false), true);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open-menu")) {
+      toggleMenu(false);
+      burger.focus();
+    }
+  });
+  matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && toggleMenu(false));
 
   /* ---------- 3D: vídeo, cortina y abanico ---------- */
   const film = $("#film");
-  if (calm) film.controls = true;
-  else {
-    new IntersectionObserver(([e]) => inView[e.isIntersecting ? "add" : "delete"](film), {
-      threshold: 0.2,
-    }).observe(film);
-    // también se para cuando otra franja lo tapa
-    setInterval(() => {
-      const on = inView.has(film) && !covered(film) && !document.hidden;
-      if (on && film.paused && !film.dataset.wait) {
-        film.dataset.wait = "1";
-        film
-          .play()
-          .catch(() => {})
-          .finally(() => delete film.dataset.wait);
-      } else if (!on && !film.paused) film.pause();
-    }, 250);
-  }
   for (const w of $$(".wipe"))
     w.addEventListener("pointermove", (e) => {
       const q = w.getBoundingClientRect();
@@ -502,5 +527,4 @@
   });
   grew.observe($("main"));
   wake(3000);
-  setInterval(feed, 250);
 }

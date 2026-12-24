@@ -9,12 +9,15 @@ Web personal con proyectos web, diseño gráfico, fotografía y vídeo. HTML, CS
 - `js/main.js`: nombre interactivo, índice de proyectos, franjas apiladas, galería y botones
 - `img/`: imágenes en WebP
 
-## Webs en directo
+## Previews de las webs
 
-Los proyectos no usan capturas: cada hueco con `data-live` carga la web real.
+Cada hueco con `data-play` es una grabación de la web real recorriéndose. Está en `video/web-nombre.mp4` y su primer fotograma en `img/vista-nombre.webp`. Solo se reproduce la que se ve en pantalla. El botón "Ver la web" abre la publicada.
 
-- Máximo Parra, LEGO, LT Impulsa y Plana se cargan desde su dirección publicada.
-- NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia ligera en `proyectos/`, así funcionan sin activar GitHub Pages en sus repositorios.
+NextRun, Buenos Aires Trap, Albacete y 404s to Mars tienen una copia en `proyectos/`, así se abren sin activar GitHub Pages en sus repositorios.
+
+## Fotos y vídeos
+
+Las fotos están en `img/foto-nombre.webp`. Los vídeos se reproducen desde Adobe Portfolio y YouTube, así que tienen que seguir publicados allí.
 
 El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis) (licencia MIT), incluida en `js/vendor/`.
 
