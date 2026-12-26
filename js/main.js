@@ -170,8 +170,18 @@
     h: 0,
     last: null,
   }));
+  const rails = $$(".riel").map((box) => ({
+    box,
+    el: box.firstElementChild,
+    dir: +box.dataset.dir,
+    top: 0,
+    h: 0,
+    run: 0,
+    last: null,
+  }));
   let grTop = 0;
   let run = 0;
+  const PACE = 0.45;
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
 
   const measure = () => {
@@ -188,30 +198,44 @@
         0,
         strip.scrollWidth - gr.clientWidth + 2 * parseFloat(getComputedStyle(gr).paddingLeft),
       );
-      gr.style.setProperty("--run", innerHeight + run + "px");
+      gr.style.setProperty("--run", innerHeight + run * PACE + "px");
     }
     for (const b of bands) b.top = pageTop(b.mark);
     grTop = pageTop(gr);
+    for (const m of marks) m.top = pageTop(m.el);
     for (const d of drift) {
       d.top = pageTop(d.box);
       d.h = d.box.offsetHeight;
       d.last = null;
+    }
+    for (const r of rails) {
+      r.top = pageTop(r.box);
+      r.h = r.box.offsetHeight;
+      r.run = Math.max(0, r.el.offsetWidth - r.box.clientWidth);
+      r.last = null;
     }
     lenis?.resize();
   };
 
   const place = () => {
     const vh = innerHeight;
-    if (run) strip.style.transform = `translate3d(${-clamp(y - grTop, 0, run)}px,0,0)`;
+    if (run) strip.style.transform = `translate3d(${-clamp((y - grTop) / PACE, 0, run)}px,0,0)`;
     if (calm) return;
     if (wide.matches)
       for (let i = 0; i < bands.length - 1; i++) {
         const b = bands[i];
+        if (b.el.parentElement !== bands[i + 1].el.parentElement) continue;
         const p = clamp(1 - (bands[i + 1].top - y) / vh);
         if (p === b.p) continue;
         b.p = p;
         b.el.style.setProperty("--p", p.toFixed(4));
       }
+    for (const r of rails) {
+      const t = clamp((y + vh - r.top) / (vh + r.h));
+      if (t === r.last) continue;
+      r.last = t;
+      r.el.style.transform = `translate3d(${(-r.run * (r.dir > 0 ? t : 1 - t)).toFixed(1)}px,0,0)`;
+    }
     for (const d of drift) {
       const t = (d.top + d.h / 2 - y - vh / 2) / (vh + d.h);
       if (Math.abs(t) > 0.62 || t === d.last) continue;
@@ -221,8 +245,8 @@
   };
 
   const move = (dir) => {
-    const step = dir * innerWidth * 0.5;
-    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run), { duration: 1.1 });
+    const step = dir * innerWidth * 0.5 * (run ? PACE : 1);
+    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run * PACE), { duration: 1.1 });
     else
       (run ? window : strip).scrollBy({ [run ? "top" : "left"]: step, behavior: calm ? "auto" : "smooth" });
   };
@@ -238,7 +262,11 @@
   const covered = (el) => {
     const at = bands.findIndex((b) => b.el.contains(el));
     const over = at < 0 ? null : bands[at + 1];
-    return !!over && over.el.getBoundingClientRect().top < innerHeight * 0.1;
+    return (
+      !!over &&
+      over.el.parentElement === bands[at].el.parentElement &&
+      over.el.getBoundingClientRect().top < innerHeight * 0.1
+    );
   };
   const clips = $$("[data-play], #film");
   const inView = new Set();
@@ -285,6 +313,7 @@
     const hand = $(".mano", viewer);
     const out = $(".fuera", viewer);
     const photos = $$("[data-photo]");
+    const words = { marca: "Pieza", thub: "Pantalla" };
     const films = $$("[data-video]");
     const curve = "cubic-bezier(.16,1,.3,1)";
     let group = photos;
@@ -333,7 +362,7 @@
       viewer.style.setProperty("--vb", item.dataset.tone);
       viewer.style.setProperty("--vf", item.dataset.ink);
       $(".cuenta", viewer).textContent =
-        `${item.dataset.video ? "Vídeo" : "Foto"} ${at + 1} de ${group.length}`;
+        `${item.dataset.video ? "Vídeo" : words[item.dataset.photo] || "Foto"} ${at + 1} de ${group.length}`;
       const name = item.dataset.title || "";
       let n = 0;
       title.hidden = !name;
@@ -410,10 +439,10 @@
     const rest = { transform: "none", clipPath: "inset(0px 0px)" };
     const parts = () => [$(".cab", viewer), $(".datos", viewer), minis];
     const openViewer = (item) => {
-      group = item.dataset.video ? films : photos;
+      group = item.dataset.video ? films : photos.filter((p) => p.dataset.photo === item.dataset.photo);
       at = group.indexOf(item);
       shutting = false;
-      viewer.classList.toggle("solo", group === photos);
+      viewer.classList.toggle("solo", !item.dataset.video);
       minis.replaceChildren(
         ...group.map((g, i) => {
           const b = document.createElement("button");
@@ -478,6 +507,8 @@
       };
     };
     for (const el of [...photos, ...films]) el.addEventListener("click", () => openViewer(el));
+    $("#todas").addEventListener("click", () => openViewer($("[data-photo=marca]")));
+    $("#fotos").addEventListener("click", () => openViewer($("#foto [data-photo]")));
     $(".ant", viewer).addEventListener("click", () => show(at - 1));
     $(".sig", viewer).addEventListener("click", () => show(at + 1));
     $(".x", viewer).addEventListener("click", closeViewer);
@@ -565,6 +596,24 @@
     }
   });
   matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && toggleMenu(false));
+
+  /* ---------- Menú fijo ---------- */
+  const fixed = $("#fijo");
+  const marks = $$("a", fixed).map((a) => ({ a, el: $(a.getAttribute("href")) }));
+  const markMenu = () => {
+    const on = y > innerHeight * 0.8;
+    if (fixed.inert === on) {
+      fixed.classList.toggle("ver", on);
+      fixed.inert = !on;
+    }
+    if (!on) return;
+    let now = null;
+    for (const m of marks) if (m.top <= y + innerHeight * 0.4) now = m;
+    for (const m of marks) {
+      if (m === now) m.a.setAttribute("aria-current", "true");
+      else m.a.removeAttribute("aria-current");
+    }
+  };
 
   /* ---------- 3D ---------- */
   const film = $("#film");
@@ -665,7 +714,7 @@
       { rootMargin: "0px 0px -8% 0px" },
     );
     const groups =
-      ".case > *, .th .txt > *, .th .two > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
+      ".case > *, .th .txt > *, .th .two > *, .tes > p, .tes li, .mant .cols > *, .duo > article > *, .cab-marca > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
     for (const el of $$(groups)) {
       el.classList.add("rise");
       el.style.setProperty("--n", [...el.parentElement.children].indexOf(el) % 3);
@@ -695,6 +744,7 @@
     lenis?.raf(now);
     y = scrollY;
     place();
+    markMenu();
     moveName(dt);
     pull(dt);
     const opening =

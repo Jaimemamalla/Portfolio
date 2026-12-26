@@ -7,7 +7,10 @@ Web personal con proyectos web, diseño gráfico, 3D, fotografía y vídeo. HTML
 - `index.html`: contenido, con las clases de Tailwind
 - `css/tailwind.css`: colores, tipografías, botones y animaciones. Este es el que se edita
 - `css/styles.css`: lo genera Tailwind. No se toca a mano
-- `js/main.js`: nombre interactivo, índice, franjas, visor, menú móvil y botones
+- `js/main.js`: nombre interactivo, índice, franjas, visor, menús y botones
+- `proyectos/t-hub.html`, `maximo-parra.html` y `tfg.html`: páginas con el proceso de cada proyecto
+- `js/proyecto.js`: movimiento de esas tres páginas
+- `cv-jaime-amaya.pdf`: CV que se abre desde los botones. Para cambiarlo, sustitúyelo con el mismo nombre
 - `img/`, `video/`, `fonts/`: imágenes, vídeos y tipografías
 
 ## Editar los estilos
@@ -42,6 +45,12 @@ Abre `index.html` en el navegador, o usa Live Server en Visual Studio Code.
 1. Sube estos archivos a la raíz del repositorio, con `index.html` fuera de cualquier carpeta.
 2. En el repositorio, entra en Settings y luego en Pages.
 3. En Source elige "Deploy from a branch", la rama `main` y la carpeta `/ (root)`. Guarda.
+
+## Dominio propio
+
+1. Compra el dominio y, en Settings, Pages, escríbelo en Custom domain.
+2. En la web donde lo compraste, crea los registros DNS que indica GitHub.
+3. Cuando funcione, activa Enforce HTTPS y cambia `https://jaimemamalla.github.io/Portfolio/` por el dominio nuevo en la cabecera de `index.html` y de las páginas de `proyectos/`.
 
 ## Cambiar la foto de portada
 
