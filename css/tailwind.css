@@ -36,6 +36,8 @@
   --color-lego: #c4090f;
   --color-tessera: #cfe0e0;
   --color-tessera-ink: #14232e;
+  --color-bruma: #e5ebea;
+  --color-mantenimiento: #3f6266;
   --color-thub: #202031;
   --color-impulsa: #2359d8;
   --color-plana: #ffd65c;
@@ -239,6 +241,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ===== Tessera ===== */
+.tes a:hover b,
+.tes a:focus-visible b {
+  font-stretch: 112%;
+}
+.pieza img {
+  transition: scale 1.2s var(--out);
+}
+.pieza:hover img {
+  scale: 1.035;
+}
+.riel > div {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .riel {
+    overflow-x: auto;
+  }
 }
 
 /* ===== Diseño gráfico ===== */
