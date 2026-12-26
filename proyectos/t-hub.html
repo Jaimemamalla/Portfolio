@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-HUB, Jaime Amaya</title>
+    <meta
+      name="description"
+      content="Rediseño del CRM interno de Tessera: menú por áreas, panel por periodos, versión móvil y marca propia."
+    />
+    <meta property="og:title" content="T-HUB, Jaime Amaya" />
+    <meta
+      property="og:description"
+      content="Rediseño del CRM interno de Tessera: menú por áreas, panel por periodos, versión móvil y marca propia."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://jaimemamalla.github.io/Portfolio/img/compartir.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../img/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../img/icono.png" />
+    <link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/styles.css?v=22" />
+  </head>
+  <body class="caso-pag">
+    <!-- Cabecera -->
+    <header
+      class="flex min-h-[100svh] flex-col justify-between bg-thub px-gut pb-[clamp(28px,4vw,56px)] text-white [--bg:#202031] [--fg:#fff]"
+    >
+      <div class="top flex justify-between gap-x-7 py-4.5 font-semibold">
+        <a class="py-2.5 no-underline" href="../index.html">Jaime Amaya</a
+        ><a class="py-2.5 no-underline" href="../index.html#web">Volver al portfolio</a>
+      </div>
+      <h1 class="m-0 py-10 font-titulo leading-[0.82] font-black tracking-[-0.02em]" id="titulo">T-HUB</h1>
+      <div class="par grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] gap-y-7 max-lg:grid-cols-1">
+        <div>
+          <p class="max-w-[28em] text-[clamp(20px,1.9vw,29px)] leading-[1.3]">
+            Rediseño de la herramienta con la que Tessera lleva sus ventas, sus vacantes y su facturación.
+          </p>
+        </div>
+        <dl class="grid grid-cols-[clamp(92px,24vw,8em)_minmax(0,1fr)] content-end gap-x-5 gap-y-2">
+          <dt class="font-[680]">Papel</dt>
+          <dd>Diseño de interfaz, marca y desarrollo, en equipo</dd>
+          <dt class="font-[680]">Hecho con</dt>
+          <dd>HTML, CSS y JavaScript, con Supabase</dd>
+          <dt class="font-[680]">Año</dt>
+          <dd>2026, proyecto profesional</dd>
+        </dl>
+      </div>
+    </header>
+    <main>
+      <!-- Punto de partida -->
+      <section
+        class="bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#e5ebea] [--fg:#14232e]"
+      >
+        <div
+          class="par grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-baseline gap-x-[clamp(28px,5vw,80px)] gap-y-5 max-lg:grid-cols-1"
+        >
+          <h2>El punto de partida</h2>
+          <div class="max-w-[38em] text-[clamp(18px,1.5vw,22px)] leading-[1.45]">
+            <p class="mb-4">
+              El CRM de Tessera ya funcionaba, pero costaba orientarse. Tenía quince apartados en una sola
+              fila que no cabía en la pantalla, y muchas cifras no decían de qué periodo eran.
+            </p>
+            <p class="mb-4">
+              Mi trabajo fue ordenar todo eso y darle una marca propia sin parar la herramienta, porque el
+              equipo la estaba usando.
+            </p>
+          </div>
+        </div>
+        <div class="mt-[clamp(32px,5vw,72px)]">
+          <div class="wipe relative cursor-ew-resize touch-pan-y overflow-hidden rounded-[6px] [--cut:50%]">
+            <img
+              class="block h-auto w-full"
+              src="../img/caso-thub-despues.webp"
+              width="1600"
+              height="1000"
+              decoding="async"
+              alt="Dashboard de T-HUB después del rediseño, con menú lateral"
+            /><img
+              class="absolute inset-0 block h-full w-full [clip-path:inset(0_calc(100%_-_var(--cut))_0_0)]"
+              src="../img/caso-thub-antes.webp"
+              width="1600"
+              height="1000"
+              decoding="async"
+              alt="Dashboard del CRM antes del rediseño, con el menú en una fila"
+            /><input
+              class="absolute inset-0 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Comparar antes y después"
+            />
+          </div>
+        </div>
+        <p class="mt-3.5 text-[15px]">
+          A la izquierda, antes. A la derecha, después. Empresas, personas y cifras inventadas.
+        </p>
+      </section>
+      <!-- Decisiones -->
+      <section class="bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#202031] [--fg:#fff]">
+        <h2 class="mb-[clamp(28px,4vw,60px)]">Las decisiones</h2>
+        <dl
+          class="grid grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-x-[clamp(20px,4vw,64px)] gap-y-[clamp(20px,2.4vw,36px)] max-md:grid-cols-1 max-md:gap-y-2"
+        >
+          <dt class="text-[clamp(20px,1.9vw,30px)] leading-[1.15] font-[720] tracking-[-0.02em] max-md:mt-4">
+            Un menú por áreas
+          </dt>
+          <dd class="max-w-[36em] text-[clamp(17px,1.35vw,20px)]">
+            Los apartados pasan a una barra lateral y se agrupan en General, Comercial, Selección y Finanzas.
+            Siempre están a la vista y hay sitio para más.
+          </dd>
+          <dt class="text-[clamp(20px,1.9vw,30px)] leading-[1.15] font-[720] tracking-[-0.02em] max-md:mt-4">
+            Cifras con fecha
+          </dt>
+          <dd class="max-w-[36em] text-[clamp(17px,1.35vw,20px)]">
+            El panel se ve por semana, mes, trimestre o año, y cada dato indica si es de hoy o del periodo.
+          </dd>
+          <dt class="text-[clamp(20px,1.9vw,30px)] leading-[1.15] font-[720] tracking-[-0.02em] max-md:mt-4">
+            Una cabecera por pantalla
+          </dt>
+          <dd class="max-w-[36em] text-[clamp(17px,1.35vw,20px)]">
+            El título grande y una foto distinta en cada apartado ayudan a saber dónde estás.
+          </dd>
+          <dt class="text-[clamp(20px,1.9vw,30px)] leading-[1.15] font-[720] tracking-[-0.02em] max-md:mt-4">
+            Menos adornos
+          </dt>
+          <dd class="max-w-[36em] text-[clamp(17px,1.35vw,20px)]">
+            Quité las ondas y las rayas decorativas. Los botones desactivados ahora se pueden leer.
+          </dd>
+        </dl>
+      </section>
+      <!-- Móvil -->
+      <section
+        class="bg-tessera px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#cfe0e0] [--fg:#14232e]"
+      >
+        <div
+          class="par grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-[clamp(28px,6vw,100px)] max-lg:grid-cols-1"
+        >
+          <div>
+            <h2>También en el móvil</h2>
+            <p class="mt-5 max-w-[34em] text-[clamp(18px,1.5vw,22px)] leading-[1.45]">
+              Antes solo asomaban tres apartados y había que deslizar para encontrar el resto. Ahora hay un
+              menú hamburguesa, los botones tienen tamaño para el dedo y los textos claros ganan contraste.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-[clamp(12px,2vw,28px)]">
+            <img
+              class="w-full rounded-[18px]"
+              src="../img/caso-thub-movil-antes.webp"
+              width="780"
+              height="1688"
+              loading="lazy"
+              decoding="async"
+              alt="CRM en el móvil antes del rediseño"
+            /><img
+              class="w-full rounded-[18px]"
+              src="../img/caso-thub-movil-despues.webp"
+              width="780"
+              height="1688"
+              loading="lazy"
+              decoding="async"
+              alt="T-HUB en el móvil después del rediseño"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- Marca -->
+      <section
+        class="bg-mantenimiento px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#3f6266] [--fg:#fff]"
+      >
+        <div
+          class="par grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-baseline gap-x-[clamp(28px,5vw,80px)] gap-y-5 max-lg:grid-cols-1"
+        >
+          <h2>Una marca propia</h2>
+          <div class="max-w-[38em] text-[clamp(18px,1.5vw,22px)] leading-[1.45]">
+            <p class="mb-4">
+              La herramienta se llamaba simplemente «el CRM». Con el nombre T-HUB llegaron su logotipo, en
+              azul marino, blanco y teal, y su favicon. También cambié los textos de la aplicación para que
+              hablaran del mismo sitio.
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-[clamp(32px,5vw,72px)] grid grid-cols-2 gap-[clamp(10px,1.4vw,20px)] max-md:grid-cols-1"
+        >
+          <img
+            class="h-full w-full rounded-[6px] object-cover"
+            src="../img/marca-thub.webp"
+            width="1318"
+            height="892"
+            loading="lazy"
+            decoding="async"
+            alt="Logotipo de T-HUB en blanco sobre degradado"
+          /><img
+            class="h-full w-full rounded-[6px] object-cover object-left"
+            src="../img/thub-embudo.webp"
+            width="1400"
+            height="875"
+            loading="lazy"
+            decoding="async"
+            alt="Embudo de ventas de T-HUB con empresas de ejemplo"
+          />
+        </div>
+      </section>
+      <!-- Mi parte -->
+      <section class="bg-white px-gut py-[clamp(56px,8vw,120px)] text-tinta [--bg:#fff] [--fg:#140b0b]">
+        <div
+          class="par grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-baseline gap-x-[clamp(28px,5vw,80px)] gap-y-5 max-lg:grid-cols-1"
+        >
+          <h2>Mi parte</h2>
+          <div class="max-w-[38em] text-[clamp(18px,1.5vw,22px)] leading-[1.45]">
+            <p class="mb-4">
+              T-HUB lo desarrollamos entre varias personas. Yo me encargué del rediseño, de la marca y de
+              algunas funciones: la newsletter, los filtros en todas las listas y el estudio de mercado, entre
+              otras.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Siguiente proyecto -->
+    <footer class="bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#0d0807] [--fg:#fff]">
+      <p class="text-[clamp(18px,1.5vw,22px)]">Siguiente proyecto</p>
+      <a
+        class="sig-pro mt-2 block font-titulo text-[clamp(48px,11vw,190px)] leading-[0.95] font-black tracking-[-0.02em] font-stretch-70% no-underline [transition:font-stretch_0.8s_var(--out)]"
+        href="maximo-parra.html"
+        >Máximo Parra</a
+      >
+      <div class="links mt-10 flex flex-wrap gap-3 font-[650]">
+        <a href="../index.html#contacto">Escríbeme</a
+        ><a href="../cv-jaime-amaya.pdf" target="_blank" rel="noopener">Ver mi CV</a>
+      </div>
+      <div class="social mt-8.5 flex gap-3.5">
+        <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
+          href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
+          aria-label="LinkedIn de Jaime Amaya"
+          title="LinkedIn"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 448 512"
+          >
+            <path
+              fill="currentColor"
+              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+            /></svg
+        ></a>
+        <a
+          class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
+          href="https://github.com/Jaimemamalla"
+          aria-label="GitHub de Jaime Amaya"
+          title="GitHub"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            class="h-7 w-7 [transition:transform_0.5s_var(--out)]"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+          >
+            <path
+              fill="currentColor"
+              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+            /></svg
+        ></a>
+      </div>
+    </footer>
+    <script src="../js/vendor/lenis.js"></script>
+    <script src="../js/proyecto.js?v=22"></script>
+  </body>
+</html>

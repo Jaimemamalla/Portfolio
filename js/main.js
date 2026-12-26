@@ -181,6 +181,7 @@
   }));
   let grTop = 0;
   let run = 0;
+  const PACE = 0.45;
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
 
   const measure = () => {
@@ -197,10 +198,11 @@
         0,
         strip.scrollWidth - gr.clientWidth + 2 * parseFloat(getComputedStyle(gr).paddingLeft),
       );
-      gr.style.setProperty("--run", innerHeight + run + "px");
+      gr.style.setProperty("--run", innerHeight + run * PACE + "px");
     }
     for (const b of bands) b.top = pageTop(b.mark);
     grTop = pageTop(gr);
+    for (const m of marks) m.top = pageTop(m.el);
     for (const d of drift) {
       d.top = pageTop(d.box);
       d.h = d.box.offsetHeight;
@@ -217,7 +219,7 @@
 
   const place = () => {
     const vh = innerHeight;
-    if (run) strip.style.transform = `translate3d(${-clamp(y - grTop, 0, run)}px,0,0)`;
+    if (run) strip.style.transform = `translate3d(${-clamp((y - grTop) / PACE, 0, run)}px,0,0)`;
     if (calm) return;
     if (wide.matches)
       for (let i = 0; i < bands.length - 1; i++) {
@@ -243,8 +245,8 @@
   };
 
   const move = (dir) => {
-    const step = dir * innerWidth * 0.5;
-    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run), { duration: 1.1 });
+    const step = dir * innerWidth * 0.5 * (run ? PACE : 1);
+    if (run && lenis) lenis.scrollTo(clamp(y + step, grTop, grTop + run * PACE), { duration: 1.1 });
     else
       (run ? window : strip).scrollBy({ [run ? "top" : "left"]: step, behavior: calm ? "auto" : "smooth" });
   };
@@ -505,6 +507,8 @@
       };
     };
     for (const el of [...photos, ...films]) el.addEventListener("click", () => openViewer(el));
+    $("#todas").addEventListener("click", () => openViewer($("[data-photo=marca]")));
+    $("#fotos").addEventListener("click", () => openViewer($("#foto [data-photo]")));
     $(".ant", viewer).addEventListener("click", () => show(at - 1));
     $(".sig", viewer).addEventListener("click", () => show(at + 1));
     $(".x", viewer).addEventListener("click", closeViewer);
@@ -592,6 +596,24 @@
     }
   });
   matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && toggleMenu(false));
+
+  /* ---------- Menú fijo ---------- */
+  const fixed = $("#fijo");
+  const marks = $$("a", fixed).map((a) => ({ a, el: $(a.getAttribute("href")) }));
+  const markMenu = () => {
+    const on = y > innerHeight * 0.8;
+    if (fixed.inert === on) {
+      fixed.classList.toggle("ver", on);
+      fixed.inert = !on;
+    }
+    if (!on) return;
+    let now = null;
+    for (const m of marks) if (m.top <= y + innerHeight * 0.4) now = m;
+    for (const m of marks) {
+      if (m === now) m.a.setAttribute("aria-current", "true");
+      else m.a.removeAttribute("aria-current");
+    }
+  };
 
   /* ---------- 3D ---------- */
   const film = $("#film");
@@ -692,7 +714,7 @@
       { rootMargin: "0px 0px -8% 0px" },
     );
     const groups =
-      ".case > *, .th .txt > *, .th .two > *, .tes > p, .tes li, .mant .cols > *, .cab-marca > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
+      ".case > *, .th .txt > *, .th .two > *, .tes > p, .tes li, .mant .cols > *, .duo > article > *, .cab-marca > *, .nr .txt > *, .four article > *, .me > div, .vid > *, .end > *";
     for (const el of $$(groups)) {
       el.classList.add("rise");
       el.style.setProperty("--n", [...el.parentElement.children].indexOf(el) % 3);
@@ -722,6 +744,7 @@
     lenis?.raf(now);
     y = scrollY;
     place();
+    markMenu();
     moveName(dt);
     pull(dt);
     const opening =

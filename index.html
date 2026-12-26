@@ -10,8 +10,18 @@
     />
     <meta property="og:title" content="Jaime Amaya, portfolio" />
     <meta property="og:description" content="Proyectos web, diseño gráfico, fotografía y vídeo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jaimemamalla.github.io/Portfolio/" />
+    <meta property="og:image" content="https://jaimemamalla.github.io/Portfolio/img/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jaime Amaya, diseño web y UX/UI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://jaimemamalla.github.io/Portfolio/" />
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/icono.png" />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=21" />
+    <link rel="stylesheet" href="css/styles.css?v=22" />
   </head>
   <body>
     <!-- Menú móvil -->
@@ -118,6 +128,21 @@
         ></a>
       </div>
     </div>
+    <!-- Menú fijo -->
+    <nav
+      class="fijo fixed top-3 left-1/2 z-50 flex items-center gap-1 rounded-full bg-white p-1.5 text-[16px] font-[650] text-tinta shadow-[0_6px_28px_#0000002e] max-md:hidden"
+      id="fijo"
+      aria-label="Menú fijo"
+      inert
+    >
+      <a class="rounded-full px-3.5 py-2 no-underline" href="#sobre">Sobre mí</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#tessera">Tessera</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#web">Web</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#tresd">3D</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#grafico">Gráfico</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#foto">Foto y vídeo</a
+      ><a class="rounded-full px-3.5 py-2 no-underline" href="#contacto">Contacto</a>
+    </nav>
     <!-- Portada -->
     <header
       class="hero relative isolate h-[max(620px,100svh)] max-h-275 overflow-hidden bg-white px-gut text-tinta [--bg:#fff] [--fg:var(--ink)] max-md:h-auto max-md:max-h-none max-md:pt-21 max-md:pb-7.5"
@@ -158,7 +183,8 @@
           trabajo como Brand Specialist en Tessera, en Madrid.
         </p>
         <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
-          <a href="#web">Ver proyectos web</a><a href="#contacto">Escríbeme</a>
+          <a href="#web">Ver proyectos</a
+          ><a href="cv-jaime-amaya.pdf" target="_blank" rel="noopener">Ver mi CV</a>
         </div>
       </div>
     </header>
@@ -166,7 +192,7 @@
     <main>
       <!-- Sobre mí -->
       <section
-        class="me grid grid-cols-2 gap-x-[clamp(28px,6vw,100px)] gap-y-7 bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white max-lg:grid-cols-1"
+        class="me grid grid-cols-2 gap-x-[clamp(28px,6vw,100px)] gap-y-7 bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#0d0807] [--fg:#fff] max-lg:grid-cols-1"
         id="sobre"
       >
         <div>
@@ -179,18 +205,22 @@
             Ahora me centro en UX/UI y desarrollo web. Estoy en 4º de carrera y preparo mi TFG, una app de
             entrenamiento y nutrición.
           </p>
+          <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
+            <a href="cv-jaime-amaya.pdf" target="_blank" rel="noopener">Ver mi CV</a
+            ><a href="proyectos/tfg.html" target="_blank" rel="noopener">Ver mi TFG</a>
+          </div>
         </div>
         <div>
           <h3 class="mt-2 mb-3.5 text-[22px] tracking-[-0.01em]">Experiencia</h3>
           <dl class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2">
             <dt class="font-[680]">Tessera</dt>
-            <dd>Brand Specialist: marca, webs y CRM</dd>
+            <dd>Brand Specialist: marca, webs y CRM, desde junio de 2026</dd>
             <dt class="font-[680]">UDIT Media-Lab</dt>
-            <dd>Prácticas en el estudio de fotografía, 2024 a 2026</dd>
+            <dd>Asistente en el estudio de fotografía, 2024 a 2026</dd>
             <dt class="font-[680]">Cutfilms</dt>
-            <dd>Editor de vídeo, 2023</dd>
+            <dd>Prácticas de edición de vídeo, fotografía y diseño, 2023</dd>
             <dt class="font-[680]">TopChess</dt>
-            <dd>Editor de podcast, 2022</dd>
+            <dd>Luz, cámara y guion de un pódcast, 2022</dd>
           </dl>
           <h3 class="mt-9 mb-3.5 text-[22px] tracking-[-0.01em]">Formación</h3>
           <dl class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2">
@@ -292,7 +322,7 @@
         <!-- T-HUB -->
         <span class="at block" id="thub"></span>
         <section
-          class="th sticky top-[var(--stick,0px)] bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="th sticky top-[var(--stick,0px)] bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#202031] [--fg:#fff] lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div
             class="txt mb-[clamp(32px,4vw,60px)] grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] max-lg:grid-cols-1"
@@ -303,6 +333,9 @@
                 CRM interno de Tessera. Junta en un solo sitio lo que pasa entre el primer contacto con un
                 cliente y la factura: ventas, vacantes, candidatos y agenda del equipo.
               </p>
+              <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
+                <a href="proyectos/t-hub.html" target="_blank" rel="noopener">Ver el proceso</a>
+              </div>
             </div>
             <dl
               class="grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] content-end gap-x-5 gap-y-2 max-lg:mt-6"
@@ -481,34 +514,15 @@
           </div>
         </section>
 
-        <!-- LT Impulsa -->
+        <!-- Clientes: LT Impulsa y Plana -->
         <span class="at block" id="lt"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-impulsa px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#2359d8] [--fg:#fff] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="duo sticky top-[var(--stick,0px)] grid grid-cols-2 max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          aria-label="Webs para clientes"
         >
-          <div class="txt">
-            <h2>LT Impulsa</h2>
-            <p class="mt-4.5 max-w-[34em]">
-              Rediseño de la web de una asesoría digital. Los precios están a la vista y cada visitante marca
-              lo que necesita para ver su presupuesto al momento.
-            </p>
-            <dl
-              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
-            >
-              <dt class="font-[680]">Qué hice</dt>
-              <dd>Auditoría, sistema de marca, diseño en Figma y web</dd>
-              <dt class="font-[680]">Páginas</dt>
-              <dd>Inicio, empresas, autónomos, servicios y contacto</dd>
-              <dt class="font-[680]">Hecho con</dt>
-              <dd>Figma y WordPress con Bricks</dd>
-              <dt class="font-[680]">Año</dt>
-              <dd>2026, proyecto profesional en Tessera</dd>
-            </dl>
-            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
-              <a href="https://ltimpulsa.com" target="_blank" rel="noopener">Ver la web</a>
-            </div>
-          </div>
-          <div class="grid gap-4">
+          <article
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-impulsa px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#2359d8] [--fg:#fff]"
+          >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://ltimpulsa.com/"
@@ -533,15 +547,25 @@
                 tabindex="-1"
               ></video
             ></a>
-          </div>
-        </section>
-
-        <!-- Plana -->
-        <span class="at block" id="plana"></span>
-        <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,8fr)_minmax(0,5fr)] items-center gap-[clamp(28px,5vw,80px)] bg-plana px-gut py-[clamp(56px,8vw,120px)] text-plana-ink [--bg:#ffd65c] [--fg:#12263a] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
-        >
-          <div class="-order-1 grid gap-4 max-lg:order-0">
+            <div>
+              <h2 class="text-[clamp(34px,3.8vw,58px)]">LT Impulsa</h2>
+              <p class="mt-4 max-w-[34em]">
+                Rediseño de la web de una asesoría digital. Los precios están a la vista y cada visitante
+                marca lo que necesita para ver su presupuesto al momento.
+              </p>
+              <p class="mt-3 max-w-[34em]">
+                <b class="font-[680]">Qué hice</b> Auditoría, sistema de marca, diseño en Figma y web en
+                WordPress con Bricks.
+              </p>
+              <div class="links mt-6 flex flex-wrap gap-3 font-[650]">
+                <a href="https://ltimpulsa.com" target="_blank" rel="noopener">Ver la web</a>
+              </div>
+            </div>
+          </article>
+          <article
+            id="plana"
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-plana px-gut py-[clamp(56px,8vw,120px)] text-plana-ink [--bg:#ffd65c] [--fg:#12263a]"
+          >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
               href="https://beplana.com/"
@@ -566,29 +590,21 @@
                 tabindex="-1"
               ></video
             ></a>
-          </div>
-          <div class="txt">
-            <h2>Plana</h2>
-            <p class="mt-4.5 max-w-[34em]">
-              Web de un servicio de selección de personal a precio fijo. El precio es el mensaje, así que se
-              ve desde la primera pantalla y una calculadora compara el coste con el de una agencia.
-            </p>
-            <dl
-              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
-            >
-              <dt class="font-[680]">Qué hice</dt>
-              <dd>Desarrollo de la web para empresas y de la Comunidad para candidatos</dd>
-              <dt class="font-[680]">Incluye</dt>
-              <dd>Calculadora de ahorro, español e inglés, y acceso a un área de clientes</dd>
-              <dt class="font-[680]">Hecho con</dt>
-              <dd>HTML, CSS, JavaScript y anime.js, con Supabase</dd>
-              <dt class="font-[680]">Año</dt>
-              <dd>2026, proyecto profesional</dd>
-            </dl>
-            <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
-              <a href="https://beplana.com" target="_blank" rel="noopener">Ver la web</a>
+            <div>
+              <h2 class="text-[clamp(34px,3.8vw,58px)]">Plana</h2>
+              <p class="mt-4 max-w-[34em]">
+                Web de un servicio de selección de personal a precio fijo. El precio se ve desde la primera
+                pantalla y una calculadora lo compara con el de una agencia.
+              </p>
+              <p class="mt-3 max-w-[34em]">
+                <b class="font-[680]">Qué hice</b> Desarrollo de la web para empresas y de la Comunidad para
+                candidatos.
+              </p>
+              <div class="links mt-6 flex flex-wrap gap-3 font-[650]">
+                <a href="https://beplana.com" target="_blank" rel="noopener">Ver la web</a>
+              </div>
             </div>
-          </div>
+          </article>
         </section>
       </div>
 
@@ -607,12 +623,14 @@
               isotipo y pasé todo a teal y azul marino: logo, web, redes y documentos.
             </p>
             <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
-              <a href="#tresd">Ver la animación 3D</a>
+              <button id="todas" type="button">Ver las 29 piezas</button
+              ><a href="#tresd">Ver la animación 3D</a>
             </div>
           </div>
         </div>
-        <h3 class="mt-[clamp(48px,7vw,110px)] mb-[clamp(16px,2vw,28px)]">Logotipo e isotipo</h3>
-        <div class="grid grid-cols-2 gap-[clamp(10px,1.2vw,18px)] max-md:grid-cols-1">
+        <div
+          class="mt-[clamp(32px,4vw,64px)] grid grid-cols-3 gap-[clamp(10px,1.2vw,18px)] max-md:grid-cols-1"
+        >
           <button
             class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
             type="button"
@@ -649,22 +667,6 @@
             class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
             type="button"
             data-photo="marca"
-            data-tone="#587579"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-logo.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Versiones del logotipo de Tessera"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
             data-tone="#202031"
             data-ink="#fff"
           >
@@ -679,256 +681,257 @@
             />
           </button>
         </div>
-        <h3 class="mt-[clamp(48px,7vw,110px)] mb-[clamp(16px,2vw,28px)]">LinkedIn</h3>
-        <div class="-mx-gut grid gap-[clamp(10px,1.2vw,18px)]">
-          <div class="riel overflow-hidden" data-dir="1">
-            <div class="flex w-max gap-[clamp(10px,1.2vw,18px)]">
-              <button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#587579"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-uno-2026.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta Me uno a Tessera, versión de 2026"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#c8b06f"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-vacante-taller.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de vacante con una técnica en su taller"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#202031"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-uno-oro.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta Me uno a Tessera con degradado dorado"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#e5ebea"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-vacantes-2026.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta We are hiring con cuatro vacantes, versión de 2026"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#587579"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-bienvenida-teal.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de bienvenida en verde"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#c8b06f"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-vacantes.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta We are hiring con una lista de vacantes"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#202031"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-post-2026.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Publicación con la pregunta ¿Por qué un fondo puede profesionalizar tu empresa y tú no?"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#e5ebea"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-vacante-arquitecto.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de vacante de arquitecto junior"
-                />
-              </button>
+        <div class="mt-[clamp(10px,1.2vw,18px)]">
+          <div class="-mx-gut grid gap-[clamp(10px,1.2vw,18px)]">
+            <div class="riel overflow-hidden" data-dir="1">
+              <div class="flex w-max gap-[clamp(10px,1.2vw,18px)]">
+                <button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#587579"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-uno-2026.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta Me uno a Tessera, versión de 2026"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#c8b06f"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-vacante-taller.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de vacante con una técnica en su taller"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#202031"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-uno-oro.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta Me uno a Tessera con degradado dorado"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#e5ebea"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-vacantes-2026.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta We are hiring con cuatro vacantes, versión de 2026"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#587579"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-bienvenida-teal.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de bienvenida en verde"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#c8b06f"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-vacantes.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta We are hiring con una lista de vacantes"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#202031"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-post-2026.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Publicación con la pregunta ¿Por qué un fondo puede profesionalizar tu empresa y tú no?"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#e5ebea"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-vacante-arquitecto.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de vacante de arquitecto junior"
+                  />
+                </button>
+              </div>
             </div>
-          </div>
-          <div class="riel overflow-hidden" data-dir="-1">
-            <div class="flex w-max gap-[clamp(10px,1.2vw,18px)]">
-              <button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#c8b06f"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-post-fondo.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Publicación editorial con degradado"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#587579"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-bienvenida-2026.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de bienvenida, versión de 2026"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#e5ebea"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-vacante-parque.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de vacante de mantenimiento de infraestructuras verdes"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#202031"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-uno-navy.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta Me uno a Tessera en azul y teal"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#c8b06f"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-bienvenida-oro.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de bienvenida con degradado dorado"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#e5ebea"
-                data-ink="#202031"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-uno-blanco.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta Me uno a Tessera en blanco"
-                /></button
-              ><button
-                class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-                type="button"
-                data-photo="marca"
-                data-tone="#587579"
-                data-ink="#fff"
-              >
-                <img
-                  class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
-                  src="img/marca-bienvenida-navy.webp"
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tarjeta de bienvenida en azul marino"
-                />
-              </button>
+            <div class="riel overflow-hidden" data-dir="-1">
+              <div class="flex w-max gap-[clamp(10px,1.2vw,18px)]">
+                <button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#c8b06f"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-post-fondo.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Publicación editorial con degradado"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#587579"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-bienvenida-2026.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de bienvenida, versión de 2026"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#e5ebea"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-vacante-parque.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de vacante de mantenimiento de infraestructuras verdes"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#202031"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-uno-navy.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta Me uno a Tessera en azul y teal"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#c8b06f"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-bienvenida-oro.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de bienvenida con degradado dorado"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#e5ebea"
+                  data-ink="#202031"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-uno-blanco.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta Me uno a Tessera en blanco"
+                  /></button
+                ><button
+                  class="pieza block flex-none cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+                  type="button"
+                  data-photo="marca"
+                  data-tone="#587579"
+                  data-ink="#fff"
+                >
+                  <img
+                    class="h-[clamp(210px,25vw,400px)] w-auto max-w-none"
+                    src="img/marca-bienvenida-navy.webp"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Tarjeta de bienvenida en azul marino"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -951,109 +954,8 @@
             />
           </button>
         </div>
-        <h3 class="mt-[clamp(48px,7vw,110px)] mb-[clamp(16px,2vw,28px)]">Manual de marca, 56 páginas</h3>
-        <div class="grid grid-cols-3 gap-[clamp(10px,1.2vw,18px)] max-md:grid-cols-2">
-          <button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#587579"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-portada.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Portada del manual de identidad de marca"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#202031"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-color.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Página de colores corporativos del manual"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#e5ebea"
-            data-ink="#202031"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-iconos.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Página de iconografía del manual"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#587579"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-libreria.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Página de la librería de recursos gráficos"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#202031"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-linkedin.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Página del manual sobre LinkedIn"
-            /></button
-          ><button
-            class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
-            type="button"
-            data-photo="marca"
-            data-tone="#587579"
-            data-ink="#fff"
-          >
-            <img
-              class="w-full"
-              src="img/marca-manual-web.webp"
-              width="1282"
-              height="856"
-              loading="lazy"
-              decoding="async"
-              alt="Página del manual con la web de Tessera"
-            />
-          </button>
-        </div>
-        <h3 class="mt-[clamp(48px,7vw,110px)] mb-[clamp(16px,2vw,28px)]">Fotos y fondos de empresa</h3>
         <div
-          class="grid grid-cols-[minmax(0,1.69fr)_minmax(0,1fr)] gap-[clamp(10px,1.2vw,18px)] max-md:grid-cols-1"
+          class="mt-[clamp(10px,1.2vw,18px)] grid grid-cols-[minmax(0,1.69fr)_minmax(0,1fr)] gap-[clamp(10px,1.2vw,18px)] max-md:grid-cols-1"
         >
           <button
             class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
@@ -1108,6 +1010,126 @@
             </button>
           </div>
         </div>
+        <button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#587579"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-portada.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Portada del manual de identidad de marca"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#587579"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-logo.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Versiones del logotipo de Tessera"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#202031"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-color.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Página de colores corporativos del manual"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#e5ebea"
+          data-ink="#202031"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-iconos.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Página de iconografía del manual"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#587579"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-libreria.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Página de la librería de recursos gráficos"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#202031"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-linkedin.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Página del manual sobre LinkedIn"
+          /></button
+        ><button
+          hidden
+          class="pieza block cursor-pointer overflow-hidden rounded-[6px] border-0 bg-transparent p-0"
+          type="button"
+          data-photo="marca"
+          data-tone="#587579"
+          data-ink="#fff"
+        >
+          <img
+            class="w-full"
+            src="img/marca-manual-web.webp"
+            width="1282"
+            height="856"
+            loading="lazy"
+            decoding="async"
+            alt="Página del manual con la web de Tessera"
+          />
+        </button>
       </section>
 
       <!-- Índice de webs -->
@@ -1332,12 +1354,7 @@
             <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
               <a href="https://jaimemamalla.github.io/Ejercicio-web-de-barrio/" target="_blank" rel="noopener"
                 >Ver la web</a
-              ><a
-                href="https://github.com/Jaimemamalla/Ejercicio-web-de-barrio"
-                target="_blank"
-                rel="noopener"
-                >Código en GitHub</a
-              >
+              ><a href="proyectos/maximo-parra.html" target="_blank" rel="noopener">Ver el proceso</a>
             </div>
           </div>
           <div class="relative">
@@ -2032,6 +2049,7 @@
           class="fotos mt-[clamp(8px,1.2vw,18px)] columns-3 gap-x-[clamp(8px,1.2vw,18px)] max-md:columns-2"
         >
           <button
+            hidden
             class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#cbc8d4"
             data-ink="#1c1712"
@@ -2049,6 +2067,7 @@
               alt="Retrato con camisa blanca"
             /></button
           ><button
+            hidden
             class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#0b0b0c"
             data-ink="#ffffff"
@@ -2083,6 +2102,7 @@
               alt="Dos chicas frente a frente en una mesa, de noche"
             /></button
           ><button
+            hidden
             class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#256576"
             data-ink="#ffffff"
@@ -2185,6 +2205,7 @@
               alt="Retrato con luz magenta sobre fondo negro"
             /></button
           ><button
+            hidden
             class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#2a1509"
             data-ink="#ffae3d"
@@ -2219,6 +2240,7 @@
               alt="El Palacio Real reflejado en un charco"
             /></button
           ><button
+            hidden
             class="relative mt-0 mb-[clamp(8px,1.2vw,18px)] block w-full cursor-pointer break-inside-avoid overflow-hidden border-0 bg-foto p-0 text-left text-inherit [font:inherit]"
             data-tone="#1a0a0b"
             data-ink="#ff9382"
@@ -2236,6 +2258,9 @@
               alt="Retrato con luz roja sobre fondo negro"
             />
           </button>
+        </div>
+        <div class="links mt-8 flex flex-wrap gap-3 font-[650]">
+          <button id="fotos" type="button">Ver las 13 fotos</button>
         </div>
         <!-- Vídeo -->
         <div class="pt-[clamp(56px,8vw,120px)]" id="video">
@@ -2463,6 +2488,7 @@
       >
       <div class="links mt-7.5 flex flex-wrap items-center gap-3 font-[650]">
         <button id="copy" type="button" aria-live="polite">Copiar correo</button
+        ><a href="cv-jaime-amaya.pdf" target="_blank" rel="noopener">Ver mi CV</a
         ><a href="#inicio">Volver arriba</a>
       </div>
       <div class="social mt-8.5 flex gap-3.5">
@@ -2551,6 +2577,6 @@
       ></span>
     </dialog>
     <script src="js/vendor/lenis.js"></script>
-    <script src="js/main.js?v=21"></script>
+    <script src="js/main.js?v=22"></script>
   </body>
 </html>
