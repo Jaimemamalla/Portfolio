@@ -21,7 +21,7 @@
     <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/icono.png" />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=24" />
+    <link rel="stylesheet" href="css/styles.css?v=25" />
   </head>
   <body>
     <!-- Menú móvil -->
@@ -130,18 +130,18 @@
     </div>
     <!-- Menú fijo -->
     <nav
-      class="fijo fixed top-3 left-1/2 z-50 flex items-center gap-1 rounded-full bg-white p-1.5 text-[16px] font-[650] text-tinta shadow-[0_6px_28px_#0000002e] max-md:hidden"
+      class="fijo fixed top-3 left-1/2 z-50 flex w-max items-center gap-1 rounded-full bg-white p-1.5 text-[16px] font-[650] whitespace-nowrap text-tinta shadow-[0_6px_28px_#0000002e] max-md:hidden"
       id="fijo"
       aria-label="Menú fijo"
       inert
     >
-      <a class="rounded-full px-3.5 py-2 no-underline" href="#sobre">Sobre mí</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#tessera">Tessera</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#web">Web</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#tresd">3D</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#grafico">Gráfico</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#foto">Foto y vídeo</a
-      ><a class="rounded-full px-3.5 py-2 no-underline" href="#contacto">Contacto</a>
+      <a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#sobre">Sobre mí</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#tessera">Tessera</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#web">Web</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#tresd">3D</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#grafico">Gráfico</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#foto">Foto y vídeo</a
+      ><a class="flex min-h-11 items-center rounded-full px-3.5 no-underline" href="#contacto">Contacto</a>
     </nav>
     <!-- Portada -->
     <header
@@ -151,13 +151,13 @@
       <div class="top flex flex-wrap justify-between gap-x-7 py-4.5 font-semibold max-md:hidden">
         <a class="py-2.5 no-underline" href="#inicio">Inicio</a>
         <nav class="flex flex-wrap gap-x-6" aria-label="Principal">
-          <a class="py-2.5 no-underline" href="#sobre">Sobre mí</a
-          ><a class="py-2.5 no-underline" href="#tessera">Tessera</a
-          ><a class="py-2.5 no-underline" href="#web">Web</a
-          ><a class="py-2.5 no-underline" href="#tresd">3D</a
-          ><a class="py-2.5 no-underline" href="#grafico">Gráfico</a
-          ><a class="py-2.5 no-underline" href="#foto">Foto y vídeo</a
-          ><a class="py-2.5 no-underline" href="#contacto">Contacto</a>
+          <a class="min-w-11 py-2.5 text-center no-underline" href="#sobre">Sobre mí</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#tessera">Tessera</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#web">Web</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#tresd">3D</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#grafico">Gráfico</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#foto">Foto y vídeo</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#contacto">Contacto</a>
         </nav>
       </div>
       <img
@@ -192,7 +192,7 @@
     <main>
       <!-- Sobre mí -->
       <section
-        class="me grid grid-cols-2 gap-x-[clamp(28px,6vw,100px)] gap-y-7 bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#0d0807] [--fg:#fff] max-lg:grid-cols-1"
+        class="me grid grid-cols-2 gap-x-[clamp(28px,6vw,100px)] gap-y-7 bg-noche px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#0d0807] [--fg:#fff] max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)]"
         id="sobre"
       >
         <div>
@@ -245,7 +245,7 @@
       <div class="deck lg:motion-safe:bg-black">
         <span class="at block" id="tessera"></span>
         <section
-          class="tes sticky top-[var(--stick,0px)] bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="tes sticky top-[var(--stick,0px)] bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
           aria-label="Tessera"
         >
           <h2 class="text-[clamp(48px,10vw,170px)]"><span class="tess">Tessera</span></h2>
@@ -322,7 +322,7 @@
         <!-- T-HUB -->
         <span class="at block" id="thub"></span>
         <section
-          class="th sticky top-[var(--stick,0px)] bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#202031] [--fg:#fff] lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="th sticky top-[var(--stick,0px)] bg-thub px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#202031] [--fg:#fff] md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div
             class="txt mb-[clamp(32px,4vw,60px)] grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] max-lg:grid-cols-1"
@@ -412,7 +412,7 @@
         <!-- Web de Tessera -->
         <span class="at block" id="tweb"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-tessera px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#cfe0e0] [--fg:#14232e] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-tessera px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#cfe0e0] [--fg:#14232e] max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
             <h2>Web de <span class="tess">Tessera</span></h2>
@@ -469,7 +469,7 @@
         <!-- Mantenimiento -->
         <span class="at block" id="mantenimiento"></span>
         <section
-          class="mant sticky top-[var(--stick,0px)] bg-mantenimiento px-gut py-[clamp(56px,8vw,120px)] text-white lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="mant sticky top-[var(--stick,0px)] bg-mantenimiento px-gut py-[clamp(56px,8vw,120px)] text-white md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <h2 class="text-[clamp(31px,8.6vw,150px)]">Mantenimiento</h2>
           <p class="mt-4.5 max-w-[34em] text-[clamp(18px,1.5vw,22px)] leading-[1.4]">
@@ -522,7 +522,7 @@
           aria-label="Webs para clientes"
         >
           <article
-            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-impulsa px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#2359d8] [--fg:#fff]"
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-impulsa px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#2359d8] [--fg:#fff] md:pt-[clamp(96px,8vw,120px)]"
           >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
@@ -565,7 +565,7 @@
           </article>
           <article
             id="plana"
-            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-plana px-gut py-[clamp(56px,8vw,120px)] text-plana-ink [--bg:#ffd65c] [--fg:#12263a]"
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-plana px-gut py-[clamp(56px,8vw,120px)] text-plana-ink [--bg:#ffd65c] [--fg:#12263a] md:pt-[clamp(96px,8vw,120px)]"
           >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
@@ -611,7 +611,7 @@
 
       <!-- Marca Tessera -->
       <section
-        class="marca overflow-hidden bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#e5ebea] [--fg:#14232e]"
+        class="marca overflow-hidden bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#e5ebea] [--fg:#14232e] md:pt-[clamp(96px,8vw,120px)]"
         id="marca"
       >
         <div
@@ -1135,7 +1135,7 @@
 
       <!-- Índice de webs -->
       <section
-        class="idx relative bg-[var(--ibg,#fff)] px-gut py-[clamp(56px,8vw,120px)] text-[var(--ifg,var(--ink))] [transition:background-color_0.7s_var(--out),color_0.5s_var(--out)]"
+        class="idx relative bg-[var(--ibg,#fff)] px-gut py-[clamp(56px,8vw,120px)] text-[var(--ifg,var(--ink))] [transition:background-color_0.7s_var(--out),color_0.5s_var(--out)] md:pt-[clamp(96px,8vw,120px)]"
         id="web"
         aria-label="Índice de proyectos web"
       >
@@ -1332,7 +1332,7 @@
         <!-- Máximo Parra -->
         <span class="at block" id="maximo"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-maximo px-gut py-[clamp(56px,8vw,120px)] text-maximo-ink [--bg:#ffe0e0] [--fg:#8f0008] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-maximo px-gut py-[clamp(56px,8vw,120px)] text-maximo-ink [--bg:#ffe0e0] [--fg:#8f0008] max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
             <h2>Máximo Parra</h2>
@@ -1389,7 +1389,7 @@
         <!-- LEGO -->
         <span class="at block" id="lego"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-lego px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#c4090f] [--fg:#fff] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-lego px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:#c4090f] [--fg:#fff] max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
             <h2>LEGO</h2>
@@ -1447,7 +1447,7 @@
         <!-- NextRun -->
         <span class="at block" id="nextrun"></span>
         <section
-          class="nr sticky top-[var(--stick,0px)] block bg-nextrun px-gut pt-[clamp(56px,8vw,120px)] pb-0 text-white [--bg:#015c6f] [--fg:#fff] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="nr sticky top-[var(--stick,0px)] block bg-nextrun px-gut pt-[clamp(56px,8vw,120px)] pb-0 text-white [--bg:#015c6f] [--fg:#fff] md:pt-[clamp(96px,8vw,120px)] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt grid grid-cols-2 gap-x-[clamp(28px,5vw,80px)] max-lg:grid-cols-1">
             <div>
@@ -1648,7 +1648,7 @@
         <!-- 3D: Tessera Motion -->
         <span class="at block" id="tresd"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] overflow-hidden bg-motion px-gut py-[clamp(56px,8vw,120px)] text-motion-ink [--bg:#eafbff] [--fg:#1b2857] max-lg:grid-cols-1 lg:min-h-[100svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] overflow-hidden bg-motion px-gut py-[clamp(56px,8vw,120px)] text-motion-ink [--bg:#eafbff] [--fg:#1b2857] max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
             <h2><span class="tess">Tessera</span> Motion</h2>
@@ -1690,7 +1690,7 @@
         <!-- 3D: Yorokobu -->
         <span class="at block" id="yorokobu"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-yorokobu px-gut py-[clamp(56px,8vw,120px)] text-yorokobu-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-yorokobu px-gut py-[clamp(56px,8vw,120px)] text-yorokobu-ink max-lg:grid-cols-1 md:pt-[clamp(96px,8vw,120px)] lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
             <h2>Yorokobu</h2>
@@ -1749,7 +1749,7 @@
           aria-label="After y Air Jordan 1 Low"
         >
           <article
-            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-after px-gut py-[clamp(56px,8vw,100px)] text-after-ink"
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-after px-gut py-[clamp(56px,8vw,100px)] text-after-ink md:pt-[clamp(96px,8vw,120px)]"
           >
             <div class="flex items-end justify-end gap-[clamp(12px,1.6vw,26px)] lg:h-[min(46vh,42vw)]">
               <img
@@ -1793,11 +1793,11 @@
             </div>
           </article>
           <article
-            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-jordan px-gut py-[clamp(56px,8vw,100px)] text-jordan-ink"
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-jordan px-gut py-[clamp(56px,8vw,100px)] text-jordan-ink md:pt-[clamp(96px,8vw,120px)]"
             id="jordan"
           >
             <div
-              class="fan flex h-[var(--h)] gap-2.5 [--h:min(46vh,42vw)] max-lg:gap-1.5 max-lg:[--h:112vw]"
+              class="fan flex h-[var(--h)] gap-2.5 [--h:min(46vh,42vw)] max-lg:gap-1.5 max-lg:[--h:104vw]"
               id="fan"
             >
               <button
@@ -1859,7 +1859,7 @@
       </div>
 
       <!-- Diseño gráfico -->
-      <section class="gr py-[clamp(56px,8vw,120px)] pr-0 pl-gut" id="grafico">
+      <section class="gr py-[clamp(56px,8vw,120px)] pr-0 pl-gut md:pt-[clamp(96px,8vw,120px)]" id="grafico">
         <div class="hold">
           <div class="mb-[clamp(24px,3.5vw,48px)] flex flex-wrap items-end justify-between gap-4 pr-gut">
             <h2>Diseño gráfico</h2>
@@ -2292,7 +2292,7 @@
           <button id="fotos" type="button">Ver las 13 fotos</button>
         </div>
         <!-- Vídeo -->
-        <div class="pt-[clamp(56px,8vw,120px)]" id="video">
+        <div class="pt-[clamp(56px,8vw,120px)] md:pt-[clamp(96px,8vw,120px)]" id="video">
           <h2>Vídeo</h2>
           <div
             class="cine mt-[clamp(20px,3vw,44px)] grid grid-cols-3 gap-[clamp(10px,1.4vw,22px)] max-md:grid-cols-1 max-md:gap-6.5"
@@ -2506,12 +2506,12 @@
 
     <!-- Contacto -->
     <footer
-      class="end bg-rojo px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:var(--red)] [--fg:#fff]"
+      class="end bg-rojo px-gut py-[clamp(56px,8vw,120px)] text-white [--bg:var(--red)] [--fg:#fff] md:pt-[clamp(96px,8vw,120px)]"
       id="contacto"
     >
       <h2>¿Hablamos?</h2>
       <a
-        class="mt-7 inline-block text-[clamp(21px,4.6vw,62px)] leading-[1.1] font-[750] tracking-[-0.035em] wrap-anywhere [text-decoration-thickness:3px] [transition:letter-spacing_0.7s_var(--out)]! lg:hover:tracking-[-0.005em]"
+        class="mt-7 inline-block min-h-11 py-2.5 text-[clamp(min(21px,5.2vw),4.6vw,62px)] leading-[1.1] font-[750] tracking-[-0.035em] wrap-anywhere [text-decoration-thickness:3px] [transition:letter-spacing_0.7s_var(--out)]! lg:hover:tracking-[-0.005em]"
         href="mailto:jaimeamayasanchez02@gmail.com"
         >jaimeamayasanchez02@gmail.com</a
       >
@@ -2606,6 +2606,6 @@
       ></span>
     </dialog>
     <script src="js/vendor/lenis.js"></script>
-    <script src="js/main.js?v=24"></script>
+    <script src="js/main.js?v=25"></script>
   </body>
 </html>

@@ -605,3 +605,26 @@
 .sig-pro:focus-visible {
   font-stretch: 100%;
 }
+
+/* ===== Móvil en horizontal ===== */
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
+  .menu nav {
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    column-gap: 48px;
+  }
+  .menu nav a {
+    font-size: 12dvh;
+    line-height: 1.15;
+  }
+  .hero {
+    padding-top: 0;
+  }
+  .hero > img {
+    height: 130svh;
+    margin-top: -14svh;
+    object-fit: contain;
+  }
+}

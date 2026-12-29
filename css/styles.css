@@ -332,6 +332,9 @@
   .min-h-0 {
     min-height: 0px;
   }
+  .min-h-11 {
+    min-height: calc(var(--spacing) * 11);
+  }
   .min-h-\[100svh\] {
     min-height: 100svh;
   }
@@ -394,6 +397,9 @@
   }
   .min-w-0 {
     min-width: 0px;
+  }
+  .min-w-11 {
+    min-width: calc(var(--spacing) * 11);
   }
   .min-w-full {
     min-width: 100%;
@@ -792,9 +798,6 @@
   .py-1 {
     padding-block: var(--spacing);
   }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
-  }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
   }
@@ -900,9 +903,6 @@
   .text-\[clamp\(20px\,1\.9vw\,30px\)\] {
     font-size: clamp(20px, 1.9vw, 30px);
   }
-  .text-\[clamp\(21px\,4\.6vw\,62px\)\] {
-    font-size: clamp(21px, 4.6vw, 62px);
-  }
   .text-\[clamp\(22px\,3\.2vw\,52px\)\] {
     font-size: clamp(22px, 3.2vw, 52px);
   }
@@ -935,6 +935,9 @@
   }
   .text-\[clamp\(56px\,9vw\,150px\)\] {
     font-size: clamp(56px, 9vw, 150px);
+  }
+  .text-\[clamp\(min\(21px\,5\.2vw\)\,4\.6vw\,62px\)\] {
+    font-size: clamp(min(21px, 5.2vw), 4.6vw, 62px);
   }
   .leading-\[0\.9\] {
     --tw-leading: 0.9;
@@ -1399,8 +1402,8 @@
       --tw-leading: 1.35;
       line-height: 1.35;
     }
-    .max-lg\:\[--h\:112vw\] {
-      --h: 112vw;
+    .max-lg\:\[--h\:104vw\] {
+      --h: 104vw;
     }
   }
   @media (width < 761px) {
@@ -1695,6 +1698,9 @@
     }
     .md\:object-\[50\%_0\] {
       object-position: 50% 0;
+    }
+    .md\:pt-\[clamp\(96px\,8vw\,120px\)\] {
+      padding-top: clamp(96px, 8vw, 120px);
     }
   }
   @media (width >= 861px) {
@@ -2306,6 +2312,27 @@
 }
 .sig-pro:hover, .sig-pro:focus-visible {
   font-stretch: 100%;
+}
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
+  .menu nav {
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    column-gap: 48px;
+  }
+  .menu nav a {
+    font-size: 12dvh;
+    line-height: 1.15;
+  }
+  .hero {
+    padding-top: 0;
+  }
+  .hero > img {
+    height: 130svh;
+    margin-top: -14svh;
+    object-fit: contain;
+  }
 }
 @property --tw-pan-x {
   syntax: "*";

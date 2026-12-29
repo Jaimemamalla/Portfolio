@@ -55,7 +55,8 @@
     } else {
       h1.style.fontSize = "100px";
       const sum = words.reduce((a, w) => a + w.scrollWidth, 0);
-      h1.style.fontSize = Math.min((95 * h1.clientWidth) / sum, innerHeight * 0.42) + "px";
+      h1.style.fontSize =
+        Math.min(((innerWidth < 1000 ? 89 : 95) * h1.clientWidth) / sum, innerHeight * 0.42) + "px";
     }
     for (const l of letters) {
       const r = l.el.getBoundingClientRect();
