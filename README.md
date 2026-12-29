@@ -9,8 +9,9 @@ Web personal con proyectos web, diseño gráfico, 3D, fotografía y vídeo. HTML
 - `css/styles.css`: lo genera Tailwind. No se toca a mano
 - `js/main.js`: nombre interactivo, índice, franjas, visor, menús y botones
 - `proyectos/t-hub.html`, `maximo-parra.html` y `tfg.html`: páginas con el proceso de cada proyecto
+- `en/`: la misma web en inglés, con sus tres páginas de proceso. Usa los mismos estilos, imágenes y JavaScript
 - `js/proyecto.js`: movimiento de esas tres páginas
-- `cv-jaime-amaya.pdf`: CV que se abre desde los botones. Para cambiarlo, sustitúyelo con el mismo nombre
+- `cv-jaime-amaya.pdf` y `cv-jaime-amaya-en.pdf`: CV en español y en inglés, que se abre desde los botones. Para cambiarlo, sustitúyelo con el mismo nombre
 - `img/`, `video/`, `fonts/`: imágenes, vídeos y tipografías
 
 ## Editar los estilos
@@ -23,6 +24,10 @@ Hace falta [Node.js](https://nodejs.org).
 Puntos de corte: `md` desde 761 px, `lg` desde 861 px y `xl` desde 901 px. `max-md`, `max-lg` y `max-xl` son lo contrario.
 
 Los colores tienen el nombre de cada proyecto (`bg-tessera`, `text-tessera-ink`) y `gut` es el margen lateral de la web (`px-gut`).
+
+## Cambiar un texto
+
+Cada idioma tiene su propio archivo. Si cambias algo en `index.html` o en `proyectos/`, cámbialo también en el mismo archivo dentro de `en/`.
 
 ## Previews de las webs
 
@@ -50,7 +55,7 @@ Abre `index.html` en el navegador, o usa Live Server en Visual Studio Code.
 
 1. Compra el dominio y, en Settings, Pages, escríbelo en Custom domain.
 2. En la web donde lo compraste, crea los registros DNS que indica GitHub.
-3. Cuando funcione, activa Enforce HTTPS y cambia `https://jaimemamalla.github.io/Portfolio/` por el dominio nuevo en la cabecera de `index.html` y de las páginas de `proyectos/`.
+3. Cuando funcione, activa Enforce HTTPS y cambia `https://jaimemamalla.github.io/Portfolio/` por el dominio nuevo en la cabecera de `index.html`, de las páginas de `proyectos/` y de las de `en/`.
 
 ## Cambiar la foto de portada
 

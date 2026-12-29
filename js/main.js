@@ -10,6 +10,11 @@
 
   const ease = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
 
+  /* ---------- Idioma ---------- */
+  const english = document.documentElement.lang === "en";
+  const t = (es, en) => (english ? en : es);
+  const root = t("", "../");
+
   /* ---------- Scroll ---------- */
   const lenis =
     !calm && window.Lenis
@@ -130,9 +135,9 @@
       if (peek.classList.contains("none")) return peek.replaceChildren();
       const el = document.createElement(clip ? "video" : "img");
       if (clip) {
-        el.poster = `img/vista-${clip}.webp`;
+        el.poster = `${root}img/vista-${clip}.webp`;
         el.muted = el.loop = el.playsInline = true;
-        el.src = `video/web-${clip}.mp4`;
+        el.src = `${root}video/web-${clip}.mp4`;
         if (!calm) el.play().catch(() => {});
       } else {
         el.src = image;
@@ -314,7 +319,7 @@
     const hand = $(".mano", viewer);
     const out = $(".fuera", viewer);
     const photos = $$("[data-photo]");
-    const words = { marca: "Pieza", thub: "Pantalla" };
+    const words = { marca: t("Pieza", "Piece"), thub: t("Pantalla", "Screen") };
     const films = $$("[data-video]");
     const curve = "cubic-bezier(.16,1,.3,1)";
     let group = photos;
@@ -363,7 +368,7 @@
       viewer.style.setProperty("--vb", item.dataset.tone);
       viewer.style.setProperty("--vf", item.dataset.ink);
       $(".cuenta", viewer).textContent =
-        `${item.dataset.video ? "Vídeo" : words[item.dataset.photo] || "Foto"} ${at + 1} de ${group.length}`;
+        `${item.dataset.video ? t("Vídeo", "Video") : words[item.dataset.photo] || t("Foto", "Photo")} ${at + 1} ${t("de", "of")} ${group.length}`;
       const name = item.dataset.title || "";
       let n = 0;
       title.hidden = !name;
@@ -448,7 +453,10 @@
         ...group.map((g, i) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.setAttribute("aria-label", g.dataset.title ? "Ver " + g.dataset.title : `Ver foto ${i + 1}`);
+          b.setAttribute(
+            "aria-label",
+            g.dataset.title ? t("Ver ", "View ") + g.dataset.title : t("Ver foto ", "View photo ") + (i + 1),
+          );
           const m = new Image();
           m.src = thumb(g).src;
           m.alt = "";
@@ -548,7 +556,7 @@
       hgx = e.clientX;
       hgy = e.clientY;
       if (!hand.classList.contains("on")) [hx, hy] = [hgx, hgy];
-      hand.textContent = side(e) < 0 ? "Anterior" : "Siguiente";
+      hand.textContent = side(e) < 0 ? t("Anterior", "Previous") : t("Siguiente", "Next");
       hand.classList.add("on");
       if (!handLoop) handLoop = requestAnimationFrame(moveHand);
     });
@@ -584,7 +592,7 @@
     menu.classList.toggle("open-menu", on);
     menu.inert = !on;
     burger.setAttribute("aria-expanded", on);
-    burger.setAttribute("aria-label", on ? "Cerrar menú" : "Abrir menú");
+    burger.setAttribute("aria-label", on ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu"));
     document.documentElement.style.overflow = on ? "hidden" : "";
     lenis?.[on ? "stop" : "start"]();
   };
@@ -682,7 +690,9 @@
   }
 
   const sound = $("#sound");
-  film.addEventListener("volumechange", () => label(sound, film.muted ? "Activar sonido" : "Quitar sonido"));
+  film.addEventListener("volumechange", () =>
+    label(sound, film.muted ? t("Activar sonido", "Sound on") : t("Quitar sonido", "Sound off")),
+  );
   sound.addEventListener("click", () => {
     film.muted = !film.muted;
     film.play().catch(() => {});
@@ -695,11 +705,11 @@
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("jaimeamayasanchez02@gmail.com");
-      label(copy, "Correo copiado");
+      label(copy, t("Correo copiado", "Email copied"));
     } catch {
-      label(copy, "Selecciónalo arriba");
+      label(copy, t("Selecciónalo arriba", "Select it above"));
     }
-    setTimeout(() => label(copy, "Copiar correo"), 2200);
+    setTimeout(() => label(copy, t("Copiar correo", "Copy email")), 2200);
   });
 
   /* ---------- Entrada de textos e imágenes ---------- */

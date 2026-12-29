@@ -18,10 +18,12 @@
     <meta property="og:image:alt" content="Jaime Amaya, diseño web y UX/UI" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://jaimemamalla.github.io/Portfolio/" />
+    <link rel="alternate" hreflang="es" href="https://jaimemamalla.github.io/Portfolio/" />
+    <link rel="alternate" hreflang="en" href="https://jaimemamalla.github.io/Portfolio/en/" />
     <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/icono.png" />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=25" />
+    <link rel="stylesheet" href="css/styles.css?v=26" />
   </head>
   <body>
     <!-- Menú móvil -->
@@ -89,6 +91,13 @@
       </nav>
       <div class="social mt-8.5 flex gap-3.5 max-md:mt-0">
         <a
+          class="grid h-15 place-items-center rounded-full border-2 border-solid border-white px-6 text-[17px] font-[650] text-white no-underline"
+          href="en/index.html"
+          lang="en"
+          hreflang="en"
+          >English</a
+        >
+        <a
           class="grid h-15 w-15 place-items-center rounded-full border-2 border-solid border-white text-white [transition:background_0.4s_var(--out),color_0.4s_var(--out),transform_0.5s_var(--out)] hover:[transform:translateY(-5px)] hover:bg-white hover:text-rojo focus-visible:[transform:translateY(-5px)] focus-visible:bg-white focus-visible:text-rojo"
           href="https://www.linkedin.com/in/jaime-amaya-s%C3%A1nchez-43126227a/"
           aria-label="LinkedIn de Jaime Amaya"
@@ -149,15 +158,21 @@
       id="inicio"
     >
       <div class="top flex flex-wrap justify-between gap-x-7 py-4.5 font-semibold max-md:hidden">
-        <a class="py-2.5 no-underline" href="#inicio">Inicio</a>
-        <nav class="flex flex-wrap gap-x-6" aria-label="Principal">
+        <a class="py-2.5 no-underline max-[900px]:hidden" href="#inicio">Inicio</a>
+        <nav
+          class="flex flex-wrap gap-x-6 max-[900px]:w-full max-[900px]:justify-between max-[900px]:gap-x-2"
+          aria-label="Principal"
+        >
           <a class="min-w-11 py-2.5 text-center no-underline" href="#sobre">Sobre mí</a
           ><a class="min-w-11 py-2.5 text-center no-underline" href="#tessera">Tessera</a
           ><a class="min-w-11 py-2.5 text-center no-underline" href="#web">Web</a
           ><a class="min-w-11 py-2.5 text-center no-underline" href="#tresd">3D</a
           ><a class="min-w-11 py-2.5 text-center no-underline" href="#grafico">Gráfico</a
           ><a class="min-w-11 py-2.5 text-center no-underline" href="#foto">Foto y vídeo</a
-          ><a class="min-w-11 py-2.5 text-center no-underline" href="#contacto">Contacto</a>
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="#contacto">Contacto</a
+          ><a class="min-w-11 py-2.5 text-center no-underline" href="en/index.html" lang="en" hreflang="en"
+            >English</a
+          >
         </nav>
       </div>
       <img
@@ -198,12 +213,12 @@
         <div>
           <h2>Sobre mí</h2>
           <p class="mt-5 max-w-[34em]">
-            Mi primera formación fue en fotografía e iluminación. Después llegaron el diseño gráfico y el
-            código, y hoy junto las tres cosas en cada proyecto.
+            Empecé con una cámara y unos focos: estudié fotografía e iluminación y pasé por algún rodaje.
+            Luego me fui al diseño y al código, y ahora lo junto todo.
           </p>
           <p class="mt-5 max-w-[34em]">
-            Ahora me centro en UX/UI y desarrollo web. Estoy en 4º de carrera y preparo mi TFG, una app de
-            entrenamiento y nutrición.
+            Lo mío es el UX/UI y el desarrollo web. Trabajo en Tessera mientras termino 4º de carrera, y para
+            el TFG estoy haciendo una app de entrenamiento y nutrición.
           </p>
           <div class="links mt-6.5 flex flex-wrap gap-3 font-[650]">
             <a href="cv-jaime-amaya.pdf" target="_blank" rel="noopener">Ver mi CV</a
@@ -2606,6 +2621,6 @@
       ></span>
     </dialog>
     <script src="js/vendor/lenis.js"></script>
-    <script src="js/main.js?v=25"></script>
+    <script src="js/main.js?v=26"></script>
   </body>
 </html>

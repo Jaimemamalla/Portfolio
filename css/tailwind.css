@@ -4,6 +4,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../index.html";
 @source "../proyectos/*.html";
+@source "../en/**/*.html";
 
 @font-face {
   font-family: "Anybody";
