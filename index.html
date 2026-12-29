@@ -21,7 +21,7 @@
     <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/icono.png" />
     <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=22" />
+    <link rel="stylesheet" href="css/styles.css?v=24" />
   </head>
   <body>
     <!-- Menú móvil -->
@@ -248,7 +248,7 @@
           class="tes sticky top-[var(--stick,0px)] bg-bruma px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink lg:min-h-[100svh] lg:content-center lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
           aria-label="Tessera"
         >
-          <h2 class="text-[clamp(48px,10vw,170px)]">Tessera</h2>
+          <h2 class="text-[clamp(48px,10vw,170px)]"><span class="tess">Tessera</span></h2>
           <p
             class="mt-4 mb-[clamp(20px,3.6vh,44px)] max-w-[34em] text-[clamp(18px,1.5vw,23px)] leading-[1.35]"
           >
@@ -415,7 +415,7 @@
           class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-tessera px-gut py-[clamp(56px,8vw,120px)] text-tessera-ink [--bg:#cfe0e0] [--fg:#14232e] max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
-            <h2>Web de Tessera</h2>
+            <h2>Web de <span class="tess">Tessera</span></h2>
             <p class="mt-4.5 max-w-[34em]">
               Web corporativa de Tessera, consultora de finanzas y capital humano para pymes y startups. El
               vídeo de la ciudad acompaña la portada y sigue detrás de la presentación del equipo.
@@ -447,7 +447,7 @@
               rel="noopener"
               ><b
                 class="absolute inset-0 grid place-content-center p-[6%] text-center font-titulo text-[clamp(22px,3.2vw,52px)] leading-[1] font-extrabold font-stretch-112%"
-                >Tessera</b
+                ><span class="tess">Tessera</span></b
               ><video
                 class="absolute inset-0 h-full w-full object-cover"
                 data-play
@@ -617,7 +617,7 @@
         <div
           class="cab-marca grid grid-cols-[minmax(0,7fr)_minmax(0,6fr)] items-end gap-x-[clamp(28px,5vw,80px)] gap-y-6 max-lg:grid-cols-1"
         >
-          <h2 class="text-[clamp(44px,9vw,150px)]">Marca Tessera</h2>
+          <h2 class="text-[clamp(44px,9vw,150px)]">Marca <span class="tess">Tessera</span></h2>
           <div>
             <p class="max-w-[34em] text-[clamp(18px,1.5vw,22px)] leading-[1.4]">
               En 2026 Tessera buscaba una imagen más seria. Dejé atrás los dorados y los rojos, redibujé el
@@ -1185,7 +1185,7 @@
               data-clip="tessera"
               ><b
                 class="relative z-1 font-titulo text-[clamp(34px,min(5.6vw,7.3vh),92px)] leading-[1.04] font-extrabold tracking-[-0.02em] font-stretch-70% [transition:font-stretch_0.7s_var(--out)] max-xl:text-[clamp(34px,10vw,64px)] xl:block xl:text-[max(34px,min(4.2vw,7vh))] xl:whitespace-nowrap"
-                >Tessera</b
+                ><span class="tess">Tessera</span></b
               ><span
                 class="relative z-1 text-[16px] whitespace-nowrap xl:grid xl:[grid-template-rows:0fr] xl:text-[clamp(17px,1.4vw,22px)] xl:opacity-0 xl:[transition:grid-template-rows_0.6s_var(--out),opacity_0.35s_ease]"
                 ><small class="[font-size:inherit] xl:min-h-0 xl:overflow-hidden xl:pl-0.5"
@@ -1508,11 +1508,11 @@
         <!-- Buenos Aires Trap, Albacete y 404s to Mars -->
         <span class="at block" id="mas"></span>
         <section
-          class="four sticky top-[var(--stick,0px)] grid grid-cols-[1fr_1fr] max-md:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="four sticky top-[var(--stick,0px)] grid grid-cols-3 max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
           aria-label="Más proyectos web"
         >
           <article
-            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-trap px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#4a1a9e] [--fg:#fff]"
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-trap px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#4a1a9e] [--fg:#fff] lg:justify-center"
           >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
@@ -1556,7 +1556,7 @@
             </div>
           </article>
           <article
-            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-albacete px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#0a55b0] [--fg:#fff]"
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-albacete px-gut py-[clamp(32px,4.4vw,68px)] text-white [--bg:#0a55b0] [--fg:#fff] lg:justify-center"
           >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
@@ -1600,7 +1600,7 @@
             </div>
           </article>
           <article
-            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-mars px-gut py-[clamp(32px,4.4vw,68px)] text-mars-ink [--bg:#000405] [--fg:#7dffab] lg:col-span-full lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-[clamp(28px,4.4vw,72px)]"
+            class="flex flex-col justify-between gap-[clamp(24px,4vw,56px)] bg-mars px-gut py-[clamp(32px,4.4vw,68px)] text-mars-ink [--bg:#000405] [--fg:#7dffab] lg:justify-center"
           >
             <a
               class="live relative isolate block aspect-8/5 w-full overflow-hidden rounded-[8px] bg-[#0000002b] no-underline"
@@ -1651,7 +1651,7 @@
           class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] overflow-hidden bg-motion px-gut py-[clamp(56px,8vw,120px)] text-motion-ink [--bg:#eafbff] [--fg:#1b2857] max-lg:grid-cols-1 lg:min-h-[100svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
         >
           <div class="txt">
-            <h2>Tessera Motion</h2>
+            <h2><span class="tess">Tessera</span> Motion</h2>
             <p class="mt-4.5 max-w-[34em]">
               Pieza de identidad en 3D para Tessera. Las gráficas se rompen, sus trozos levantan la T y la T
               estalla para dejar el logotipo.
@@ -1742,130 +1742,119 @@
             />
           </div>
         </section>
-        <!-- 3D: After -->
+        <!-- 3D: After y Air Jordan -->
         <span class="at block" id="after"></span>
         <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-after px-gut py-[clamp(56px,8vw,120px)] text-after-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          class="duo sticky top-[var(--stick,0px)] grid grid-cols-2 max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
+          aria-label="After y Air Jordan 1 Low"
         >
-          <div class="txt">
-            <h2>After</h2>
-            <p class="mt-4.5 max-w-[34em]">
-              Gafas de sol y campaña para una marca inventada, entre la moda urbana y la música electrónica.
-              Montura gruesa de líneas rectas y patillas anchas que llevan el nombre.
-            </p>
-            <dl
-              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
-            >
-              <dt class="font-[680]">Qué hice</dt>
-              <dd>Marca, modelado, iluminación y cartel</dd>
-              <dt class="font-[680]">Hecho con</dt>
-              <dd>Cinema 4D, y ChatGPT para poner las gafas al modelo</dd>
-              <dt class="font-[680]">Año</dt>
-              <dd>2026, práctica de UDIT</dd>
-            </dl>
-            <p class="mt-4.5 max-w-[34em] font-[650]">
-              Pasa el ratón o el dedo por las gafas para ver el modelo sin color.
-            </p>
-          </div>
-          <div class="flex items-end justify-end gap-[clamp(12px,1.6vw,26px)]">
-            <img
-              class="block aspect-27/32 h-auto w-full min-w-0 flex-[1_1_0] object-cover"
-              src="img/after-cartel.webp"
-              width="1080"
-              height="1280"
-              decoding="async"
-              alt="Cartel de After, un chico con gafas blancas de cristales verdes entre luces de neón"
-            />
-            <div
-              class="wipe relative min-w-0 flex-[1_1_0] cursor-ew-resize touch-pan-y overflow-hidden [--cut:55%] [transition:--cut_0.55s_cubic-bezier(0.2,0.8,0.2,1)]"
-            >
-              <img
-                class="block aspect-27/32 h-auto w-full object-cover object-[50%_47%]"
-                src="img/after-render.webp"
-                width="1080"
-                height="1920"
-                decoding="async"
-                alt="Render de las gafas After"
-              /><img
-                class="absolute inset-0 block aspect-27/32 h-full w-full object-cover object-[50%_47%] [clip-path:inset(0_0_0_var(--cut))]"
-                src="img/after-modelo.webp"
-                width="1080"
-                height="1920"
-                decoding="async"
-                alt="Las mismas gafas sin materiales"
-              />
-            </div>
-          </div>
-        </section>
-        <!-- 3D: Air Jordan -->
-        <span class="at block" id="jordan"></span>
-        <section
-          class="case sticky top-[var(--stick,0px)] grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5vw,80px)] bg-jordan px-gut py-[clamp(56px,8vw,120px)] text-jordan-ink max-lg:grid-cols-1 lg:min-h-[100svh] lg:motion-safe:origin-bottom lg:motion-safe:[transform:scale(calc(1_-_var(--p)_*_0.07))] lg:motion-safe:will-change-transform lg:motion-safe:[--p:0]"
-        >
-          <div class="txt">
-            <h2>Air Jordan 1 Low</h2>
-            <p class="mt-4.5 max-w-[34em]">
-              Campaña para redes con la zapatilla en 3D. Cada pieza cambia la luz y el encuadre: un foco de
-              escenario, una oferta sobre rojo y un montón de pares en la sombra.
-            </p>
-            <dl
-              class="mt-6.5 grid grid-cols-[clamp(92px,24vw,9em)_minmax(0,1fr)] gap-x-5 gap-y-2 text-[16px]"
-            >
-              <dt class="font-[680]">Qué hice</dt>
-              <dd>Renders, composición y diseño de las piezas</dd>
-              <dt class="font-[680]">Formato</dt>
-              <dd>Vertical, para historias</dd>
-              <dt class="font-[680]">Marca</dt>
-              <dd>Pieza no oficial, sin relación con Nike</dd>
-            </dl>
-          </div>
-          <div
-            class="fan flex h-[var(--h)] justify-end gap-2.5 [--h:min(74vh,660px)] max-lg:gap-1.5 max-lg:[--h:112vw]"
-            id="fan"
+          <article
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-after px-gut py-[clamp(56px,8vw,100px)] text-after-ink"
           >
-            <button
-              class="sel min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
-              type="button"
-              aria-label="Ver la pieza 1"
-            >
+            <div class="flex items-end justify-end gap-[clamp(12px,1.6vw,26px)] lg:h-[min(46vh,42vw)]">
               <img
-                class="block h-full w-full object-cover"
-                src="img/jordan-1.webp"
-                width="800"
-                height="1422"
+                class="block aspect-27/32 h-auto w-full min-w-0 flex-[1_1_0] object-cover lg:max-h-[46vh]"
+                src="img/after-cartel.webp"
+                width="1080"
+                height="1280"
                 decoding="async"
-                alt="Zapatilla bajo un foco de escenario"
+                alt="Cartel de After, un chico con gafas blancas de cristales verdes entre luces de neón"
               />
-            </button>
-            <button
-              class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
-              type="button"
-              aria-label="Ver la pieza 2"
+              <div
+                class="wipe relative min-w-0 flex-[1_1_0] cursor-ew-resize touch-pan-y overflow-hidden [--cut:55%] [transition:--cut_0.55s_cubic-bezier(0.2,0.8,0.2,1)]"
+              >
+                <img
+                  class="block aspect-27/32 h-auto w-full object-cover object-[50%_47%] lg:max-h-[46vh]"
+                  src="img/after-render.webp"
+                  width="1080"
+                  height="1920"
+                  decoding="async"
+                  alt="Render de las gafas After"
+                /><img
+                  class="absolute inset-0 block aspect-27/32 h-full w-full object-cover object-[50%_47%] [clip-path:inset(0_0_0_var(--cut))] lg:max-h-[46vh]"
+                  src="img/after-modelo.webp"
+                  width="1080"
+                  height="1920"
+                  decoding="async"
+                  alt="Las mismas gafas sin materiales"
+                />
+              </div>
+            </div>
+            <div>
+              <h2 class="text-[clamp(34px,3.8vw,58px)]">After</h2>
+              <p class="mt-4 max-w-[34em]">
+                Gafas de sol y campaña para una marca inventada, entre la moda urbana y la música electrónica.
+                Pasa el ratón o el dedo por las gafas para ver el modelo sin color.
+              </p>
+              <p class="mt-3 max-w-[34em]">
+                <b class="font-[680]">Qué hice</b> Marca, modelado, iluminación y cartel en Cinema 4D, y
+                ChatGPT para poner las gafas al modelo.
+              </p>
+            </div>
+          </article>
+          <article
+            class="flex flex-col justify-center gap-[clamp(22px,3vh,36px)] bg-jordan px-gut py-[clamp(56px,8vw,100px)] text-jordan-ink"
+            id="jordan"
+          >
+            <div
+              class="fan flex h-[var(--h)] gap-2.5 [--h:min(46vh,42vw)] max-lg:gap-1.5 max-lg:[--h:112vw]"
+              id="fan"
             >
-              <img
-                class="block h-full w-full object-cover"
-                src="img/jordan-2.webp"
-                width="800"
-                height="1500"
-                decoding="async"
-                alt="Zapatilla sobre fondo rojo con las letras de Nike"
-              />
-            </button>
-            <button
-              class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
-              type="button"
-              aria-label="Ver la pieza 3"
-            >
-              <img
-                class="block h-full w-full object-cover"
-                src="img/jordan-3.webp"
-                width="800"
-                height="1500"
-                decoding="async"
-                alt="Montón de zapatillas en la sombra"
-              />
-            </button>
-          </div>
+              <button
+                class="sel min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+                type="button"
+                aria-label="Ver la pieza 1"
+              >
+                <img
+                  class="block h-full w-full object-cover"
+                  src="img/jordan-1.webp"
+                  width="800"
+                  height="1422"
+                  decoding="async"
+                  alt="Zapatilla bajo un foco de escenario"
+                />
+              </button>
+              <button
+                class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+                type="button"
+                aria-label="Ver la pieza 2"
+              >
+                <img
+                  class="block h-full w-full object-cover"
+                  src="img/jordan-2.webp"
+                  width="800"
+                  height="1500"
+                  decoding="async"
+                  alt="Zapatilla sobre fondo rojo con las letras de Nike"
+                />
+              </button>
+              <button
+                class="min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden rounded-[4px] border-0 bg-transparent p-0 [transition:flex-basis_0.8s_var(--out),flex-grow_0.8s_var(--out)]"
+                type="button"
+                aria-label="Ver la pieza 3"
+              >
+                <img
+                  class="block h-full w-full object-cover"
+                  src="img/jordan-3.webp"
+                  width="800"
+                  height="1500"
+                  decoding="async"
+                  alt="Montón de zapatillas en la sombra"
+                />
+              </button>
+            </div>
+            <div>
+              <h2 class="text-[clamp(34px,3.8vw,58px)]">Air Jordan 1 Low</h2>
+              <p class="mt-4 max-w-[34em]">
+                Campaña para historias con la zapatilla en 3D. Cada pieza cambia la luz y el encuadre: un foco
+                de escenario, una oferta sobre rojo y un montón de pares en la sombra.
+              </p>
+              <p class="mt-3 max-w-[34em]">
+                <b class="font-[680]">Qué hice</b> Renders, composición y diseño. Pieza no oficial, sin
+                relación con Nike.
+              </p>
+            </div>
+          </article>
         </section>
       </div>
 
@@ -2066,7 +2055,7 @@
       >
         <figure class="open relative -mx-gut overflow-hidden">
           <img
-            class="h-[min(100vh,72vw)] w-full object-cover will-change-transform [transition:scale_1.4s_var(--out)]"
+            class="h-[min(78vh,72vw)] w-full object-cover will-change-transform [transition:scale_1.4s_var(--out)]"
             src="img/foto-arco.webp"
             width="1200"
             height="973"
@@ -2315,7 +2304,6 @@
               data-ink="#ffd9a0"
               type="button"
               data-video="https://www.youtube-nocookie.com/embed/bKX7_HELJZQ?autoplay=1"
-              aria-label="Reproducir: Al Niño Dios, Carlos Baute"
             >
               <img
                 class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
@@ -2326,6 +2314,7 @@
                 decoding="async"
                 alt=""
               /><span class="relative block bg-noche pt-3.5"
+                ><span class="sr-only">Reproducir </span
                 ><b class="block text-[17px] leading-[1.4]">Al Niño Dios, Carlos Baute</b
                 ><small class="block text-[17px] leading-[1.4] opacity-80"
                   >Videoclip, técnico de iluminación</small
@@ -2338,7 +2327,6 @@
               data-ink="#ff7468"
               type="button"
               data-video="https://www-ccv.adobe.io/v1/player/ccv/KfLjf3wGQXz/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
-              aria-label="Reproducir: Tal vez merezca La Pena"
             >
               <img
                 class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
@@ -2349,6 +2337,7 @@
                 decoding="async"
                 alt=""
               /><span class="relative block bg-noche pt-3.5"
+                ><span class="sr-only">Reproducir </span
                 ><b class="block text-[17px] leading-[1.4]">Tal vez merezca La Pena</b
                 ><small class="block text-[17px] leading-[1.4] opacity-80"
                   >Corto personal basado en una historia real</small
@@ -2361,7 +2350,6 @@
               data-ink="#ffffff"
               type="button"
               data-video="https://www-ccv.adobe.io/v1/player/ccv/8hmc3bMHtHf/embed?bgcolor=%23000000&amp;autoplay=true&amp;api_key=BehancePro2View"
-              aria-label="Reproducir: Opel Zafira"
             >
               <img
                 class="block aspect-16/9 h-auto w-full object-cover [transition:transform_1.1s_var(--out)]"
@@ -2372,6 +2360,7 @@
                 decoding="async"
                 alt=""
               /><span class="relative block bg-noche pt-3.5"
+                ><span class="sr-only">Reproducir </span
                 ><b class="block text-[17px] leading-[1.4]">Opel Zafira</b
                 ><small class="block text-[17px] leading-[1.4] opacity-80">Grabación y edición</small></span
               >
@@ -2617,6 +2606,6 @@
       ></span>
     </dialog>
     <script src="js/vendor/lenis.js"></script>
-    <script src="js/main.js?v=22"></script>
+    <script src="js/main.js?v=24"></script>
   </body>
 </html>

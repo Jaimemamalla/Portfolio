@@ -13,6 +13,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Ailerons";
+  src: url("../fonts/ailerons.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Schibsted Grotesk";
   src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
   font-weight: 400 900;
@@ -271,6 +276,18 @@
 }
 
 /* ===== Tessera ===== */
+.tess {
+  font-family: "Ailerons", "Anybody", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  margin-left: -0.08em;
+  white-space: nowrap;
+  transition: letter-spacing 0.7s var(--out);
+}
+.idx a.on .tess {
+  letter-spacing: 0.08em;
+}
 .tes a:hover b,
 .tes a:focus-visible b {
   font-stretch: 112%;

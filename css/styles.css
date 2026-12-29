@@ -48,6 +48,17 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
   .absolute {
     position: absolute;
   }
@@ -297,8 +308,8 @@
   .h-\[max\(620px\,100svh\)\] {
     height: max(620px, 100svh);
   }
-  .h-\[min\(100vh\,72vw\)\] {
-    height: min(100vh, 72vw);
+  .h-\[min\(78vh\,72vw\)\] {
+    height: min(78vh, 72vw);
   }
   .h-\[var\(--h\)\] {
     height: var(--h);
@@ -444,9 +455,6 @@
   }
   .grid-cols-7 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-  .grid-cols-\[1fr_1fr\] {
-    grid-template-columns: 1fr 1fr;
   }
   .grid-cols-\[clamp\(92px\,24vw\,8em\)_minmax\(0\,1fr\)\] {
     grid-template-columns: clamp(92px, 24vw, 8em) minmax(0,1fr);
@@ -798,6 +806,9 @@
   }
   .py-\[clamp\(32px\,4\.4vw\,68px\)\] {
     padding-block: clamp(32px, 4.4vw, 68px);
+  }
+  .py-\[clamp\(56px\,8vw\,100px\)\] {
+    padding-block: clamp(56px, 8vw, 100px);
   }
   .py-\[clamp\(56px\,8vw\,120px\)\] {
     padding-block: clamp(56px, 8vw, 120px);
@@ -1208,8 +1219,8 @@
   .\[--fg\:var\(--vf\)\] {
     --fg: var(--vf);
   }
-  .\[--h\:min\(74vh\,660px\)\] {
-    --h: min(74vh, 660px);
+  .\[--h\:min\(46vh\,42vw\)\] {
+    --h: min(46vh, 42vw);
   }
   .\[--vb\:\#0d0807\] {
     --vb: #0d0807;
@@ -1687,26 +1698,23 @@
     }
   }
   @media (width >= 861px) {
-    .lg\:col-span-full {
-      grid-column: 1 / -1;
-    }
     .lg\:-mr-gut {
       margin-right: calc(var(--spacing-gut) * -1);
     }
     .lg\:flex {
       display: flex;
     }
-    .lg\:grid {
-      display: grid;
+    .lg\:h-\[min\(46vh\,42vw\)\] {
+      height: min(46vh, 42vw);
+    }
+    .lg\:max-h-\[46vh\] {
+      max-height: 46vh;
     }
     .lg\:min-h-\[100svh\] {
       min-height: 100svh;
     }
     .lg\:\[flex-basis\:min\(57\%\,50vh\)\] {
       flex-basis: min(57%, 50vh);
-    }
-    .lg\:grid-cols-\[1\.5fr_1fr\] {
-      grid-template-columns: 1.5fr 1fr;
     }
     .lg\:grid-cols-\[minmax\(0\,5fr\)_minmax\(0\,9fr\)\] {
       grid-template-columns: minmax(0,5fr) minmax(0,9fr);
@@ -1717,14 +1725,11 @@
     .lg\:content-center {
       align-content: center;
     }
-    .lg\:items-center {
-      align-items: center;
-    }
     .lg\:justify-between {
       justify-content: space-between;
     }
-    .lg\:gap-\[clamp\(28px\,4\.4vw\,72px\)\] {
-      gap: clamp(28px, 4.4vw, 72px);
+    .lg\:justify-center {
+      justify-content: center;
     }
     .lg\:text-\[clamp\(34px\,3\.6vw\,60px\)\] {
       font-size: clamp(34px, 3.6vw, 60px);
@@ -1812,6 +1817,11 @@
   src: url("../fonts/anybody.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ailerons";
+  src: url("../fonts/ailerons.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -1996,6 +2006,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.tess {
+  font-family: "Ailerons", "Anybody", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  margin-left: -0.08em;
+  white-space: nowrap;
+  transition: letter-spacing 0.7s var(--out);
+}
+.idx a.on .tess {
+  letter-spacing: 0.08em;
 }
 .tes a:hover b, .tes a:focus-visible b {
   font-stretch: 112%;

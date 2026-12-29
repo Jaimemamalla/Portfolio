@@ -181,7 +181,7 @@
   }));
   let grTop = 0;
   let run = 0;
-  const PACE = 0.45;
+  const PACE = 0.3;
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
 
   const measure = () => {
